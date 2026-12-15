@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [1.0.31]
+
+### Fixed
+- UbuBeam 0.4.13: in Auto quality the Mac now chooses the bitrate (with its own minimum), so text is sharper.
+- UbuBeam 0.4.13: in Auto quality the frame rate now follows the measured latency (60, 45 or 30 fps).
+
 ## [1.0.30]
 
 ### Added
@@ -38,6 +44,7 @@ First public release. UbuSuite and the ten apps in one installer, `ubusuite-inst
 - After removal some desktop settings (dock favourites, personal data) may remain.
 - No apt repository for the installer yet: to update, download and run the new one.
 
-[Unreleased]: https://github.com/DDDIGITAL-NET/UbuSuite/compare/v1.0.30...HEAD
+[Unreleased]: https://github.com/DDDIGITAL-NET/UbuSuite/compare/v1.0.31...HEAD
+[1.0.31]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.31
 [1.0.30]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.30
 [1.0.29]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.29
