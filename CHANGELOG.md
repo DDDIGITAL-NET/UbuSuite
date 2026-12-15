@@ -4,9 +4,15 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [1.0.30]
+
 ### Added
 - GitHub community files: CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, TRADEMARKS, issue and PR templates.
 - DISCLAIMER (no warranty, responsibility for misuse) and a note in COPYRIGHT on UbuDecker (AGPL, separate program).
+
+### Changed
+- The "Open GitHub" button in the About window now opens the organization page, `github.com/DDDIGITAL-NET`.
+- SPDX license header in every source file; COPYRIGHT notes that UbuDecker is a separate AGPL program.
 
 ## [1.0.29]
 
@@ -32,5 +38,6 @@ First public release. UbuSuite and the ten apps in one installer, `ubusuite-inst
 - After removal some desktop settings (dock favourites, personal data) may remain.
 - No apt repository for the installer yet: to update, download and run the new one.
 
-[Unreleased]: https://github.com/DDDIGITAL-NET/UbuSuite/compare/v1.0.29...HEAD
+[Unreleased]: https://github.com/DDDIGITAL-NET/UbuSuite/compare/v1.0.30...HEAD
+[1.0.30]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.30
 [1.0.29]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.29

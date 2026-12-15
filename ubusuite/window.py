@@ -89,8 +89,8 @@ class Finestra(Adw.ApplicationWindow):
                  tasto(_("Testo CC"), cb=lambda: self.leggi_file("LICENSE.CC-BY-SA-4.0", "CC BY-SA 4.0"))),
             riga("pc", "dddigital.net", _("Il sito di DDDIGITAL"),
                  tasto(_("Visita"), "pri", cb=lambda: Gtk.show_uri(w, "https://dddigital.net", 0))),
-            riga("file", "github.com/DDDIGITAL-ITA", _("Codice e novità"),
-                 tasto(_("Apri GitHub"), cb=lambda: Gtk.show_uri(w, "https://github.com/DDDIGITAL-ITA", 0))),
+            riga("file", "github.com/DDDIGITAL-NET", _("Codice e novità"),
+                 tasto(_("Apri GitHub"), cb=lambda: Gtk.show_uri(w, "https://github.com/DDDIGITAL-NET", 0))),
             riga("file", "info@dddigital.net", _("Contatto"),
                  tasto(_("Scrivi"), cb=lambda: Gtk.show_uri(w, "mailto:info@dddigital.net", 0))), margin_top=16)
         comune = "GPL-3.0-or-later"

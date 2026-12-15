@@ -376,7 +376,7 @@ def flusso():
     clic("Mostra")
     info = w.finestra_info
     t = testi(info)
-    prova("informazioni e licenza", all(x in t for x in ("© 2026 DDDIGITAL", "Wise by Design.", "dddigital.net", "github.com/DDDIGITAL-ITA",
+    prova("informazioni e licenza", all(x in t for x in ("© 2026 DDDIGITAL", "Wise by Design.", "dddigital.net", "github.com/DDDIGITAL-NET",
                                                          "info@dddigital.net", "AGPL-3.0-or-later", "CC BY-SA 4.0")), t)
     scatta("23-informazioni", info)
     prova("Esc chiude le informazioni", any(isinstance(c, Gtk.ShortcutController) and any(s.get_trigger().to_string() == "Escape" for s in c) for c in info.observe_controllers()))
