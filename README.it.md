@@ -35,7 +35,7 @@ Sito: <https://dddigital.net/dev/ubusuite/>
 - Apre e rimuove le app da una finestra (GTK4 / libadwaita).
 - Salva una copia di pacchetti e impostazioni prima di ogni operazione (le ultime 3; si può spegnere).
 - L'unica parte con privilegi è un aiutante (via `pkexec`) che accetta solo nomi di un elenco fisso.
-- Le app arrivano da un deposito apt **firmato**; le firme non si possono disattivare.
+- Le app sono dentro l'installatore; non aggiunge nessun deposito apt.
 - Nove lingue: italiano, inglese, tedesco, francese, giapponese, olandese, polacco, russo, cinese semplificato.
 
 ## Le app incluse
@@ -57,12 +57,13 @@ Sito: <https://dddigital.net/dev/ubusuite/>
 
 Serve Ubuntu 24.04 o 26.04 con GNOME, amd64, e la connessione a Internet (dipendenze di Ubuntu).
 
-Scarica `ubusuite-installer.run` dalle [Release](https://github.com/DDDIGITAL-NET/UbuSuite/releases), controlla la somma indicata nelle note, poi:
+Scarica `ubusuite-installer.run` dalle [Release](https://github.com/DDDIGITAL-NET/UbuSuite/releases), insieme a `SHA256SUMS`, `SHA256SUMS.asc` e [KEYS.asc](KEYS.asc), verificalo, poi avvialo:
 
 ```bash
-md5sum ubusuite-installer.run
-chmod +x ubusuite-installer.run
-./ubusuite-installer.run
+gpg --import KEYS.asc                 # da questo repository
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c SHA256SUMS
+bash ubusuite-installer.run
 ```
 
 Chiede la password una volta. Alla fine esci e rientra. Per ora non c'è un deposito apt per l'installatore: per aggiornare si scarica e si avvia il nuovo.

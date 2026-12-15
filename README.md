@@ -35,7 +35,7 @@ Website: <https://dddigital.net/dev/ubusuite/>
 - Opens and removes the apps from one window (GTK4 / libadwaita).
 - Saves a snapshot of packages and settings before each operation (last 3 kept; can be turned off).
 - The only privileged part is one helper (via `pkexec`) that accepts only names from a fixed list.
-- Apps come from a **signed** apt repository; signatures cannot be turned off.
+- The apps ship inside the installer; it does not add any apt repository.
 - Nine languages: Italian, English, German, French, Japanese, Dutch, Polish, Russian, Simplified Chinese.
 
 ## Included apps
@@ -57,12 +57,13 @@ Website: <https://dddigital.net/dev/ubusuite/>
 
 Requires Ubuntu 24.04 or 26.04 with GNOME, amd64, and an Internet connection (Ubuntu dependencies).
 
-Download `ubusuite-installer.run` from the [Releases](https://github.com/DDDIGITAL-NET/UbuSuite/releases), check the checksum shown in the release notes, then:
+Download `ubusuite-installer.run` from the [Releases](https://github.com/DDDIGITAL-NET/UbuSuite/releases), together with `SHA256SUMS`, `SHA256SUMS.asc` and [KEYS.asc](KEYS.asc), verify it, then run it:
 
 ```bash
-md5sum ubusuite-installer.run
-chmod +x ubusuite-installer.run
-./ubusuite-installer.run
+gpg --import KEYS.asc                 # from this repository
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c SHA256SUMS
+bash ubusuite-installer.run
 ```
 
 It asks for your password once. Log out and back in when it is done. There is no apt repository for the installer itself yet: to update, download and run the new one.
