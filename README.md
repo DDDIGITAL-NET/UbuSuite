@@ -25,8 +25,6 @@
 
 Installs, updates, repairs and removes the Ubu apps on Ubuntu 24.04 and 26.04 (GNOME, amd64), from a single window and a single installer.
 
-Website: <https://dddigital.net/dev/ubusuite/>
-
 <p align="center"><img alt="UbuSuite: welcome, computer check and My apps" src="assets/demo-ubusuite.gif" width="760"></p>
 
 ## What it does
@@ -49,7 +47,7 @@ Website: <https://dddigital.net/dev/ubusuite/>
 | UbuDecker | Your tablet or phone as a button deck |
 | Terminale a Colori | Twenty looks for gnome-terminal and Ptyxis |
 | UbuScale | Your Tailscale devices (needs Tailscale) |
-| UbuBeam (BETA) | Mac apps as windows (needs a Mac running UbuBeam Host) |
+| UbuBeam (BETA) | Mac apps as windows (needs a Mac running UbuBeam Host, not publicly available yet) |
 | UbuPadlock (BETA) | Locked USB drives (LUKS2): try it with copies of your files |
 | UbuRemote (BETA) | Your computer from your phone via your own Telegram bot; off until you turn it on |
 

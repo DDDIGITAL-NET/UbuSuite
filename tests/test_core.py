@@ -80,7 +80,7 @@ class Logica(unittest.TestCase):
         etc = Path(tempfile.mkdtemp())
         core.ETC = etc
         self.assertFalse(core.configurazione()["pronto"])
-        self.assertEqual(core.configurazione()["HOST_MAC"], "https://github.com/DDDIGITAL-ITA/ububeam-host")
+        self.assertEqual(core.configurazione()["HOST_MAC"], "")
         (etc / "deposito.conf").write_text((RADICE / "data/deposito.conf").read_text())
         (etc / "chiave.asc").write_text("x")
         self.assertFalse(core.configurazione()["pronto"], "indirizzo vuoto nel file di serie")

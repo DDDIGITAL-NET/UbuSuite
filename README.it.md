@@ -25,8 +25,6 @@
 
 Installa, aggiorna, ripara e rimuove le app Ubu su Ubuntu 24.04 e 26.04 (GNOME, amd64), da una sola finestra e con un solo installatore.
 
-Sito: <https://dddigital.net/dev/ubusuite/>
-
 <p align="center"><img alt="UbuSuite: benvenuto, controllo del computer e le mie app" src="assets/demo-ubusuite.gif" width="760"></p>
 
 ## Cosa fa
@@ -49,7 +47,7 @@ Sito: <https://dddigital.net/dev/ubusuite/>
 | UbuDecker | Il tablet o il telefono come pulsantiera |
 | Terminale a Colori | Venti aspetti per gnome-terminal e Ptyxis |
 | UbuScale | I tuoi dispositivi Tailscale (serve Tailscale) |
-| UbuBeam (BETA) | Le app del Mac come finestre (serve un Mac con UbuBeam Host) |
+| UbuBeam (BETA) | Le app del Mac come finestre (serve un Mac con UbuBeam Host, non ancora pubblico) |
 | UbuPadlock (BETA) | Chiavette chiuse a chiave (LUKS2): provala con copie dei tuoi file |
 | UbuRemote (BETA) | Il computer dal telefono con un bot Telegram tuo; spenta finché non la attivi |
 

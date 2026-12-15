@@ -26,7 +26,7 @@ MARGINE = 500 * 10**6
 ISTANTANEA = 5 * 10**6
 SUPPORTATI = ("24.04", "26.04")
 # valore predefinito di HOST_MAC in deposito.conf; HOST_MAC vuoto toglie il collegamento
-HOST_MAC = "https://github.com/DDDIGITAL-ITA/ububeam-host"
+HOST_MAC = ""
 
 
 @dataclass(frozen=True)

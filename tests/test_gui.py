@@ -64,7 +64,7 @@ for i, v in VERSIONI.items():
 app("cleaner", "0.6.1")
 home, pub = dp.chiave(T)
 dp.indicizza(T / "repo", home)
-dp.configura(f"file://{T}/repo", pub)
+dp.configura(f"file://{T}/repo", pub, host_mac="https://x.invalid/host")
 dp.esegui("dpkg", "-i", str(POOL / "ubucleaner-core_0.6.1_all.deb"), str(POOL / "ubucleaner_0.6.1_all.deb"))
 
 # ---- guida della finestra
@@ -530,7 +530,7 @@ def errori_schermate():
     w.prepara_riepilogo(["beam"])
     pagina("riepilogo")
     prova("HOST_MAC vuoto: nessun collegamento", not tasti("UbuBeam Host…"))
-    dp.configura(f"file://{T}/repo", pub)
+    dp.configura(f"file://{T}/repo", pub, host_mac="https://x.invalid/host")
 
     # fallimento con ripristino
     app("engine", "1.8.0", postinst="exit 1")
