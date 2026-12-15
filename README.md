@@ -27,6 +27,8 @@ Installs, updates, repairs and removes the Ubu apps on Ubuntu 24.04 and 26.04 (G
 
 Website: <https://dddigital.net/dev/ubusuite/>
 
+<p align="center"><img alt="UbuSuite: welcome, computer check and My apps" src="assets/demo-ubusuite.gif" width="760"></p>
+
 ## What it does
 
 - One installer puts all the apps on; it first checks the Ubuntu version and the processor.

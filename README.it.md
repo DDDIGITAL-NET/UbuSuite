@@ -27,6 +27,8 @@ Installa, aggiorna, ripara e rimuove le app Ubu su Ubuntu 24.04 e 26.04 (GNOME, 
 
 Sito: <https://dddigital.net/dev/ubusuite/>
 
+<p align="center"><img alt="UbuSuite: benvenuto, controllo del computer e le mie app" src="assets/demo-ubusuite.gif" width="760"></p>
+
 ## Cosa fa
 
 - Un installatore mette tutte le app; prima controlla la versione di Ubuntu e il processore.
