@@ -47,7 +47,7 @@ Installs, updates, repairs and removes the Ubu apps on Ubuntu 24.04 and 26.04 (G
 | UbuDecker | Your tablet or phone as a button deck |
 | Terminale a Colori | Twenty looks for gnome-terminal and Ptyxis |
 | UbuScale | Your Tailscale devices (needs Tailscale) |
-| UbuBeam (BETA) | Mac apps as windows (needs a Mac running UbuBeam Host, not publicly available yet) |
+| UbuBeam (BETA) | Mac apps as windows (needs a Mac running UbuBeam Host, not publicly available yet; [source](ububeam/)) |
 | UbuPadlock (BETA) | Locked USB drives (LUKS2): try it with copies of your files |
 | UbuRemote (BETA) | Your computer from your phone via your own Telegram bot; off until you turn it on |
 

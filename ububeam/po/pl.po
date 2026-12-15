@@ -1,0 +1,630 @@
+# pl
+# Da rivedere da madrelingua (traduzione generata, coerente con UbuScale/UbuShift)
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: ububeam/flow.py:27
+msgid "The pointer moves to the Mac from the left edge"
+msgstr "Wskaźnik przechodzi na Maca przez lewą krawędź"
+
+#: ububeam/flow.py:28
+msgid "The pointer moves to the Mac from the right edge"
+msgstr "Wskaźnik przechodzi na Maca przez prawą krawędź"
+
+#: ububeam/flow.py:29
+msgid "The pointer moves to the Mac from the top edge"
+msgstr "Wskaźnik przechodzi na Maca przez górną krawędź"
+
+#: ububeam/flow.py:30
+msgid "The pointer moves to the Mac from the bottom edge"
+msgstr "Wskaźnik przechodzi na Maca przez dolną krawędź"
+
+#: ububeam/flow.py:32
+msgid "Shift"
+msgstr "Shift"
+
+#: ububeam/flow.py:26
+msgid "Left"
+msgstr "Lewo"
+
+#: ububeam/flow.py:26
+msgid "Right"
+msgstr "Prawo"
+
+#: ububeam/flow.py:26
+msgid "Above"
+msgstr "Góra"
+
+#: ububeam/flow.py:26
+msgid "Below"
+msgstr "Dół"
+
+#: ububeam/flowpage.py:120
+msgid "Waiting for the Mac."
+msgstr "Czekam na Maca."
+
+#: ububeam/flowpage.py:120
+msgid "On the Mac open UbuBeam Host and choose “UbuFlow”"
+msgstr "Na Macu otwórz UbuBeam Host i wybierz „UbuFlow”"
+
+#: ububeam/flowpage.py:126
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: ububeam/flowpage.py:127
+msgid "Remove"
+msgstr "Usuń"
+
+#: ububeam/flowpage.py:62
+msgid "Granted"
+msgstr "Przyznane"
+
+#: ububeam/flowpage.py:62
+msgid "Waiting for your answer"
+msgstr "Czeka na Twoją odpowiedź"
+
+#: ububeam/flowpage.py:63
+msgid "Denied"
+msgstr "Odmówiono"
+
+#: ububeam/flowpage.py:63
+msgid "To be granted"
+msgstr "Do przyznania"
+
+#: ububeam/flowpage.py:64
+msgid "Authorized"
+msgstr "Autoryzowane"
+
+#: ububeam/flowpage.py:88
+msgid "Preview: UbuFlow is still in testing. The clipboard is not shared."
+msgstr "Podgląd: UbuFlow jest jeszcze w fazie testów. Schowek nie jest udostępniany."
+
+#: ububeam/flowpage.py:113
+msgid "UbuFlow reported a problem:"
+msgstr "UbuFlow zgłosił problem:"
+
+#: ububeam/flowpage.py:113
+msgid "turn it off and on again"
+msgstr "wyłącz go i włącz ponownie"
+
+#: ububeam/flowpage.py:115
+msgid "Enter the Mac’s address."
+msgstr "Wpisz adres Maca."
+
+#: ububeam/flowpage.py:115
+msgid "It also applies to the Mac apps."
+msgstr "Dotyczy też aplikacji Maca."
+
+#: ububeam/flowpage.py:117
+msgid "Starting UbuFlow…"
+msgstr "Uruchamianie UbuFlow…"
+
+#: ububeam/flowpage.py:117
+msgid "It works in the background, without windows."
+msgstr "Działa w tle, bez okien."
+
+#: ububeam/flowpage.py:123
+msgid "Remove the device?"
+msgstr "Usunąć urządzenie?"
+
+#: ububeam/flowpage.py:157
+msgid "Only devices you have authorized can connect"
+msgstr "Połączyć się mogą tylko urządzenia, które autoryzowałeś"
+
+#: ububeam/flowpage.py:160
+msgid "Allow…"
+msgstr "Zezwól…"
+
+#: ububeam/flowpage.py:162
+msgid "The firewall is on"
+msgstr "Zapora jest włączona"
+
+#: ububeam/flowpage.py:174
+msgid "Permissions on this computer"
+msgstr "Uprawnienia tego komputera"
+
+#: ububeam/flowpage.py:177
+msgid "Receive mouse and keyboard from the Mac"
+msgstr "Odbieranie myszy i klawiatury z Maca"
+
+#: ububeam/flowpage.py:177
+msgid "The Mac can move the pointer and type here."
+msgstr "Mac może poruszać wskaźnikiem i pisać tutaj."
+
+#: ububeam/flowpage.py:179
+msgid "Send mouse and keyboard to the Mac"
+msgstr "Wysyłanie myszy i klawiatury na Maca"
+
+#: ububeam/flowpage.py:180
+msgid "GNOME asks for confirmation in its own window. Only you can allow it. Pressed keys are never recorded."
+msgstr "GNOME prosi o potwierdzenie w osobnym oknie. Zgodzić się możesz tylko Ty. Naciśnięte klawisze nigdy nie są zapisywane."
+
+#: ububeam/flowpage.py:190
+msgid "Permissions on the Mac"
+msgstr "Uprawnienia na Macu"
+
+#: ububeam/flowpage.py:191
+msgid "System Settings, Privacy & Security"
+msgstr "Ustawienia systemowe, Prywatność i ochrona"
+
+#: ububeam/flowpage.py:192
+msgid "Turn on Accessibility (and Input Monitoring, if asked) for UbuBeam Host. Only you can allow it."
+msgstr "Włącz Dostępność (oraz Monitorowanie wejścia, jeśli trzeba) dla UbuBeam Host. Zgodzić się możesz tylko Ty."
+
+#: ububeam/flowpage.py:196
+msgid "Pairing · only devices whose fingerprint you authorize can connect: compare it on both screens"
+msgstr "Parowanie · łączyć się mogą tylko urządzenia, których odcisk autoryzujesz: porównaj go na obu ekranach"
+
+#: ububeam/flowpage.py:205
+msgid "Authorize"
+msgstr "Autoryzuj"
+
+#: ububeam/flowpage.py:212
+msgid "Copy"
+msgstr "Kopiuj"
+
+#: ububeam/flowpage.py:215
+msgid "This computer"
+msgstr "Ten komputer"
+
+#: ububeam/flowpage.py:217
+msgid "Authorize the Mac’s fingerprint"
+msgstr "Autoryzuj odcisk Maca"
+
+#: ububeam/flowpage.py:241
+msgid "This is not a valid fingerprint"
+msgstr "To nie jest prawidłowy odcisk"
+
+#: ububeam/flowpage.py:269
+msgid "Copied"
+msgstr "Skopiowano"
+
+#: ububeam/flowpage.py:154
+msgid "Take back control"
+msgstr "Odzyskaj kontrolę"
+
+#: ububeam/flowpage.py:168
+msgid "Allowed"
+msgstr "Dozwolone"
+
+#: ububeam/flowpage.py:185
+msgid "Allow"
+msgstr "Zezwól"
+
+#: ububeam/flowpage.py:207
+msgid "A device wants to connect"
+msgstr "Urządzenie chce się połączyć"
+
+#: ububeam/flowpage.py:216
+msgid "Fingerprint not available yet"
+msgstr "Odcisk jeszcze niedostępny"
+
+#: ububeam/flowpage.py:256
+msgid "Port allowed in the firewall"
+msgstr "Port dozwolony w zaporze"
+
+#: ububeam/flowpage.py:282
+msgid "UbuFlow is not responding"
+msgstr "UbuFlow nie odpowiada"
+
+#: ububeam/flowpage.py:124
+msgid "{} will no longer be able to connect until you authorize it again."
+msgstr "{} nie będzie mogło się połączyć, dopóki znowu go nie autoryzujesz."
+
+#: ububeam/flowpage.py:125
+msgid "Authorized device"
+msgstr "Autoryzowane urządzenie"
+
+#: ububeam/flowpage.py:157
+msgid "UDP port {}"
+msgstr "Port UDP {}"
+
+#: ububeam/flowpage.py:260
+msgid "The firewall was not changed"
+msgstr "Zapora nie została zmieniona"
+
+#: ububeam/flowpage.py:154
+msgid "Press the four left-hand keys together"
+msgstr "Naciśnij jednocześnie cztery klawisze z lewej"
+
+#: ububeam/flowpage.py:163
+msgid "If the Mac cannot reach this computer, allow port {port} only from {ip}. You will be asked for the password."
+msgstr "Jeśli Mac nie może połączyć się z tym komputerem, zezwól na port {port} tylko z {ip}. Zostaniesz poproszony o hasło."
+
+#: ububeam/flowpage.py:165
+msgid "If the Mac cannot reach this computer, allow port {port} from the whole network. You will be asked for the password."
+msgstr "Jeśli Mac nie może połączyć się z tym komputerem, zezwól na port {port} z całej sieci. Zostaniesz poproszony o hasło."
+
+#: ububeam/flowpage.py:203
+msgid "Fingerprint {}"
+msgstr "Odcisk {}"
+
+#: ububeam/flowpage.py:208
+msgid "Fingerprint {}: authorize it only if the Mac shows the same"
+msgstr "Odcisk {}: autoryzuj tylko, jeśli Mac pokazuje taki sam"
+
+#: ububeam/flowpage.py:215
+msgid "Fingerprint {}, to authorize on the Mac"
+msgstr "Odcisk {}, do autoryzacji na Macu"
+
+#: ububeam/keys.py:10
+msgid "Resolving address {}..."
+msgstr "Rozpoznawanie adresu {}..."
+
+#: ububeam/keys.py:11
+msgid "Secure handshake and identity check with {}"
+msgstr "Bezpieczny handshake i weryfikacja tożsamości z {}"
+
+#: ububeam/keys.py:12
+msgid "Connected to {}"
+msgstr "Połączono z {}"
+
+#: ububeam/keys.py:13
+msgid "Disconnected from the Mac"
+msgstr "Rozłączono z Makiem"
+
+#: ububeam/keys.py:14
+msgid "Wrong PIN"
+msgstr "Błędny PIN"
+
+#: ububeam/keys.py:15
+msgid "Too many attempts, try again later"
+msgstr "Zbyt wiele prób, spróbuj ponownie później"
+
+#: ububeam/keys.py:16
+msgid "Connection timed out: the Mac is not responding"
+msgstr "Upłynął czas połączenia: Mac nie odpowiada"
+
+#: ububeam/keys.py:17
+msgid "Handshake timed out: the Mac is not responding"
+msgstr "Upłynął czas handshake: Mac nie odpowiada"
+
+#: ububeam/keys.py:18
+msgid "Local connection not answering"
+msgstr "Połączenie lokalne bez odpowiedzi"
+
+#: ububeam/window.py:29
+msgid "Auto"
+msgstr "Auto"
+
+#: ububeam/window.py:29
+msgid "High"
+msgstr "Wysoka"
+
+#: ububeam/window.py:29
+msgid "Balanced"
+msgstr "Zrównoważona"
+
+#: ububeam/window.py:29
+msgid "Smooth"
+msgstr "Płynna"
+
+#: ububeam/window.py:29
+msgid "Low"
+msgstr "Niska"
+
+#: ububeam/window.py:51
+msgid "Disconnect"
+msgstr "Rozłącz"
+
+#: ububeam/window.py:85
+msgid "About UbuBeam"
+msgstr "O UbuBeam"
+
+#: ububeam/window.py:86
+msgid "The Mac needs UbuBeam Host."
+msgstr "Mac potrzebuje UbuBeam Host."
+
+#: ububeam/window.py:244
+msgid "One mouse and one keyboard for both computers."
+msgstr "Jedna mysz i jedna klawiatura dla obu komputerów."
+
+#: ububeam/window.py:245
+msgid "Not available: this installation lacks the component that shares mouse and keyboard. Beam still works."
+msgstr "Niedostępne: w tej instalacji brakuje składnika udostępniającego mysz i klawiaturę. Beam działa mimo to."
+
+#: ububeam/window.py:270
+msgid "Recent"
+msgstr "Ostatnie"
+
+#: ububeam/window.py:273
+msgid "No apps found"
+msgstr "Nie znaleziono aplikacji"
+
+#: ububeam/window.py:282
+msgid "One click opens the app as a window. Closing it here does not close it on the Mac."
+msgstr "Jedno kliknięcie otwiera aplikację jako okno. Zamknięcie jej tutaj nie zamyka jej na Macu."
+
+#: ububeam/window.py:316
+msgid "Connect"
+msgstr "Połącz"
+
+#: ububeam/window.py:332
+msgid "Trial version: video from the Mac, mouse and keyboard may not work well."
+msgstr "Wersja testowa: wideo z Maca, mysz i klawiatura mogą nie działać dobrze."
+
+#: ububeam/window.py:70
+msgid "Off"
+msgstr "Wyłączone"
+
+#: ububeam/window.py:71
+msgid "What do you want to use"
+msgstr "Czego chcesz używać"
+
+#: ububeam/window.py:76
+msgid "UbuFlow is not available in this installation"
+msgstr "UbuFlow jest niedostępny w tej instalacji"
+
+#: ububeam/window.py:87
+msgid "Close"
+msgstr "Zamknij"
+
+#: ububeam/window.py:87
+msgid "Minimize"
+msgstr "Minimalizuj"
+
+#: ububeam/window.py:87
+msgid "Maximize"
+msgstr "Maksymalizuj"
+
+#: ububeam/window.py:115
+msgid "UbuFlow is not included in this installation"
+msgstr "UbuFlow nie jest dołączony do tej instalacji"
+
+#: ububeam/window.py:198
+msgid "Mac address"
+msgstr "Adres Maca"
+
+#: ububeam/window.py:206
+msgid "The address cannot contain spaces"
+msgstr "Adres nie może zawierać spacji"
+
+#: ububeam/window.py:247
+msgid "Open the Mac’s apps as windows on this computer."
+msgstr "Otwieraj aplikacje Maca jako okna tego komputera."
+
+#: ububeam/window.py:250
+msgid "Turn on"
+msgstr "Włącz"
+
+#: ububeam/window.py:268
+msgid "Search for an app"
+msgstr "Szukaj aplikacji"
+
+#: ububeam/window.py:311
+msgid "PIN (only needed the first time)"
+msgstr "PIN (potrzebny tylko za pierwszym razem)"
+
+#: ububeam/window.py:312
+msgid "Port"
+msgstr "Port"
+
+#: ububeam/window.py:313
+msgid "Connect on startup"
+msgstr "Połącz przy uruchomieniu"
+
+#: ububeam/window.py:320
+msgid "Video quality"
+msgstr "Jakość wideo"
+
+#: ububeam/window.py:321
+msgid "Auto adapts to the window and the network"
+msgstr "Auto dopasowuje się do okna i sieci"
+
+#: ububeam/window.py:326
+msgid "Mac ⌘ on the Ctrl key"
+msgstr "⌘ Maca na klawiszu Ctrl"
+
+#: ububeam/window.py:326
+msgid "Like on the Mac keyboard"
+msgstr "Jak na klawiaturze Maca"
+
+#: ububeam/window.py:329
+msgid "Mac sound and shared clipboard"
+msgstr "Dźwięk Maca i wspólny schowek"
+
+#: ububeam/window.py:330
+msgid "Coming soon"
+msgstr "Wkrótce"
+
+#: ububeam/window.py:366
+msgid "Mouse, scrolling and keyboard go to the window you are using."
+msgstr "Mysz, przewijanie i klawiatura trafiają do okna, którego używasz."
+
+#: ububeam/window.py:384
+msgid "The port must be a number between 1 and 65535"
+msgstr "Port musi być liczbą od 1 do 65535"
+
+#: ububeam/window.py:386
+msgid "Address and PIN are required"
+msgstr "Adres i PIN są wymagane"
+
+#: ububeam/window.py:413
+msgid "Connection not started"
+msgstr "Połączenie nie zostało uruchomione"
+
+#: ububeam/window.py:519
+msgid "Could not open the app"
+msgstr "Nie można otworzyć aplikacji"
+
+#: ububeam/window.py:564
+msgid "Close window"
+msgstr "Zamknij okno"
+
+#: ububeam/window.py:140
+msgid "UbuFlow is still on: try again"
+msgstr "UbuFlow jest jeszcze włączony: spróbuj ponownie"
+
+#: ububeam/window.py:143
+msgid "Could not start UbuFlow"
+msgstr "Nie można uruchomić UbuFlow"
+
+#: ububeam/window.py:155
+msgid "Could not save the settings"
+msgstr "Nie można zapisać ustawień"
+
+#: ububeam/window.py:237
+msgid "UbuFlow stopped"
+msgstr "UbuFlow się zatrzymał"
+
+#: ububeam/window.py:238
+msgid "It closed by itself. For safety, everything is now off."
+msgstr "Zamknął się sam. Ze względów bezpieczeństwa wszystko jest teraz wyłączone."
+
+#: ububeam/window.py:254
+msgid "Not available"
+msgstr "Niedostępne"
+
+#: ububeam/window.py:357
+msgid "Connecting…"
+msgstr "Łączenie…"
+
+#: ububeam/window.py:400
+msgid "The UbuBeam library cannot be loaded"
+msgstr "Nie można załadować biblioteki UbuBeam"
+
+#: ububeam/window.py:403
+msgid "Trying again…"
+msgstr "Ponowna próba…"
+
+#: ububeam/window.py:410
+msgid "An address is required"
+msgstr "Wymagany jest adres"
+
+#: ububeam/window.py:410
+msgid "Enter the IP address or the name of the Mac, not a code"
+msgstr "Wpisz adres IP lub nazwę Maca, a nie kod"
+
+#: ububeam/window.py:422
+msgid "The Mac is not responding"
+msgstr "Mac nie odpowiada"
+
+#: ububeam/window.py:422
+msgid "Check address, PIN and that the host is on"
+msgstr "Sprawdź adres, PIN i czy host jest włączony"
+
+#: ububeam/window.py:445
+msgid "The Mac disconnected"
+msgstr "Mac się rozłączył"
+
+#: ububeam/window.py:509
+msgid "All apps · {}"
+msgstr "Wszystkie aplikacje · {}"
+
+#: ububeam/window.py:413
+msgid "Error {}"
+msgstr "Błąd {}"
+
+#: ububeam/window.py:251
+msgid "Turn on {}"
+msgstr "Włącz {}"
+
+#: ububeam/window.py:450
+msgid "Check the PIN on the Mac"
+msgstr "Sprawdź PIN na Macu"
+
+#: ububeam/window.py:538
+msgid "Mac · {}"
+msgstr "Mac · {}"
+
+#: ububeam/window.py:558
+msgid "Mac window"
+msgstr "Okno Maca"
+
+#: ububeam/window.py:493
+msgid "{n} window"
+msgid_plural "{n} windows"
+msgstr[0] "{n} okno"
+msgstr[1] "{n} okna"
+msgstr[2] "{n} okien"
+
+#: ububeam/flowpage.py:94
+msgid "Mac: {}. Move it with the arrow keys."
+msgstr "Mac: {}. Przesuwaj klawiszami strzałek."
+
+#: ububeam/flowpage.py:165
+msgid "Arrangement"
+msgstr "Układ"
+
+#: ububeam/flowpage.py:166
+msgid "Drag the Mac to where it is"
+msgstr "Przeciągnij Maca tam, gdzie stoi"
+
+#: ububeam/flowpage.py:200
+msgid "Shared mouse"
+msgstr "Wspólna mysz"
+
+#: ububeam/window.py:188
+msgid "Not connected"
+msgstr "Niepołączony"
+
+#: ububeam/window.py:57
+msgid "Turn off"
+msgstr "Wyłącz"
+
+#: ububeam/window.py:274
+msgid "The code is only needed the first time."
+msgstr "Kod jest potrzebny tylko za pierwszym razem."
+
+#: ububeam/window.py:277
+msgid "Mac apps"
+msgstr "Aplikacje z Maca"
+
+#: ububeam/window.py:326
+msgid "Forget"
+msgstr "Zapomnij"
+
+#: ububeam/window.py:337
+msgid "Done"
+msgstr "Gotowe"
+
+#: ububeam/window.py:88
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: ububeam/window.py:298
+msgid "Open windows"
+msgstr "Otwarte okna"
+
+#: ububeam/window.py:331
+msgid "Advanced"
+msgstr "Zaawansowane"
+
+#: ububeam/window.py:351
+msgid "Forget this Mac?"
+msgstr "Zapomnieć ten Mac?"
+
+#: ububeam/window.py:399
+msgid "Connected"
+msgstr "Połączono"
+
+#: ububeam/window.py:399
+msgid "Direct connection"
+msgstr "Połączenie bezpośrednie"
+
+#: ububeam/window.py:252
+msgid "Choose the same thing on both computers."
+msgstr "Wybierz to samo na obu komputerach."
+
+#: ububeam/window.py:292
+msgid "The green dot marks apps already open."
+msgstr "Zielona kropka oznacza już otwarte aplikacje."
+
+#: ububeam/window.py:351
+msgid "The saved address and PIN of {} are removed."
+msgstr "Zapisany adres i PIN komputera {} zostaną usunięte."
+
+#: ububeam/window.py:403
+msgid "Connect the Mac"
+msgstr "Połącz z Makiem"
+
+#: ububeam/window.py:403
+msgid "Enter the code shown on the Mac"
+msgstr "Wpisz kod widoczny na Macu"
+
+#: ububeam/keys.py:20
+msgid "Address not found: check the Mac’s address"
+msgstr "Nie znaleziono adresu: sprawdź adres Maca"

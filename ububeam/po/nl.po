@@ -1,0 +1,629 @@
+# nl
+# Da rivedere da madrelingua (traduzione generata, coerente con UbuScale/UbuShift)
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ububeam/flow.py:27
+msgid "The pointer moves to the Mac from the left edge"
+msgstr "De aanwijzer gaat via de linkerrand naar de Mac"
+
+#: ububeam/flow.py:28
+msgid "The pointer moves to the Mac from the right edge"
+msgstr "De aanwijzer gaat via de rechterrand naar de Mac"
+
+#: ububeam/flow.py:29
+msgid "The pointer moves to the Mac from the top edge"
+msgstr "De aanwijzer gaat via de bovenrand naar de Mac"
+
+#: ububeam/flow.py:30
+msgid "The pointer moves to the Mac from the bottom edge"
+msgstr "De aanwijzer gaat via de onderrand naar de Mac"
+
+#: ububeam/flow.py:32
+msgid "Shift"
+msgstr "Shift"
+
+#: ububeam/flow.py:26
+msgid "Left"
+msgstr "Links"
+
+#: ububeam/flow.py:26
+msgid "Right"
+msgstr "Rechts"
+
+#: ububeam/flow.py:26
+msgid "Above"
+msgstr "Boven"
+
+#: ububeam/flow.py:26
+msgid "Below"
+msgstr "Onder"
+
+#: ububeam/flowpage.py:120
+msgid "Waiting for the Mac."
+msgstr "Wachten op de Mac."
+
+#: ububeam/flowpage.py:120
+msgid "On the Mac open UbuBeam Host and choose “UbuFlow”"
+msgstr "Open op de Mac UbuBeam Host en kies “UbuFlow”"
+
+#: ububeam/flowpage.py:126
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: ububeam/flowpage.py:127
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: ububeam/flowpage.py:62
+msgid "Granted"
+msgstr "Toegestaan"
+
+#: ububeam/flowpage.py:62
+msgid "Waiting for your answer"
+msgstr "Wacht op je antwoord"
+
+#: ububeam/flowpage.py:63
+msgid "Denied"
+msgstr "Geweigerd"
+
+#: ububeam/flowpage.py:63
+msgid "To be granted"
+msgstr "Nog toe te staan"
+
+#: ububeam/flowpage.py:64
+msgid "Authorized"
+msgstr "Geautoriseerd"
+
+#: ububeam/flowpage.py:88
+msgid "Preview: UbuFlow is still in testing. The clipboard is not shared."
+msgstr "Voorbeeld: UbuFlow is nog in test. Het klembord wordt niet gedeeld."
+
+#: ububeam/flowpage.py:113
+msgid "UbuFlow reported a problem:"
+msgstr "UbuFlow meldde een probleem:"
+
+#: ububeam/flowpage.py:113
+msgid "turn it off and on again"
+msgstr "zet het uit en weer aan"
+
+#: ububeam/flowpage.py:115
+msgid "Enter the Mac’s address."
+msgstr "Voer het adres van de Mac in."
+
+#: ububeam/flowpage.py:115
+msgid "It also applies to the Mac apps."
+msgstr "Het geldt ook voor de apps van de Mac."
+
+#: ububeam/flowpage.py:117
+msgid "Starting UbuFlow…"
+msgstr "UbuFlow starten…"
+
+#: ububeam/flowpage.py:117
+msgid "It works in the background, without windows."
+msgstr "Het werkt op de achtergrond, zonder vensters."
+
+#: ububeam/flowpage.py:123
+msgid "Remove the device?"
+msgstr "Apparaat verwijderen?"
+
+#: ububeam/flowpage.py:157
+msgid "Only devices you have authorized can connect"
+msgstr "Alleen apparaten die je hebt geautoriseerd kunnen verbinden"
+
+#: ububeam/flowpage.py:160
+msgid "Allow…"
+msgstr "Toestaan…"
+
+#: ububeam/flowpage.py:162
+msgid "The firewall is on"
+msgstr "De firewall staat aan"
+
+#: ububeam/flowpage.py:174
+msgid "Permissions on this computer"
+msgstr "Rechten op deze computer"
+
+#: ububeam/flowpage.py:177
+msgid "Receive mouse and keyboard from the Mac"
+msgstr "Muis en toetsenbord van de Mac ontvangen"
+
+#: ububeam/flowpage.py:177
+msgid "The Mac can move the pointer and type here."
+msgstr "De Mac kan de aanwijzer bewegen en hier typen."
+
+#: ububeam/flowpage.py:179
+msgid "Send mouse and keyboard to the Mac"
+msgstr "Muis en toetsenbord naar de Mac sturen"
+
+#: ububeam/flowpage.py:180
+msgid "GNOME asks for confirmation in its own window. Only you can allow it. Pressed keys are never recorded."
+msgstr "GNOME vraagt bevestiging in een eigen venster. Alleen jij kunt toestemming geven. Ingedrukte toetsen worden nooit opgeslagen."
+
+#: ububeam/flowpage.py:190
+msgid "Permissions on the Mac"
+msgstr "Rechten op de Mac"
+
+#: ububeam/flowpage.py:191
+msgid "System Settings, Privacy & Security"
+msgstr "Systeeminstellingen, Privacy en beveiliging"
+
+#: ububeam/flowpage.py:192
+msgid "Turn on Accessibility (and Input Monitoring, if asked) for UbuBeam Host. Only you can allow it."
+msgstr "Zet Toegankelijkheid aan (en Invoercontrole, indien gevraagd) voor UbuBeam Host. Alleen jij kunt toestemming geven."
+
+#: ububeam/flowpage.py:196
+msgid "Pairing · only devices whose fingerprint you authorize can connect: compare it on both screens"
+msgstr "Koppelen · alleen apparaten waarvan je de vingerafdruk autoriseert kunnen verbinden: vergelijk hem op beide schermen"
+
+#: ububeam/flowpage.py:205
+msgid "Authorize"
+msgstr "Autoriseren"
+
+#: ububeam/flowpage.py:212
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: ububeam/flowpage.py:215
+msgid "This computer"
+msgstr "Deze computer"
+
+#: ububeam/flowpage.py:217
+msgid "Authorize the Mac’s fingerprint"
+msgstr "Vingerafdruk van de Mac autoriseren"
+
+#: ububeam/flowpage.py:241
+msgid "This is not a valid fingerprint"
+msgstr "Dit is geen geldige vingerafdruk"
+
+#: ububeam/flowpage.py:269
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: ububeam/flowpage.py:154
+msgid "Take back control"
+msgstr "Controle terugnemen"
+
+#: ububeam/flowpage.py:168
+msgid "Allowed"
+msgstr "Toegestaan"
+
+#: ububeam/flowpage.py:185
+msgid "Allow"
+msgstr "Toestaan"
+
+#: ububeam/flowpage.py:207
+msgid "A device wants to connect"
+msgstr "Een apparaat wil verbinden"
+
+#: ububeam/flowpage.py:216
+msgid "Fingerprint not available yet"
+msgstr "Vingerafdruk nog niet beschikbaar"
+
+#: ububeam/flowpage.py:256
+msgid "Port allowed in the firewall"
+msgstr "Poort toegestaan in de firewall"
+
+#: ububeam/flowpage.py:282
+msgid "UbuFlow is not responding"
+msgstr "UbuFlow reageert niet"
+
+#: ububeam/flowpage.py:124
+msgid "{} will no longer be able to connect until you authorize it again."
+msgstr "{} kan niet meer verbinden totdat je het opnieuw autoriseert."
+
+#: ububeam/flowpage.py:125
+msgid "Authorized device"
+msgstr "Geautoriseerd apparaat"
+
+#: ububeam/flowpage.py:157
+msgid "UDP port {}"
+msgstr "UDP-poort {}"
+
+#: ububeam/flowpage.py:260
+msgid "The firewall was not changed"
+msgstr "De firewall is niet gewijzigd"
+
+#: ububeam/flowpage.py:154
+msgid "Press the four left-hand keys together"
+msgstr "Druk tegelijk op de vier toetsen links"
+
+#: ububeam/flowpage.py:163
+msgid "If the Mac cannot reach this computer, allow port {port} only from {ip}. You will be asked for the password."
+msgstr "Als de Mac deze computer niet bereikt, sta poort {port} alleen toe vanaf {ip}. Je wordt om het wachtwoord gevraagd."
+
+#: ububeam/flowpage.py:165
+msgid "If the Mac cannot reach this computer, allow port {port} from the whole network. You will be asked for the password."
+msgstr "Als de Mac deze computer niet bereikt, sta poort {port} toe vanaf het hele netwerk. Je wordt om het wachtwoord gevraagd."
+
+#: ububeam/flowpage.py:203
+msgid "Fingerprint {}"
+msgstr "Vingerafdruk {}"
+
+#: ububeam/flowpage.py:208
+msgid "Fingerprint {}: authorize it only if the Mac shows the same"
+msgstr "Vingerafdruk {}: autoriseer alleen als de Mac dezelfde toont"
+
+#: ububeam/flowpage.py:215
+msgid "Fingerprint {}, to authorize on the Mac"
+msgstr "Vingerafdruk {}, te autoriseren op de Mac"
+
+#: ububeam/keys.py:10
+msgid "Resolving address {}..."
+msgstr "Adres {} wordt opgezocht..."
+
+#: ububeam/keys.py:11
+msgid "Secure handshake and identity check with {}"
+msgstr "Veilige handshake en identiteitscontrole met {}"
+
+#: ububeam/keys.py:12
+msgid "Connected to {}"
+msgstr "Verbonden met {}"
+
+#: ububeam/keys.py:13
+msgid "Disconnected from the Mac"
+msgstr "Losgekoppeld van de Mac"
+
+#: ububeam/keys.py:14
+msgid "Wrong PIN"
+msgstr "Onjuiste pincode"
+
+#: ububeam/keys.py:15
+msgid "Too many attempts, try again later"
+msgstr "Te veel pogingen, probeer het later opnieuw"
+
+#: ububeam/keys.py:16
+msgid "Connection timed out: the Mac is not responding"
+msgstr "Verbinding verlopen: de Mac reageert niet"
+
+#: ububeam/keys.py:17
+msgid "Handshake timed out: the Mac is not responding"
+msgstr "Handshake verlopen: de Mac reageert niet"
+
+#: ububeam/keys.py:18
+msgid "Local connection not answering"
+msgstr "Lokale verbinding zonder antwoord"
+
+#: ububeam/window.py:29
+msgid "Auto"
+msgstr "Auto"
+
+#: ububeam/window.py:29
+msgid "High"
+msgstr "Hoog"
+
+#: ububeam/window.py:29
+msgid "Balanced"
+msgstr "Gebalanceerd"
+
+#: ububeam/window.py:29
+msgid "Smooth"
+msgstr "Vloeiend"
+
+#: ububeam/window.py:29
+msgid "Low"
+msgstr "Laag"
+
+#: ububeam/window.py:51
+msgid "Disconnect"
+msgstr "Verbreken"
+
+#: ububeam/window.py:85
+msgid "About UbuBeam"
+msgstr "Over UbuBeam"
+
+#: ububeam/window.py:86
+msgid "The Mac needs UbuBeam Host."
+msgstr "De Mac heeft UbuBeam Host nodig."
+
+#: ububeam/window.py:244
+msgid "One mouse and one keyboard for both computers."
+msgstr "Eén muis en één toetsenbord voor beide computers."
+
+#: ububeam/window.py:245
+msgid "Not available: this installation lacks the component that shares mouse and keyboard. Beam still works."
+msgstr "Niet beschikbaar: in deze installatie ontbreekt het onderdeel dat muis en toetsenbord deelt. Beam werkt wel."
+
+#: ububeam/window.py:270
+msgid "Recent"
+msgstr "Recent"
+
+#: ububeam/window.py:273
+msgid "No apps found"
+msgstr "Geen apps gevonden"
+
+#: ububeam/window.py:282
+msgid "One click opens the app as a window. Closing it here does not close it on the Mac."
+msgstr "Eén klik opent de app als venster. Hier sluiten sluit hem niet op de Mac."
+
+#: ububeam/window.py:316
+msgid "Connect"
+msgstr "Verbinden"
+
+#: ububeam/window.py:332
+msgid "Trial version: video from the Mac, mouse and keyboard may not work well."
+msgstr "Testversie: video van de Mac, muis en toetsenbord werken mogelijk niet goed."
+
+#: ububeam/window.py:70
+msgid "Off"
+msgstr "Uit"
+
+#: ububeam/window.py:71
+msgid "What do you want to use"
+msgstr "Wat wil je gebruiken"
+
+#: ububeam/window.py:76
+msgid "UbuFlow is not available in this installation"
+msgstr "UbuFlow is niet beschikbaar in deze installatie"
+
+#: ububeam/window.py:87
+msgid "Close"
+msgstr "Sluiten"
+
+#: ububeam/window.py:87
+msgid "Minimize"
+msgstr "Minimaliseren"
+
+#: ububeam/window.py:87
+msgid "Maximize"
+msgstr "Maximaliseren"
+
+#: ububeam/window.py:115
+msgid "UbuFlow is not included in this installation"
+msgstr "UbuFlow zit niet in deze installatie"
+
+#: ububeam/window.py:198
+msgid "Mac address"
+msgstr "Adres van de Mac"
+
+#: ububeam/window.py:206
+msgid "The address cannot contain spaces"
+msgstr "Het adres mag geen spaties bevatten"
+
+#: ububeam/window.py:247
+msgid "Open the Mac’s apps as windows on this computer."
+msgstr "Open de apps van de Mac als vensters van deze computer."
+
+#: ububeam/window.py:250
+msgid "Turn on"
+msgstr "Inschakelen"
+
+#: ububeam/window.py:268
+msgid "Search for an app"
+msgstr "Zoek een app"
+
+#: ububeam/window.py:311
+msgid "PIN (only needed the first time)"
+msgstr "Pincode (alleen de eerste keer nodig)"
+
+#: ububeam/window.py:312
+msgid "Port"
+msgstr "Poort"
+
+#: ububeam/window.py:313
+msgid "Connect on startup"
+msgstr "Verbinden bij het opstarten"
+
+#: ububeam/window.py:320
+msgid "Video quality"
+msgstr "Videokwaliteit"
+
+#: ububeam/window.py:321
+msgid "Auto adapts to the window and the network"
+msgstr "Auto past zich aan het venster en het netwerk aan"
+
+#: ububeam/window.py:326
+msgid "Mac ⌘ on the Ctrl key"
+msgstr "⌘ van de Mac op de Ctrl-toets"
+
+#: ububeam/window.py:326
+msgid "Like on the Mac keyboard"
+msgstr "Zoals op het Mac-toetsenbord"
+
+#: ububeam/window.py:329
+msgid "Mac sound and shared clipboard"
+msgstr "Geluid van de Mac en gedeeld klembord"
+
+#: ububeam/window.py:330
+msgid "Coming soon"
+msgstr "Binnenkort"
+
+#: ububeam/window.py:366
+msgid "Mouse, scrolling and keyboard go to the window you are using."
+msgstr "Muis, scrollen en toetsenbord gaan naar het venster dat je gebruikt."
+
+#: ububeam/window.py:384
+msgid "The port must be a number between 1 and 65535"
+msgstr "De poort moet een getal tussen 1 en 65535 zijn"
+
+#: ububeam/window.py:386
+msgid "Address and PIN are required"
+msgstr "Adres en pincode zijn nodig"
+
+#: ububeam/window.py:413
+msgid "Connection not started"
+msgstr "Verbinding niet gestart"
+
+#: ububeam/window.py:519
+msgid "Could not open the app"
+msgstr "Kan de app niet openen"
+
+#: ububeam/window.py:564
+msgid "Close window"
+msgstr "Venster sluiten"
+
+#: ububeam/window.py:140
+msgid "UbuFlow is still on: try again"
+msgstr "UbuFlow staat nog aan: probeer opnieuw"
+
+#: ububeam/window.py:143
+msgid "Could not start UbuFlow"
+msgstr "Kan UbuFlow niet starten"
+
+#: ububeam/window.py:155
+msgid "Could not save the settings"
+msgstr "Kan de instellingen niet opslaan"
+
+#: ububeam/window.py:237
+msgid "UbuFlow stopped"
+msgstr "UbuFlow is gestopt"
+
+#: ububeam/window.py:238
+msgid "It closed by itself. For safety, everything is now off."
+msgstr "Het sloot zichzelf af. Voor de veiligheid staat nu alles uit."
+
+#: ububeam/window.py:254
+msgid "Not available"
+msgstr "Niet beschikbaar"
+
+#: ububeam/window.py:357
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+#: ububeam/window.py:400
+msgid "The UbuBeam library cannot be loaded"
+msgstr "De UbuBeam-bibliotheek kan niet worden geladen"
+
+#: ububeam/window.py:403
+msgid "Trying again…"
+msgstr "Opnieuw proberen…"
+
+#: ububeam/window.py:410
+msgid "An address is required"
+msgstr "Een adres is nodig"
+
+#: ububeam/window.py:410
+msgid "Enter the IP address or the name of the Mac, not a code"
+msgstr "Voer het IP-adres of de naam van de Mac in, geen code"
+
+#: ububeam/window.py:422
+msgid "The Mac is not responding"
+msgstr "De Mac reageert niet"
+
+#: ububeam/window.py:422
+msgid "Check address, PIN and that the host is on"
+msgstr "Controleer adres, pincode en of de host aan staat"
+
+#: ububeam/window.py:445
+msgid "The Mac disconnected"
+msgstr "De Mac heeft de verbinding verbroken"
+
+#: ububeam/window.py:509
+msgid "All apps · {}"
+msgstr "Alle apps · {}"
+
+#: ububeam/window.py:413
+msgid "Error {}"
+msgstr "Fout {}"
+
+#: ububeam/window.py:251
+msgid "Turn on {}"
+msgstr "{} inschakelen"
+
+#: ububeam/window.py:450
+msgid "Check the PIN on the Mac"
+msgstr "Controleer de pincode op de Mac"
+
+#: ububeam/window.py:538
+msgid "Mac · {}"
+msgstr "Mac · {}"
+
+#: ububeam/window.py:558
+msgid "Mac window"
+msgstr "Mac-venster"
+
+#: ububeam/window.py:493
+msgid "{n} window"
+msgid_plural "{n} windows"
+msgstr[0] "{n} venster"
+msgstr[1] "{n} vensters"
+
+#: ububeam/flowpage.py:94
+msgid "Mac: {}. Move it with the arrow keys."
+msgstr "Mac: {}. Verplaats met de pijltjestoetsen."
+
+#: ububeam/flowpage.py:165
+msgid "Arrangement"
+msgstr "Opstelling"
+
+#: ububeam/flowpage.py:166
+msgid "Drag the Mac to where it is"
+msgstr "Sleep de Mac naar waar hij staat"
+
+#: ububeam/flowpage.py:200
+msgid "Shared mouse"
+msgstr "Gedeelde muis"
+
+#: ububeam/window.py:188
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+#: ububeam/window.py:57
+msgid "Turn off"
+msgstr "Uitschakelen"
+
+#: ububeam/window.py:274
+msgid "The code is only needed the first time."
+msgstr "De code is alleen de eerste keer nodig."
+
+#: ububeam/window.py:277
+msgid "Mac apps"
+msgstr "Mac-apps"
+
+#: ububeam/window.py:326
+msgid "Forget"
+msgstr "Vergeten"
+
+#: ububeam/window.py:337
+msgid "Done"
+msgstr "Klaar"
+
+#: ububeam/window.py:88
+msgid "Settings"
+msgstr "Instellingen"
+
+#: ububeam/window.py:298
+msgid "Open windows"
+msgstr "Open vensters"
+
+#: ububeam/window.py:331
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+#: ububeam/window.py:351
+msgid "Forget this Mac?"
+msgstr "Deze Mac vergeten?"
+
+#: ububeam/window.py:399
+msgid "Connected"
+msgstr "Verbonden"
+
+#: ububeam/window.py:399
+msgid "Direct connection"
+msgstr "Directe verbinding"
+
+#: ububeam/window.py:252
+msgid "Choose the same thing on both computers."
+msgstr "Kies op beide computers hetzelfde."
+
+#: ububeam/window.py:292
+msgid "The green dot marks apps already open."
+msgstr "De groene stip markeert apps die al open zijn."
+
+#: ububeam/window.py:351
+msgid "The saved address and PIN of {} are removed."
+msgstr "Het opgeslagen adres en de PIN van {} worden verwijderd."
+
+#: ububeam/window.py:403
+msgid "Connect the Mac"
+msgstr "Verbind de Mac"
+
+#: ububeam/window.py:403
+msgid "Enter the code shown on the Mac"
+msgstr "Voer de code in die op de Mac staat"
+
+#: ububeam/keys.py:20
+msgid "Address not found: check the Mac’s address"
+msgstr "Adres niet gevonden: controleer het adres van de Mac"

@@ -1,0 +1,405 @@
+diff --git a/crates/openuu-core/src/ffi.rs b/crates/openuu-core/src/ffi.rs
+index fdb3d3c..f882b85 100644
+--- a/crates/openuu-core/src/ffi.rs
++++ b/crates/openuu-core/src/ffi.rs
+@@ -2210,18 +2210,10 @@ unsafe fn openuu_connect_client_inner(
+     if trimmed.is_empty() {
+         return -3;
+     }
+-    // Delegate directly to smart connect if user pasted a 9-digit device code or `openuu://` ticket into Host box!
++    // UbuBeam (DDDIGITAL), modified from OpenUU v0.10.1: direct connections only. No device codes or tickets
++    // (a 9-digit code would also resolve as an IPv4 address).
+     if trimmed.starts_with(TICKET_PREFIX) || normalize_device_code(trimmed).len() == 9 {
+-        return openuu_connect_smart(
+-            rt,
+-            host_ip,
+-            port,
+-            pin,
+-            on_control,
+-            on_video,
+-            on_status,
+-            user_ctx,
+-        );
++        return -5;
+     }
+ 
+     let rt_ref = &*rt;
+@@ -4975,91 +4967,12 @@ pub unsafe extern "C" fn openuu_stop_remote_session(
+ 
+ #[no_mangle]
+ pub unsafe extern "C" fn openuu_get_core_version() -> *mut c_char {
+-    CString::new(crate::updater::CORE_VERSION)
++    CString::new(env!("CARGO_PKG_VERSION"))
+         .map(|s| s.into_raw())
+         .unwrap_or(std::ptr::null_mut())
+ }
+ 
+-#[no_mangle]
+-pub unsafe extern "C" fn openuu_check_update(
+-    rt: *mut OpenUURuntime,
+-    current_version: *const c_char,
+-    platform: *const c_char,
+-    arch: *const c_char,
+-    on_result: Option<OpenUUStatusCallback>,
+-    user_ctx: *mut c_void,
+-) -> i32 {
+-    openuu_check_update_channel(
+-        rt,
+-        current_version,
+-        platform,
+-        arch,
+-        std::ptr::null(),
+-        on_result,
+-        user_ctx,
+-    )
+-}
+-
+-#[no_mangle]
+-pub unsafe extern "C" fn openuu_check_update_channel(
+-    rt: *mut OpenUURuntime,
+-    current_version: *const c_char,
+-    platform: *const c_char,
+-    arch: *const c_char,
+-    channel: *const c_char,
+-    on_result: Option<OpenUUStatusCallback>,
+-    user_ctx: *mut c_void,
+-) -> i32 {
+-    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+-        if rt.is_null() {
+-            return -1;
+-        }
+-        let rt_ref = &*rt;
+-        let cur_ver = if current_version.is_null() {
+-            String::new()
+-        } else {
+-            CStr::from_ptr(current_version)
+-                .to_string_lossy()
+-                .into_owned()
+-        };
+-        let plat = if platform.is_null() {
+-            std::env::consts::OS.to_string()
+-        } else {
+-            CStr::from_ptr(platform).to_string_lossy().into_owned()
+-        };
+-        let arch_str = if arch.is_null() {
+-            std::env::consts::ARCH.to_string()
+-        } else {
+-            CStr::from_ptr(arch).to_string_lossy().into_owned()
+-        };
+-        let chan = if channel.is_null() {
+-            crate::updater::UpdateChannel::Stable
+-        } else {
+-            crate::updater::UpdateChannel::from_str_lossy(&CStr::from_ptr(channel).to_string_lossy())
+-        };
+-        let id = rt_ref.snapshot_identity();
+-        let coord_url = id.wan_config.coord_url.clone();
+-        let allow_insecure = id.wan_config.allow_insecure_tls;
+-        let ctx = SendPtr::new(user_ctx);
+-
+-        rt_ref.tokio_rt.spawn(async move {
+-            let res = crate::updater::check_latest_release_for_channel(
+-                &coord_url,
+-                allow_insecure,
+-                &cur_ver,
+-                &plat,
+-                &arch_str,
+-                chan,
+-            )
+-            .await;
+-            if let Ok(json) = serde_json::to_string(&res) {
+-                emit_status(on_result, ctx, &json);
+-            }
+-        });
+-        0
+-    }))
+-    .unwrap_or(-99)
+-}
++// UbuBeam (DDDIGITAL), modified from OpenUU v0.10.1: direct connections only. No updater.
+ 
+ #[no_mangle]
+ pub unsafe extern "C" fn openuu_free_string(ptr: *mut c_char) {
+diff --git a/crates/openuu-core/src/identity.rs b/crates/openuu-core/src/identity.rs
+index 08a659d..8fa3088 100644
+--- a/crates/openuu-core/src/identity.rs
++++ b/crates/openuu-core/src/identity.rs
+@@ -20,9 +20,9 @@ fn default_true() -> bool {
+     true
+ }
+ 
+-pub const DEFAULT_COORD_URL: &str = "https://openuu.1kb.ren";
+-pub const DEFAULT_RELAY_URL: &str = "https://openuu-relay.1kb.ren";
+-pub const DEFAULT_RELAY_AUTH_TOKEN: &str = "openuu-public-relay-fair-use";
++pub const DEFAULT_COORD_URL: &str = "";
++pub const DEFAULT_RELAY_URL: &str = "";
++pub const DEFAULT_RELAY_AUTH_TOKEN: &str = "";
+ 
+ fn default_coord_url() -> String {
+     DEFAULT_COORD_URL.to_string()
+@@ -46,10 +46,10 @@ where
+ /// Multi-layer WAN & Relay configuration (supports CF Tunnel zero-IP relay, HK private server + public n0 fallback).
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+ pub struct WanConfig {
+-    /// Default cloud coordination server URL ("https://openuu.1kb.ren"), overridable in Settings.
++    /// Default cloud coordination server URL (disabled), overridable in Settings.
+     #[serde(default = "default_coord_url")]
+     pub coord_url: String,
+-    /// Self-hosted / Cloudflare-Tunnel iroh-relay URL(s), comma-separated (defaults to "https://openuu-relay.1kb.ren").
++    /// Self-hosted / Cloudflare-Tunnel iroh-relay URL(s), comma-separated (disabled).
+     #[serde(default = "default_relay_url")]
+     pub relay_url: String,
+     /// Optional Bearer token sent to private `relay_url` (`Authorization: Bearer <token>`).
+@@ -69,7 +69,7 @@ impl Default for WanConfig {
+             coord_url: DEFAULT_COORD_URL.to_string(),
+             relay_url: DEFAULT_RELAY_URL.to_string(),
+             relay_auth_token: default_relay_auth_token(),
+-            enable_public_fallback: true,
++            enable_public_fallback: false,
+             allow_insecure_tls: false,
+         }
+     }
+diff --git a/crates/openuu-core/src/lib.rs b/crates/openuu-core/src/lib.rs
+index 97eee4c..05141d5 100644
+--- a/crates/openuu-core/src/lib.rs
++++ b/crates/openuu-core/src/lib.rs
+@@ -5,7 +5,6 @@ pub mod identity;
+ pub mod local_adb;
+ pub mod protocol;
+ pub mod transport;
+-pub mod updater;
+ pub mod wan;
+ pub mod webrtc_p2p;
+ 
+diff --git a/crates/openuu-core/src/wan.rs b/crates/openuu-core/src/wan.rs
+index 1fedef8..d8952a4 100644
+--- a/crates/openuu-core/src/wan.rs
++++ b/crates/openuu-core/src/wan.rs
+@@ -31,12 +31,8 @@ pub const RATE_LIMIT_ERR: &str = "尝试次数过多，请稍后再试";
+ 
+ /// High-availability Mainland China + Global RFC 5389 STUN servers used to discover public IPv4
+ /// NAT mappings even when the active Relay runs behind Cloudflare Tunnel without UDP QAD (`7842`).
+-const STUN_SERVERS: &[&str] = &[
+-    "stun.miwifi.com:3478",
+-    "stun.qq.com:3478",
+-    "stun.chat.bilibili.com:3478",
+-    "stun.cloudflare.com:3478",
+-];
++// UbuBeam (DDDIGITAL), modified from OpenUU v0.10.1: direct connections only. No STUN servers.
++const STUN_SERVERS: &[&str] = &[];
+ const STUN_MAGIC_COOKIE: u32 = 0x2112_A442;
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+@@ -839,8 +835,7 @@ pub(crate) fn is_cloudflare_no_qad_relay(
+     }
+     if let Some(host) = url.host_str() {
+         let h = host.trim_end_matches('.').to_ascii_lowercase();
+-        if h == "openuu-relay.1kb.ren"
+-            || h.ends_with(".workers.dev")
++        if h.ends_with(".workers.dev")
+             || h.ends_with(".trycloudflare.com")
+         {
+             return true;
+@@ -1046,85 +1041,22 @@ pub async fn bind_iroh_endpoint_with_port(
+         .send_window(192 * 1024)
+         .build();
+ 
+-    let custom_relays = parse_custom_relay_urls(&identity.wan_config.relay_url);
+-    let relay_token = identity.wan_config.relay_auth_token.trim();
+-
+-    // Run domestic STUN NAT pre-probing and custom Relay HTTP health checks concurrently so STUN adds ~0ms startup delay!
+-    let (stun_outcome, healthy_custom_cfgs) = if local_only_no_relay {
+-        (StunProbeOutcome::default(), Vec::new())
+-    } else if !custom_relays.is_empty() && prefer_custom_relay_first {
+-        tokio::join!(
+-            probe_stun_nat_mapping(preferred_port),
+-            probe_reachable_relay_configs(
+-                &custom_relays,
+-                identity.wan_config.allow_insecure_tls,
+-                relay_token,
+-            )
+-        )
+-    } else {
+-        (probe_stun_nat_mapping(preferred_port).await, Vec::new())
+-    };
++    // UbuBeam (DDDIGITAL), modified from OpenUU v0.10.1: direct connections only. No relay, STUN or address lookup,
++    // whatever the stored config or the caller says.
++    let _ = (local_only_no_relay, prefer_custom_relay_first);
++    let local_only_no_relay = true;
++    let stun_outcome = StunProbeOutcome::default();
+ 
+     let make_base_builder = |quic_cfg: QuicTransportConfig| -> iroh::endpoint::Builder {
+-        let mut builder = if local_only_no_relay {
+-            Endpoint::builder(presets::Minimal)
+-                .clear_address_lookup()
+-                .relay_mode(RelayMode::Disabled)
+-        } else if !custom_relays.is_empty() && !identity.wan_config.enable_public_fallback {
+-            // Strict private relay mode (e.g. Cloudflare Tunnel / Hong Kong self-hosted relay only, zero overseas n0 traffic)
+-            let cfgs: Vec<RelayConfig> = custom_relays
+-                .iter()
+-                .cloned()
+-                .map(|u| build_relay_config(u, None, relay_token))
+-                .collect();
+-            Endpoint::builder(presets::Minimal)
+-                .clear_address_lookup()
+-                .relay_mode(RelayMode::Custom(RelayMap::from_iter(cfgs)))
+-        } else if !custom_relays.is_empty() && prefer_custom_relay_first {
+-            // True cascading fallback for Host: anchor on healthy custom relay(s) first;
+-            // only fall back to overseas public n0 relays when every custom relay is unreachable.
+-            if !healthy_custom_cfgs.is_empty() {
+-                Endpoint::builder(presets::Minimal)
+-                    .clear_address_lookup()
+-                    .relay_mode(RelayMode::Custom(RelayMap::from_iter(
+-                        healthy_custom_cfgs.clone(),
+-                    )))
+-            } else {
+-                let mut b = Endpoint::builder(presets::N0);
+-                if !identity.wan_config.coord_url.trim().is_empty() {
+-                    b = b.clear_address_lookup();
+-                }
+-                b
+-            }
+-        } else if !custom_relays.is_empty() {
+-            // Client custom-relay-first mode: anchor strictly on configured custom relay(s)
+-            // (e.g. 29ms Singapore openuu-relay.1kb.ren) instead of merging overseas n0 relays
+-            // (which cause DNS failures on China Mobile 5G and cause iroh to pick US-West as home relay!).
+-            let cfgs: Vec<RelayConfig> = custom_relays
+-                .iter()
+-                .cloned()
+-                .map(|u| build_relay_config(u, None, relay_token))
+-                .collect();
+-            let relay_map = RelayMap::from_iter(cfgs);
+-            Endpoint::builder(presets::Minimal)
+-                .clear_address_lookup()
+-                .relay_mode(RelayMode::Custom(relay_map))
+-        } else {
+-            Endpoint::builder(presets::N0)
+-        };
+-
+-        if identity.wan_config.allow_insecure_tls {
+-            builder = builder.ca_tls_config(CaTlsConfig::custom_server_cert_verifier(Arc::new(
+-                |_provider| Ok(Arc::new(InsecureRelayTlsVerifier)),
+-            )));
+-        }
+-
+-        builder
++        Endpoint::builder(presets::Minimal)
++            .clear_address_lookup()
++            .relay_mode(RelayMode::Disabled)
+             .secret_key(identity.iroh_secret.clone())
+             .alpns(vec![ALPN_OPENUU.to_vec()])
+             .transport_config(quic_cfg)
+     };
+ 
++    let _ = preferred_port;
+     // Attempt binding the exact STUN-probed UDP port first so external NAT mappings match 1:1
+     if !local_only_no_relay && stun_outcome.bound_v4_port != 0 {
+         let v4_port = stun_outcome.bound_v4_port;
+@@ -1404,13 +1336,9 @@ pub fn build_coord_signing_message(
+     }
+ }
+ 
+-fn build_http_client(allow_insecure_tls: bool) -> Result<reqwest::Client> {
+-    reqwest::Client::builder()
+-        .timeout(Duration::from_secs(6))
+-        .connect_timeout(Duration::from_secs(4))
+-        .danger_accept_invalid_certs(allow_insecure_tls)
+-        .build()
+-        .map_err(|e| OpenUUError::Wan(format!("http client init failed: {e}")))
++// UbuBeam (DDDIGITAL), modified from OpenUU v0.10.1: direct connections only. Every coordination request fails here.
++fn build_http_client(_allow_insecure_tls: bool) -> Result<reqwest::Client> {
++    Err(OpenUUError::Wan("coordination server disabled".into()))
+ }
+ 
+ pub async fn coord_register_heartbeat(
+diff --git a/crates/openuu-core/src/webrtc_p2p.rs b/crates/openuu-core/src/webrtc_p2p.rs
+index d7be920..dc73da4 100644
+--- a/crates/openuu-core/src/webrtc_p2p.rs
++++ b/crates/openuu-core/src/webrtc_p2p.rs
+@@ -56,11 +56,7 @@ const SCTP_MAX_BUFFERED_BYTES: usize = 4 * 1024 * 1024;
+ /// Minimum interval between automatic internal `RequestKeyframe` recoveries per window.
+ const KEYFRAME_RECOVERY_INTERVAL: Duration = Duration::from_millis(350);
+ 
+-const WEBRTC_STUN_SERVERS: &[&str] = &[
+-    "stun.miwifi.com:3478",
+-    "stun.qq.com:3478",
+-    "stun.cloudflare.com:3478",
+-];
++// UbuBeam (DDDIGITAL), modified from OpenUU v0.10.1: direct connections only. No STUN servers.
+ 
+ /// Outgoing message queued for transmission over a WebRTC DataChannel.
+ #[derive(Debug, Clone)]
+@@ -383,55 +379,6 @@ fn local_global_ipv6s() -> Vec<Ipv6Addr> {
+     out
+ }
+ 
+-/// Fast RFC 5389 STUN probe directly on an already-bound IPv4 UDP socket so `str0m` can advertise
+-/// a server-reflexive (`srflx`) candidate matching this exact socket's NAT mapping.
+-async fn probe_srflx_on_socket(sock: &UdpSocket) -> Option<SocketAddr> {
+-    async fn resolve_v4(srv: &str) -> Option<SocketAddr> {
+-        tokio::time::timeout(Duration::from_millis(180), tokio::net::lookup_host(srv))
+-            .await
+-            .ok()?
+-            .ok()?
+-            .find(|a| a.is_ipv4())
+-    }
+-    let (r0, r1, r2) = tokio::join!(
+-        resolve_v4(WEBRTC_STUN_SERVERS[0]),
+-        resolve_v4(WEBRTC_STUN_SERVERS[1]),
+-        resolve_v4(WEBRTC_STUN_SERVERS[2]),
+-    );
+-    let targets: Vec<SocketAddr> = [r0, r1, r2].into_iter().flatten().collect();
+-    if targets.is_empty() {
+-        return None;
+-    }
+-    let mut tx_ids = Vec::with_capacity(targets.len());
+-    for target in targets {
+-        let mut tx_id = [0u8; 12];
+-        rand::thread_rng().fill_bytes(&mut tx_id);
+-        let req = build_stun_binding_request(&tx_id);
+-        if sock.send_to(&req, target).await.is_ok() {
+-            tx_ids.push(tx_id);
+-        }
+-    }
+-    let deadline = tokio::time::Instant::now() + Duration::from_millis(240);
+-    let mut buf = [0u8; 256];
+-    while tokio::time::Instant::now() < deadline {
+-        let rem = deadline.saturating_duration_since(tokio::time::Instant::now());
+-        match tokio::time::timeout(rem, sock.recv_from(&mut buf)).await {
+-            Ok(Ok((n, _from))) => {
+-                for tx_id in &tx_ids {
+-                    if let Some(mapped) = parse_stun_binding_response(&buf[..n], tx_id) {
+-                        if !is_lan_or_private_ip(mapped.ip()) && !is_unusable_direct_ip(mapped.ip())
+-                        {
+-                            return Some(mapped);
+-                        }
+-                    }
+-                }
+-            }
+-            _ => break,
+-        }
+-    }
+-    None
+-}
+-
+ struct BoundCandidateSocket {
+     socket: Arc<UdpSocket>,
+     local_addr: SocketAddr,
+@@ -493,18 +440,7 @@ async fn bind_host_ice_sockets(rtc: &mut Rtc, enable_stun: bool) -> Result<Vec<B
+         ));
+     }
+ 
+-    // 4. Probe external STUN `srflx` on the primary IPv4 socket (fast 280ms cap)
+-    if enable_stun {
+-        if let Some(idx) = primary_v4_idx {
+-            let base_addr = bound[idx].local_addr;
+-            if let Some(ext_addr) = probe_srflx_on_socket(&bound[idx].socket).await {
+-                if let Ok(srflx) = Candidate::server_reflexive(ext_addr, base_addr, Protocol::Udp) {
+-                    debug!(%ext_addr, %base_addr, "WebRTC Host gathered STUN srflx candidate");
+-                    rtc.add_local_candidate(srflx);
+-                }
+-            }
+-        }
+-    }
++    let _ = (enable_stun, primary_v4_idx);
+ 
+     Ok(bound)
+ }

@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Source code of UbuBeam 0.4.13 (the Ubuntu client) in `ububeam/`.
+
 ## [1.0.32]
 
 ### Changed

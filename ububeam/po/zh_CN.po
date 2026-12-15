@@ -1,0 +1,628 @@
+# zh_CN
+# Da rivedere da madrelingua (traduzione generata, coerente con UbuScale/UbuShift)
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ububeam/flow.py:27
+msgid "The pointer moves to the Mac from the left edge"
+msgstr "指针从左边缘切换到 Mac"
+
+#: ububeam/flow.py:28
+msgid "The pointer moves to the Mac from the right edge"
+msgstr "指针从右边缘切换到 Mac"
+
+#: ububeam/flow.py:29
+msgid "The pointer moves to the Mac from the top edge"
+msgstr "指针从上边缘切换到 Mac"
+
+#: ububeam/flow.py:30
+msgid "The pointer moves to the Mac from the bottom edge"
+msgstr "指针从下边缘切换到 Mac"
+
+#: ububeam/flow.py:32
+msgid "Shift"
+msgstr "Shift"
+
+#: ububeam/flow.py:26
+msgid "Left"
+msgstr "左侧"
+
+#: ububeam/flow.py:26
+msgid "Right"
+msgstr "右侧"
+
+#: ububeam/flow.py:26
+msgid "Above"
+msgstr "上方"
+
+#: ububeam/flow.py:26
+msgid "Below"
+msgstr "下方"
+
+#: ububeam/flowpage.py:120
+msgid "Waiting for the Mac."
+msgstr "正在等待 Mac。"
+
+#: ububeam/flowpage.py:120
+msgid "On the Mac open UbuBeam Host and choose “UbuFlow”"
+msgstr "在 Mac 上打开 UbuBeam Host 并选择“UbuFlow”"
+
+#: ububeam/flowpage.py:126
+msgid "Cancel"
+msgstr "取消"
+
+#: ububeam/flowpage.py:127
+msgid "Remove"
+msgstr "移除"
+
+#: ububeam/flowpage.py:62
+msgid "Granted"
+msgstr "已授权"
+
+#: ububeam/flowpage.py:62
+msgid "Waiting for your answer"
+msgstr "等待你的回应"
+
+#: ububeam/flowpage.py:63
+msgid "Denied"
+msgstr "已拒绝"
+
+#: ububeam/flowpage.py:63
+msgid "To be granted"
+msgstr "待授权"
+
+#: ububeam/flowpage.py:64
+msgid "Authorized"
+msgstr "已认证"
+
+#: ububeam/flowpage.py:88
+msgid "Preview: UbuFlow is still in testing. The clipboard is not shared."
+msgstr "预览：UbuFlow 仍在测试中。剪贴板不共享。"
+
+#: ububeam/flowpage.py:113
+msgid "UbuFlow reported a problem:"
+msgstr "UbuFlow 报告了问题："
+
+#: ububeam/flowpage.py:113
+msgid "turn it off and on again"
+msgstr "请关闭后重新开启"
+
+#: ububeam/flowpage.py:115
+msgid "Enter the Mac’s address."
+msgstr "请输入 Mac 的地址。"
+
+#: ububeam/flowpage.py:115
+msgid "It also applies to the Mac apps."
+msgstr "它同样适用于 Mac 的应用。"
+
+#: ububeam/flowpage.py:117
+msgid "Starting UbuFlow…"
+msgstr "正在启动 UbuFlow…"
+
+#: ububeam/flowpage.py:117
+msgid "It works in the background, without windows."
+msgstr "它在后台运行，没有窗口。"
+
+#: ububeam/flowpage.py:123
+msgid "Remove the device?"
+msgstr "移除该设备？"
+
+#: ububeam/flowpage.py:157
+msgid "Only devices you have authorized can connect"
+msgstr "只有你已认证的设备才能连接"
+
+#: ububeam/flowpage.py:160
+msgid "Allow…"
+msgstr "允许…"
+
+#: ububeam/flowpage.py:162
+msgid "The firewall is on"
+msgstr "防火墙已开启"
+
+#: ububeam/flowpage.py:174
+msgid "Permissions on this computer"
+msgstr "此电脑的权限"
+
+#: ububeam/flowpage.py:177
+msgid "Receive mouse and keyboard from the Mac"
+msgstr "从 Mac 接收鼠标和键盘"
+
+#: ububeam/flowpage.py:177
+msgid "The Mac can move the pointer and type here."
+msgstr "Mac 可以移动指针并在此输入。"
+
+#: ububeam/flowpage.py:179
+msgid "Send mouse and keyboard to the Mac"
+msgstr "将鼠标和键盘发送到 Mac"
+
+#: ububeam/flowpage.py:180
+msgid "GNOME asks for confirmation in its own window. Only you can allow it. Pressed keys are never recorded."
+msgstr "GNOME 会在它自己的窗口中请求确认。只有你可以允许。按下的按键绝不会被记录。"
+
+#: ububeam/flowpage.py:190
+msgid "Permissions on the Mac"
+msgstr "Mac 上的权限"
+
+#: ububeam/flowpage.py:191
+msgid "System Settings, Privacy & Security"
+msgstr "系统设置，隐私与安全性"
+
+#: ububeam/flowpage.py:192
+msgid "Turn on Accessibility (and Input Monitoring, if asked) for UbuBeam Host. Only you can allow it."
+msgstr "为 UbuBeam Host 开启“辅助功能”（如被要求，还有“输入监控”）。只有你可以允许。"
+
+#: ububeam/flowpage.py:196
+msgid "Pairing · only devices whose fingerprint you authorize can connect: compare it on both screens"
+msgstr "配对 · 只有你认证了指纹的设备才能连接：请在两个屏幕上比对"
+
+#: ububeam/flowpage.py:205
+msgid "Authorize"
+msgstr "认证"
+
+#: ububeam/flowpage.py:212
+msgid "Copy"
+msgstr "复制"
+
+#: ububeam/flowpage.py:215
+msgid "This computer"
+msgstr "此电脑"
+
+#: ububeam/flowpage.py:217
+msgid "Authorize the Mac’s fingerprint"
+msgstr "认证 Mac 的指纹"
+
+#: ububeam/flowpage.py:241
+msgid "This is not a valid fingerprint"
+msgstr "这不是有效的指纹"
+
+#: ububeam/flowpage.py:269
+msgid "Copied"
+msgstr "已复制"
+
+#: ububeam/flowpage.py:154
+msgid "Take back control"
+msgstr "夺回控制"
+
+#: ububeam/flowpage.py:168
+msgid "Allowed"
+msgstr "已允许"
+
+#: ububeam/flowpage.py:185
+msgid "Allow"
+msgstr "允许"
+
+#: ububeam/flowpage.py:207
+msgid "A device wants to connect"
+msgstr "有设备想要连接"
+
+#: ububeam/flowpage.py:216
+msgid "Fingerprint not available yet"
+msgstr "指纹暂不可用"
+
+#: ububeam/flowpage.py:256
+msgid "Port allowed in the firewall"
+msgstr "端口已在防火墙中放行"
+
+#: ububeam/flowpage.py:282
+msgid "UbuFlow is not responding"
+msgstr "UbuFlow 没有响应"
+
+#: ububeam/flowpage.py:124
+msgid "{} will no longer be able to connect until you authorize it again."
+msgstr "在你再次认证之前，{} 将无法连接。"
+
+#: ububeam/flowpage.py:125
+msgid "Authorized device"
+msgstr "已认证的设备"
+
+#: ububeam/flowpage.py:157
+msgid "UDP port {}"
+msgstr "UDP 端口 {}"
+
+#: ububeam/flowpage.py:260
+msgid "The firewall was not changed"
+msgstr "防火墙未被修改"
+
+#: ububeam/flowpage.py:154
+msgid "Press the four left-hand keys together"
+msgstr "同时按下左侧的四个键"
+
+#: ububeam/flowpage.py:163
+msgid "If the Mac cannot reach this computer, allow port {port} only from {ip}. You will be asked for the password."
+msgstr "如果 Mac 无法访问这台电脑，请仅放行来自 {ip} 的端口 {port}。系统会要求你输入密码。"
+
+#: ububeam/flowpage.py:165
+msgid "If the Mac cannot reach this computer, allow port {port} from the whole network. You will be asked for the password."
+msgstr "如果 Mac 无法访问这台电脑，请放行来自整个网络的端口 {port}。系统会要求你输入密码。"
+
+#: ububeam/flowpage.py:203
+msgid "Fingerprint {}"
+msgstr "指纹 {}"
+
+#: ububeam/flowpage.py:208
+msgid "Fingerprint {}: authorize it only if the Mac shows the same"
+msgstr "指纹 {}：仅当 Mac 显示相同指纹时才认证"
+
+#: ububeam/flowpage.py:215
+msgid "Fingerprint {}, to authorize on the Mac"
+msgstr "指纹 {}，需在 Mac 上认证"
+
+#: ububeam/keys.py:10
+msgid "Resolving address {}..."
+msgstr "正在解析地址 {}..."
+
+#: ububeam/keys.py:11
+msgid "Secure handshake and identity check with {}"
+msgstr "与 {} 进行安全握手和身份验证"
+
+#: ububeam/keys.py:12
+msgid "Connected to {}"
+msgstr "已连接到 {}"
+
+#: ububeam/keys.py:13
+msgid "Disconnected from the Mac"
+msgstr "已与 Mac 断开"
+
+#: ububeam/keys.py:14
+msgid "Wrong PIN"
+msgstr "PIN 错误"
+
+#: ububeam/keys.py:15
+msgid "Too many attempts, try again later"
+msgstr "尝试次数过多，请稍后再试"
+
+#: ububeam/keys.py:16
+msgid "Connection timed out: the Mac is not responding"
+msgstr "连接超时：Mac 没有响应"
+
+#: ububeam/keys.py:17
+msgid "Handshake timed out: the Mac is not responding"
+msgstr "握手超时：Mac 没有响应"
+
+#: ububeam/keys.py:18
+msgid "Local connection not answering"
+msgstr "本地连接无响应"
+
+#: ububeam/window.py:29
+msgid "Auto"
+msgstr "自动"
+
+#: ububeam/window.py:29
+msgid "High"
+msgstr "高"
+
+#: ububeam/window.py:29
+msgid "Balanced"
+msgstr "均衡"
+
+#: ububeam/window.py:29
+msgid "Smooth"
+msgstr "流畅"
+
+#: ububeam/window.py:29
+msgid "Low"
+msgstr "低"
+
+#: ububeam/window.py:51
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: ububeam/window.py:85
+msgid "About UbuBeam"
+msgstr "关于 UbuBeam"
+
+#: ububeam/window.py:86
+msgid "The Mac needs UbuBeam Host."
+msgstr "Mac 上需要 UbuBeam Host。"
+
+#: ububeam/window.py:244
+msgid "One mouse and one keyboard for both computers."
+msgstr "两台电脑共用一个鼠标和一个键盘。"
+
+#: ububeam/window.py:245
+msgid "Not available: this installation lacks the component that shares mouse and keyboard. Beam still works."
+msgstr "不可用：此安装缺少共享鼠标和键盘的组件。Beam 仍可使用。"
+
+#: ububeam/window.py:270
+msgid "Recent"
+msgstr "最近"
+
+#: ububeam/window.py:273
+msgid "No apps found"
+msgstr "未找到应用"
+
+#: ububeam/window.py:282
+msgid "One click opens the app as a window. Closing it here does not close it on the Mac."
+msgstr "单击即可将应用作为窗口打开。在此关闭它不会在 Mac 上关闭。"
+
+#: ububeam/window.py:316
+msgid "Connect"
+msgstr "连接"
+
+#: ububeam/window.py:332
+msgid "Trial version: video from the Mac, mouse and keyboard may not work well."
+msgstr "试用版：来自 Mac 的视频、鼠标和键盘可能无法正常工作。"
+
+#: ububeam/window.py:70
+msgid "Off"
+msgstr "关闭"
+
+#: ububeam/window.py:71
+msgid "What do you want to use"
+msgstr "你想使用什么"
+
+#: ububeam/window.py:76
+msgid "UbuFlow is not available in this installation"
+msgstr "此安装中没有 UbuFlow"
+
+#: ububeam/window.py:87
+msgid "Close"
+msgstr "关闭"
+
+#: ububeam/window.py:87
+msgid "Minimize"
+msgstr "最小化"
+
+#: ububeam/window.py:87
+msgid "Maximize"
+msgstr "最大化"
+
+#: ububeam/window.py:115
+msgid "UbuFlow is not included in this installation"
+msgstr "此安装不包含 UbuFlow"
+
+#: ububeam/window.py:198
+msgid "Mac address"
+msgstr "Mac 的地址"
+
+#: ububeam/window.py:206
+msgid "The address cannot contain spaces"
+msgstr "地址不能包含空格"
+
+#: ububeam/window.py:247
+msgid "Open the Mac’s apps as windows on this computer."
+msgstr "将 Mac 的应用作为这台电脑的窗口打开。"
+
+#: ububeam/window.py:250
+msgid "Turn on"
+msgstr "开启"
+
+#: ububeam/window.py:268
+msgid "Search for an app"
+msgstr "搜索应用"
+
+#: ububeam/window.py:311
+msgid "PIN (only needed the first time)"
+msgstr "PIN（仅第一次需要）"
+
+#: ububeam/window.py:312
+msgid "Port"
+msgstr "端口"
+
+#: ububeam/window.py:313
+msgid "Connect on startup"
+msgstr "启动时连接"
+
+#: ububeam/window.py:320
+msgid "Video quality"
+msgstr "视频质量"
+
+#: ububeam/window.py:321
+msgid "Auto adapts to the window and the network"
+msgstr "“自动”会适应窗口和网络"
+
+#: ububeam/window.py:326
+msgid "Mac ⌘ on the Ctrl key"
+msgstr "将 Mac 的 ⌘ 映射到 Ctrl 键"
+
+#: ububeam/window.py:326
+msgid "Like on the Mac keyboard"
+msgstr "与 Mac 键盘一致"
+
+#: ububeam/window.py:329
+msgid "Mac sound and shared clipboard"
+msgstr "Mac 声音和共享剪贴板"
+
+#: ububeam/window.py:330
+msgid "Coming soon"
+msgstr "即将推出"
+
+#: ububeam/window.py:366
+msgid "Mouse, scrolling and keyboard go to the window you are using."
+msgstr "鼠标、滚动和键盘作用于你正在使用的窗口。"
+
+#: ububeam/window.py:384
+msgid "The port must be a number between 1 and 65535"
+msgstr "端口必须是 1 到 65535 之间的数字"
+
+#: ububeam/window.py:386
+msgid "Address and PIN are required"
+msgstr "需要地址和 PIN"
+
+#: ububeam/window.py:413
+msgid "Connection not started"
+msgstr "连接未启动"
+
+#: ububeam/window.py:519
+msgid "Could not open the app"
+msgstr "无法打开应用"
+
+#: ububeam/window.py:564
+msgid "Close window"
+msgstr "关闭窗口"
+
+#: ububeam/window.py:140
+msgid "UbuFlow is still on: try again"
+msgstr "UbuFlow 仍处于开启状态：请重试"
+
+#: ububeam/window.py:143
+msgid "Could not start UbuFlow"
+msgstr "无法启动 UbuFlow"
+
+#: ububeam/window.py:155
+msgid "Could not save the settings"
+msgstr "无法保存设置"
+
+#: ububeam/window.py:237
+msgid "UbuFlow stopped"
+msgstr "UbuFlow 已停止"
+
+#: ububeam/window.py:238
+msgid "It closed by itself. For safety, everything is now off."
+msgstr "它自行关闭了。为安全起见，现在一切都已关闭。"
+
+#: ububeam/window.py:254
+msgid "Not available"
+msgstr "不可用"
+
+#: ububeam/window.py:357
+msgid "Connecting…"
+msgstr "正在连接…"
+
+#: ububeam/window.py:400
+msgid "The UbuBeam library cannot be loaded"
+msgstr "无法加载 UbuBeam 库"
+
+#: ububeam/window.py:403
+msgid "Trying again…"
+msgstr "正在重试…"
+
+#: ububeam/window.py:410
+msgid "An address is required"
+msgstr "需要地址"
+
+#: ububeam/window.py:410
+msgid "Enter the IP address or the name of the Mac, not a code"
+msgstr "请输入 Mac 的 IP 地址或名称，而不是代码"
+
+#: ububeam/window.py:422
+msgid "The Mac is not responding"
+msgstr "Mac 没有响应"
+
+#: ububeam/window.py:422
+msgid "Check address, PIN and that the host is on"
+msgstr "请检查地址、PIN 以及主机是否已开机"
+
+#: ububeam/window.py:445
+msgid "The Mac disconnected"
+msgstr "Mac 已断开连接"
+
+#: ububeam/window.py:509
+msgid "All apps · {}"
+msgstr "所有应用 · {}"
+
+#: ububeam/window.py:413
+msgid "Error {}"
+msgstr "错误 {}"
+
+#: ububeam/window.py:251
+msgid "Turn on {}"
+msgstr "开启 {}"
+
+#: ububeam/window.py:450
+msgid "Check the PIN on the Mac"
+msgstr "请检查 Mac 上的 PIN"
+
+#: ububeam/window.py:538
+msgid "Mac · {}"
+msgstr "Mac · {}"
+
+#: ububeam/window.py:558
+msgid "Mac window"
+msgstr "Mac 窗口"
+
+#: ububeam/window.py:493
+msgid "{n} window"
+msgid_plural "{n} windows"
+msgstr[0] "{n} 个窗口"
+
+#: ububeam/flowpage.py:94
+msgid "Mac: {}. Move it with the arrow keys."
+msgstr "Mac：{}。用方向键移动。"
+
+#: ububeam/flowpage.py:165
+msgid "Arrangement"
+msgstr "屏幕排列"
+
+#: ububeam/flowpage.py:166
+msgid "Drag the Mac to where it is"
+msgstr "将 Mac 拖到它实际所在的位置"
+
+#: ububeam/flowpage.py:200
+msgid "Shared mouse"
+msgstr "鼠标共享中"
+
+#: ububeam/window.py:188
+msgid "Not connected"
+msgstr "未连接"
+
+#: ububeam/window.py:57
+msgid "Turn off"
+msgstr "关闭"
+
+#: ububeam/window.py:274
+msgid "The code is only needed the first time."
+msgstr "代码仅在首次连接时需要。"
+
+#: ububeam/window.py:277
+msgid "Mac apps"
+msgstr "Mac 应用"
+
+#: ububeam/window.py:326
+msgid "Forget"
+msgstr "忘记"
+
+#: ububeam/window.py:337
+msgid "Done"
+msgstr "完成"
+
+#: ububeam/window.py:88
+msgid "Settings"
+msgstr "设置"
+
+#: ububeam/window.py:298
+msgid "Open windows"
+msgstr "打开的窗口"
+
+#: ububeam/window.py:331
+msgid "Advanced"
+msgstr "高级"
+
+#: ububeam/window.py:351
+msgid "Forget this Mac?"
+msgstr "忘记这台 Mac？"
+
+#: ububeam/window.py:399
+msgid "Connected"
+msgstr "已连接"
+
+#: ububeam/window.py:399
+msgid "Direct connection"
+msgstr "直接连接"
+
+#: ububeam/window.py:252
+msgid "Choose the same thing on both computers."
+msgstr "请在两台电脑上选择相同的模式。"
+
+#: ububeam/window.py:292
+msgid "The green dot marks apps already open."
+msgstr "绿点表示已经打开的应用。"
+
+#: ububeam/window.py:351
+msgid "The saved address and PIN of {} are removed."
+msgstr "将删除为 {} 保存的地址和 PIN。"
+
+#: ububeam/window.py:403
+msgid "Connect the Mac"
+msgstr "连接 Mac"
+
+#: ububeam/window.py:403
+msgid "Enter the code shown on the Mac"
+msgstr "输入 Mac 上显示的代码"
+
+#: ububeam/keys.py:20
+msgid "Address not found: check the Mac’s address"
+msgstr "找不到地址：请检查 Mac 的地址"

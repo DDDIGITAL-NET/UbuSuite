@@ -1,0 +1,11 @@
+dist/
+ffi/target/
+__pycache__/
+*.so
+packaging/build/
+build-ffi.log
+identity.json
+*.pin
+ffi/target-clean/
+ffi/build/
+locale/
