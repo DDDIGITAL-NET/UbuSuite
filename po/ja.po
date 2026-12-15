@@ -1,0 +1,1112 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+
+#: ubusuite/core.py:63
+msgid "Terminale a Colori"
+msgstr "カラー端末"
+
+#: ubusuite/core.py:63
+msgid "Profili colorati per il terminale"
+msgstr "端末用のカラープロファイル"
+
+#: ubusuite/core.py:53
+msgid "Le app del Mac, qui"
+msgstr "Mac のアプリをここで"
+
+#: ubusuite/core.py:53
+msgid "Serve un Mac"
+msgstr "Mac が必要"
+
+#: ubusuite/core.py:54
+msgid "Serve anche UbuBeam Host sul Mac. In casa basta la stessa rete. Fuori casa aggiungi UbuScale (e Tailscale sul Mac)."
+msgstr "Mac 側にも UbuBeam Host が必要です。自宅では同じネットワークで十分です。外出先では UbuScale（Mac には Tailscale）を追加してください。"
+
+#: ubusuite/core.py:55
+msgid "Libera spazio"
+msgstr "空き容量を増やす"
+
+#: ubusuite/core.py:56
+msgid "Il tablet come pulsantiera"
+msgstr "タブレットをボタンパネルに"
+
+#: ubusuite/core.py:57
+msgid "Poi esci e rientra"
+msgstr "その後、再ログイン"
+
+#: ubusuite/core.py:58
+msgid "Modelli AI sul computer"
+msgstr "コンピューター上の AI モデル"
+
+#: ubusuite/core.py:58
+msgid "Motore e modelli a parte"
+msgstr "エンジンとモデルは別途"
+
+#: ubusuite/core.py:59
+msgid "I tuoi dispositivi vicini"
+msgstr "デバイスをすぐそばに"
+
+#: ubusuite/core.py:59
+msgid "Serve Tailscale"
+msgstr "Tailscale が必要"
+
+#: ubusuite/core.py:159
+msgid "Non rilevata"
+msgstr "検出されません"
+
+#: ubusuite/core.py:100
+msgid ","
+msgstr "."
+
+#: ubusuite/core.py:550
+msgid "File dell’app"
+msgstr "アプリのファイル"
+
+#: ubusuite/core.py:553
+msgid "Componenti di Ubuntu"
+msgstr "Ubuntu のコンポーネント"
+
+#: ubusuite/core.py:550
+msgid "Mancanti o modificati"
+msgstr "欠落または変更あり"
+
+#: ubusuite/core.py:550
+msgid "Integri"
+msgstr "問題なし"
+
+#: ubusuite/core.py:553
+msgid "Presenti"
+msgstr "あり"
+
+#: ubusuite/core.py:553
+msgid "Qualcosa manca"
+msgstr "何かが不足"
+
+#: ubusuite/core.py:567
+msgid "Versione di GNOME"
+msgstr "GNOME のバージョン"
+
+#: ubusuite/core.py:156
+msgid "Altra"
+msgstr "その他"
+
+#: ubusuite/core.py:334
+msgid "Mancano componenti di Ubuntu"
+msgstr "Ubuntu のコンポーネントが不足"
+
+#: ubusuite/core.py:599
+msgid "Aggiornamenti disponibili: {n}"
+msgstr "利用可能な更新: {n}"
+
+#: ubusuite/core.py:333
+msgid "Non su GNOME {v}"
+msgstr "GNOME {v} では不可"
+
+#: ubusuite/core.py:567
+msgid "{v}, supportata"
+msgstr "{v}、対応"
+
+#: ubusuite/core.py:567
+msgid "{v}, non supportata"
+msgstr "{v}、非対応"
+
+#: ubusuite/window.py:57
+msgid "Le mie app"
+msgstr "マイアプリ"
+
+#: ubusuite/window.py:58
+msgid "Rifai la scansione"
+msgstr "もう一度スキャン"
+
+#: ubusuite/window.py:59
+msgid "Informazioni e licenza"
+msgstr "情報とライセンス"
+
+#: ubusuite/window.py:334
+msgid "Leggo il deposito Ubu…"
+msgstr "Ubu リポジトリを読み込み中…"
+
+#: ubusuite/window.py:367
+msgid "Compatibile"
+msgstr "対応"
+
+#: ubusuite/window.py:416
+msgid "Continua"
+msgstr "続ける"
+
+#: ubusuite/window.py:450
+msgid "Faccio i conti…"
+msgstr "計算中…"
+
+#: ubusuite/window.py:524
+msgid "Si stanno accendendo."
+msgstr "有効にしています。"
+
+#: ubusuite/window.py:524
+msgid "Sto rimuovendo."
+msgstr "削除しています。"
+
+#: ubusuite/window.py:525
+msgid "Sto riparando."
+msgstr "修復しています。"
+
+#: ubusuite/window.py:525
+msgid "Torno indietro."
+msgstr "元に戻しています。"
+
+#: ubusuite/window.py:533
+msgid "Chiedo la password…"
+msgstr "パスワードを確認中…"
+
+#: ubusuite/window.py:537
+msgid "Interrompi e ripristina"
+msgstr "中断して復元"
+
+#: ubusuite/window.py:538
+msgid "Mostra dettagli"
+msgstr "詳細を表示"
+
+#: ubusuite/window.py:789
+msgid "Le impostazioni restano: se la reinstalli le ritrovi."
+msgstr "設定は残ります。再インストールすれば元どおりです。"
+
+#: ubusuite/window.py:789
+msgid "Rimuovi"
+msgstr "削除"
+
+#: ubusuite/window.py:833
+msgid "Cerco aggiornamenti…"
+msgstr "更新を確認中…"
+
+#: ubusuite/window.py:891
+msgid "Cerca aggiornamenti da sola"
+msgstr "更新を自動で確認"
+
+#: ubusuite/window.py:891
+msgid "Istantanea prima di ogni modifica"
+msgstr "変更のたびにスナップショット"
+
+#: ubusuite/window.py:921
+msgid "Registro delle operazioni"
+msgstr "操作ログ"
+
+#: ubusuite/window.py:933
+msgid "Ripristina un’istantanea"
+msgstr "スナップショットを復元"
+
+#: ubusuite/window.py:933
+msgid "Rimette le app Ubu e le loro impostazioni com’erano in quel momento."
+msgstr "Ubu アプリと設定をその時点の状態に戻します。"
+
+#: ubusuite/window.py:934
+msgid "Ripristina"
+msgstr "復元"
+
+#: ubusuite/window.py:961
+msgid "Rimuovere UbuSuite?"
+msgstr "UbuSuite を削除しますか？"
+
+#: ubusuite/window.py:961
+msgid "Le app restano, ma senza UbuSuite non si aggiornano da qui."
+msgstr "アプリは残りますが、UbuSuite がないとここから更新できません。"
+
+#: ubusuite/window.py:972
+msgid "Chiudi"
+msgstr "閉じる"
+
+#: ubusuite/window.py:981
+msgid "Rapporto tecnico"
+msgstr "技術レポート"
+
+#: ubusuite/window.py:981
+msgid "Senza dati personali"
+msgstr "個人データなし"
+
+#: ubusuite/window.py:984
+msgid "Le app Ubu le gestisce già il Centro di UbuOS.\nNon ho cambiato niente."
+msgstr "Ubu アプリはすでに UbuOS センターが管理しています。\n何も変更していません。"
+
+#: ubusuite/window.py:1082
+msgid "Svuota il cestino e togli i file grandi, poi premi «Ricontrolla»."
+msgstr "ゴミ箱を空にして大きなファイルを削除してから「再確認」を押してください。"
+
+#: ubusuite/window.py:50
+msgid "Riduci"
+msgstr "最小化"
+
+#: ubusuite/window.py:51
+msgid "Ingrandisci"
+msgstr "最大化"
+
+#: ubusuite/window.py:65
+msgid "Menu"
+msgstr "メニュー"
+
+#: ubusuite/window.py:78
+msgid "Programma: GPL-3.0-or-later"
+msgstr "プログラム: GPL-3.0-or-later"
+
+#: ubusuite/window.py:78
+msgid "Software libero, senza alcuna garanzia"
+msgstr "無保証の自由ソフトウェア"
+
+#: ubusuite/window.py:80
+msgid "Grafica: CC BY-SA 4.0"
+msgstr "グラフィック: CC BY-SA 4.0"
+
+#: ubusuite/window.py:80
+msgid "Icone e disegni"
+msgstr "アイコンとイラスト"
+
+#: ubusuite/window.py:82
+msgid "Il sito di DDDIGITAL"
+msgstr "DDDIGITAL のサイト"
+
+#: ubusuite/window.py:84
+msgid "Codice e novità"
+msgstr "コードとお知らせ"
+
+#: ubusuite/window.py:86
+msgid "Contatto"
+msgstr "連絡先"
+
+#: ubusuite/window.py:94
+msgid "Licenze delle app Ubu"
+msgstr "Ubu アプリのライセンス"
+
+#: ubusuite/window.py:112
+msgid "Testo non trovato. È anche in /usr/share/common-licenses/GPL-3."
+msgstr "本文が見つかりません。/usr/share/common-licenses/GPL-3 にもあります。"
+
+#: ubusuite/window.py:136
+msgid "Un momento"
+msgstr "お待ちください"
+
+#: ubusuite/window.py:136
+msgid "Sto ancora lavorando: potrai chiudere appena finito."
+msgstr "作業中です。終わり次第閉じられます。"
+
+#: ubusuite/window.py:179
+msgid "Annulla"
+msgstr "キャンセル"
+
+#: ubusuite/window.py:248
+msgid "Sistema"
+msgstr "システム"
+
+#: ubusuite/window.py:248
+msgid "Desktop"
+msgstr "デスクトップ"
+
+#: ubusuite/window.py:249
+msgid "Spazio libero"
+msgstr "空き容量"
+
+#: ubusuite/window.py:250
+msgid "Memoria"
+msgstr "メモリ"
+
+#: ubusuite/window.py:250
+msgid "Grafica"
+msgstr "グラフィック"
+
+#: ubusuite/window.py:250
+msgid "Estensioni"
+msgstr "拡張機能"
+
+#: ubusuite/window.py:301
+msgid "Le tue scelte restano"
+msgstr "選択内容は残ります"
+
+#: ubusuite/window.py:305
+msgid "Serve per scaricare le app"
+msgstr "アプリのダウンロードに必要"
+
+#: ubusuite/window.py:307
+msgid "Il tuo computer è pronto."
+msgstr "コンピューターの準備ができました。"
+
+#: ubusuite/window.py:357
+msgid "Non ancora disponibile"
+msgstr "まだ利用できません"
+
+#: ubusuite/window.py:364
+msgid "Già installata"
+msgstr "インストール済み"
+
+#: ubusuite/window.py:481
+msgid "Dal deposito Ubu, firmato"
+msgstr "署名付き Ubu リポジトリから"
+
+#: ubusuite/window.py:496
+msgid "Non tocco tema, sfondo, avvio o file"
+msgstr "テーマ、壁紙、起動、ファイルには触れません"
+
+#: ubusuite/window.py:497
+msgid "Aggiungo solo il deposito Ubu. Le app si rimuovono da qui"
+msgstr "追加するのは Ubu リポジトリだけ。アプリはここから削除できます"
+
+#: ubusuite/window.py:500
+msgid "Istantanea prima di iniziare"
+msgstr "開始前にスナップショット"
+
+#: ubusuite/window.py:503
+msgid "Ecco cosa succede."
+msgstr "これから行うことです。"
+
+#: ubusuite/window.py:508
+msgid "Chiederò la password una volta sola."
+msgstr "パスワードの確認は一度だけです。"
+
+#: ubusuite/window.py:509
+msgid "Indietro"
+msgstr "戻る"
+
+#: ubusuite/window.py:509
+msgid "Installa"
+msgstr "インストール"
+
+#: ubusuite/window.py:528
+msgid "In attesa"
+msgstr "待機中"
+
+#: ubusuite/window.py:539
+msgid "Puoi continuare a usare il computer."
+msgstr "コンピューターは使い続けられます。"
+
+#: ubusuite/window.py:586
+msgid "Mi fermo…"
+msgstr "停止しています…"
+
+#: ubusuite/window.py:644
+msgid "Tutto acceso."
+msgstr "すべて有効です。"
+
+#: ubusuite/window.py:744
+msgid "Apri"
+msgstr "開く"
+
+#: ubusuite/window.py:744
+msgid "Ripara"
+msgstr "修復"
+
+#: ubusuite/window.py:772
+msgid "Cancella anche le impostazioni"
+msgstr "設定も消去"
+
+#: ubusuite/window.py:868
+msgid "UbuSuite è aggiornata"
+msgstr "UbuSuite は最新です"
+
+#: ubusuite/window.py:868
+msgid "Chiudila e riaprila per usare la versione nuova."
+msgstr "新しいバージョンを使うには、一度閉じて開き直してください。"
+
+#: ubusuite/window.py:920
+msgid "Il registro è vuoto."
+msgstr "ログは空です。"
+
+#: ubusuite/window.py:948
+msgid "Rimuovi anche le app Ubu"
+msgstr "Ubu アプリも削除"
+
+#: ubusuite/window.py:980
+msgid "Causa: un pacchetto non si è installato"
+msgstr "原因: パッケージをインストールできませんでした"
+
+#: ubusuite/window.py:980
+msgid "Il rapporto tecnico dice quale"
+msgstr "どれかは技術レポートに記載されています"
+
+#: ubusuite/window.py:983
+msgid "Su UbuOS non serve."
+msgstr "UbuOS では不要です。"
+
+#: ubusuite/window.py:79
+msgid "Testo GPL"
+msgstr "GPL 本文"
+
+#: ubusuite/window.py:81
+msgid "Testo CC"
+msgstr "CC 本文"
+
+#: ubusuite/window.py:83
+msgid "Visita"
+msgstr "開く"
+
+#: ubusuite/window.py:85
+msgid "Apri GitHub"
+msgstr "GitHub を開く"
+
+#: ubusuite/window.py:87
+msgid "Scrivi"
+msgstr "連絡する"
+
+#: ubusuite/window.py:226
+msgid "Prima guardo il tuo computer. Non cambio niente finché non lo dici tu."
+msgstr "まずコンピューターを確認します。指示があるまで何も変更しません。"
+
+#: ubusuite/window.py:227
+msgid "Inizia"
+msgstr "始める"
+
+#: ubusuite/window.py:257
+msgid "Sto guardando il tuo computer…"
+msgstr "コンピューターを確認中…"
+
+#: ubusuite/window.py:301
+msgid "Presente"
+msgstr "あり"
+
+#: ubusuite/window.py:303
+msgid "Le trovi in «Le mie app»"
+msgstr "「マイアプリ」にあります"
+
+#: ubusuite/window.py:305
+msgid "Rete collegata"
+msgstr "ネットワーク接続あり"
+
+#: ubusuite/window.py:305
+msgid "Rete assente"
+msgstr "ネットワークなし"
+
+#: ubusuite/window.py:308
+msgid "Ubuntu e GNOME vanno bene per le app Ubu."
+msgstr "Ubuntu と GNOME は Ubu アプリに対応しています。"
+
+#: ubusuite/window.py:313
+msgid "Scegli le app"
+msgstr "アプリを選ぶ"
+
+#: ubusuite/window.py:432
+msgid "Quali vuoi?"
+msgstr "どれを使いますか？"
+
+#: ubusuite/window.py:434
+msgid "Le app spente hanno scritto il motivo: restano così, il resto va."
+msgstr "無効なアプリには理由が表示されます。そのままで、ほかは利用できます。"
+
+#: ubusuite/window.py:439
+msgid "Tutte"
+msgstr "すべて"
+
+#: ubusuite/window.py:487
+msgid "Il tuo dock di ora resta finché non lo cambi tu"
+msgstr "今のドックは、自分で変えるまでそのままです"
+
+#: ubusuite/window.py:491
+msgid "UbuBeam Host…"
+msgstr "UbuBeam Host…"
+
+#: ubusuite/window.py:495
+msgid "La versione di ora non è più nel deposito: se qualcosa fallisce non posso rimetterla"
+msgstr "現在のバージョンはリポジトリにもうありません。失敗しても戻せません"
+
+#: ubusuite/window.py:504
+msgid "Elenco dei pacchetti e impostazioni"
+msgstr "パッケージ一覧と設定"
+
+#: ubusuite/window.py:621
+msgid "Non ho cambiato niente."
+msgstr "何も変更していません。"
+
+#: ubusuite/window.py:649
+msgid "Più tardi"
+msgstr "後で"
+
+#: ubusuite/window.py:687
+msgid "Installare {app}?"
+msgstr "{app} をインストールしますか？"
+
+#: ubusuite/window.py:709
+msgid "Non installata"
+msgstr "未インストール"
+
+#: ubusuite/window.py:759
+msgid "Prova con «Ripara»."
+msgstr "「修復」を試してください。"
+
+#: ubusuite/window.py:788
+msgid "Rimuovere {app}?"
+msgstr "{app} を削除しますか？"
+
+#: ubusuite/window.py:796
+msgid "Controllo {app}…"
+msgstr "{app} を確認中…"
+
+#: ubusuite/window.py:804
+msgid "Ho trovato cosa non va."
+msgstr "問題が見つかりました。"
+
+#: ubusuite/window.py:804
+msgid "Va tutto bene."
+msgstr "すべて正常です。"
+
+#: ubusuite/window.py:840
+msgid "Un aggiornamento."
+msgstr "更新が 1 件あります。"
+
+#: ubusuite/window.py:843
+msgid "Aggiorna"
+msgstr "更新"
+
+#: ubusuite/window.py:846
+msgid "Riapri UbuSuite al termine"
+msgstr "完了後に UbuSuite を開き直す"
+
+#: ubusuite/window.py:851
+msgid "Aggiorna tutto"
+msgstr "すべて更新"
+
+#: ubusuite/window.py:855
+msgid "Già aggiornate"
+msgstr "最新です"
+
+#: ubusuite/window.py:889
+msgid "Automatico"
+msgstr "自動"
+
+#: ubusuite/window.py:889
+msgid "Chiaro"
+msgstr "ライト"
+
+#: ubusuite/window.py:889
+msgid "Scuro"
+msgstr "ダーク"
+
+#: ubusuite/window.py:893
+msgid "Una volta al giorno, installa solo se lo dici tu"
+msgstr "1 日 1 回。インストールは指示があったときだけ"
+
+#: ubusuite/window.py:895
+msgid "Tengo le ultime 3"
+msgstr "直近の 3 件を保存します"
+
+#: ubusuite/window.py:899
+msgid "Aspetto"
+msgstr "外観"
+
+#: ubusuite/window.py:900
+msgid "Resta sul computer, non viene inviato"
+msgstr "コンピューター内に残り、送信されません"
+
+#: ubusuite/window.py:902
+msgid "Rifai la scansione del computer"
+msgstr "コンピューターを再スキャン"
+
+#: ubusuite/window.py:902
+msgid "Utile dopo un aggiornamento di Ubuntu"
+msgstr "Ubuntu の更新後に便利です"
+
+#: ubusuite/window.py:906
+msgid "Rimuovi UbuSuite"
+msgstr "UbuSuite を削除"
+
+#: ubusuite/window.py:906
+msgid "Le app possono restare"
+msgstr "アプリは残せます"
+
+#: ubusuite/window.py:939
+msgid "Istantanea ripristinata"
+msgstr "スナップショットを復元しました"
+
+#: ubusuite/window.py:939
+msgid "Esci e rientra se usi Dock o Widgets."
+msgstr "Dock や Widgets を使う場合は再ログインしてください。"
+
+#: ubusuite/window.py:957
+msgid "UbuSuite è stata rimossa"
+msgstr "UbuSuite を削除しました"
+
+#: ubusuite/window.py:957
+msgid "Puoi chiudere questa finestra."
+msgstr "このウィンドウは閉じてかまいません。"
+
+#: ubusuite/window.py:144
+msgid "Aggiornamenti"
+msgstr "更新"
+
+#: ubusuite/window.py:145
+msgid "Altro"
+msgstr "その他"
+
+#: ubusuite/window.py:145
+msgid "Impostazioni"
+msgstr "設定"
+
+#: ubusuite/window.py:265
+msgid "Non GNOME"
+msgstr "GNOME なし"
+
+#: ubusuite/window.py:300
+msgid "{app} {v} è già installata"
+msgstr "{app} {v} はインストール済みです"
+
+#: ubusuite/window.py:306
+msgid "A posto"
+msgstr "問題なし"
+
+#: ubusuite/window.py:306
+msgid "Da collegare"
+msgstr "要接続"
+
+#: ubusuite/window.py:362
+msgid "Aggiorna da {v}"
+msgstr "{v} から更新"
+
+#: ubusuite/window.py:420
+msgid "{n} app"
+msgstr "アプリ {n} 個"
+
+#: ubusuite/window.py:478
+msgid "App da installare: {n}"
+msgstr "インストールするアプリ: {n}"
+
+#: ubusuite/window.py:480
+msgid "da aggiornare: {n}"
+msgstr "更新: {n}"
+
+#: ubusuite/window.py:482
+msgid "Da scaricare {a}, occupa {b}"
+msgstr "ダウンロード {a}、使用容量 {b}"
+
+#: ubusuite/window.py:483
+msgid "Compresi i componenti di Ubuntu. Restano {libero} liberi"
+msgstr "Ubuntu のコンポーネントを含みます。空き {libero} が残ります"
+
+#: ubusuite/window.py:556
+msgid "Non si interrompe a metà di un’installazione"
+msgstr "インストールの途中では中断しません"
+
+#: ubusuite/window.py:621
+msgid "Autorizzazione annullata."
+msgstr "認証がキャンセルされました。"
+
+#: ubusuite/window.py:622
+msgid "Ti sei fermato prima dell’installazione."
+msgstr "インストール前に停止しました。"
+
+#: ubusuite/window.py:639
+msgid "App installate: {n}"
+msgstr "インストールしたアプリ: {n}"
+
+#: ubusuite/window.py:641
+msgid "aggiornate: {n}"
+msgstr "更新済み: {n}"
+
+#: ubusuite/window.py:648
+msgid "Il resto si apre subito"
+msgstr "ほかはすぐに開けます"
+
+#: ubusuite/window.py:738
+msgid "Scegli un’app per aprirla, ripararla o rimuoverla."
+msgstr "アプリを選んで、開く・修復・削除ができます。"
+
+#: ubusuite/window.py:803
+msgid "Da riparare"
+msgstr "要修復"
+
+#: ubusuite/window.py:803
+msgid "Da sapere"
+msgstr "お知らせ"
+
+#: ubusuite/window.py:841
+msgid "Tutto aggiornato."
+msgstr "すべて最新です。"
+
+#: ubusuite/window.py:897
+msgid "Ancora nessuna"
+msgstr "まだありません"
+
+#: ubusuite/window.py:898
+msgid "Scegli…"
+msgstr "選ぶ…"
+
+#: ubusuite/window.py:899
+msgid "Segue il sistema"
+msgstr "システムに合わせる"
+
+#: ubusuite/window.py:899
+msgid "Scelto da te"
+msgstr "自分で選択"
+
+#: ubusuite/window.py:903
+msgid "Scansiona"
+msgstr "スキャン"
+
+#: ubusuite/window.py:905
+msgid "Mostra"
+msgstr "表示"
+
+#: ubusuite/window.py:907
+msgid "Rimuovi…"
+msgstr "削除…"
+
+#: ubusuite/window.py:975
+msgid "Causa: un altro programma stava installando"
+msgstr "原因: 別のプログラムがインストール中でした"
+
+#: ubusuite/window.py:975
+msgid "Chiudi il gestore aggiornamenti e riprova"
+msgstr "アップデートマネージャーを閉じて再試行してください"
+
+#: ubusuite/window.py:976
+msgid "Causa: il disco si è riempito"
+msgstr "原因: ディスクがいっぱいになりました"
+
+#: ubusuite/window.py:976
+msgid "Libera spazio e riprova"
+msgstr "空き容量を増やして再試行してください"
+
+#: ubusuite/window.py:977
+msgid "Causa: lo scaricamento si è interrotto"
+msgstr "原因: ダウンロードが中断されました"
+
+#: ubusuite/window.py:977
+msgid "Controlla la rete e riprova"
+msgstr "ネットワークを確認して再試行してください"
+
+#: ubusuite/window.py:978
+msgid "Causa: la firma del deposito non torna"
+msgstr "原因: リポジトリの署名が一致しません"
+
+#: ubusuite/window.py:978
+msgid "Non installo pacchetti che non posso verificare"
+msgstr "検証できないパッケージはインストールしません"
+
+#: ubusuite/window.py:979
+msgid "Causa: i componenti non si accordano"
+msgstr "原因: コンポーネントが整合しません"
+
+#: ubusuite/window.py:979
+msgid "Aggiorna Ubuntu e riprova"
+msgstr "Ubuntu を更新して再試行してください"
+
+#: ubusuite/window.py:987
+msgid "Serve Ubuntu 24.04 o 26.04."
+msgstr "Ubuntu 24.04 または 26.04 が必要です。"
+
+#: ubusuite/window.py:987
+msgid "Serve il desktop GNOME."
+msgstr "GNOME デスクトップが必要です。"
+
+#: ubusuite/window.py:988
+msgid "Serve un computer a 64 bit (amd64)."
+msgstr "64 ビット（amd64）のコンピューターが必要です。"
+
+#: ubusuite/window.py:989
+msgid "Questo computer ha {nome} {v}.\nNon ho cambiato niente."
+msgstr "このコンピューターは {nome} {v} です。\n何も変更していません。"
+
+#: ubusuite/window.py:991
+msgid "Versione non supportata"
+msgstr "非対応のバージョン"
+
+#: ubusuite/window.py:991
+msgid "Il desktop GNOME non c’è"
+msgstr "GNOME デスクトップがありません"
+
+#: ubusuite/window.py:992
+msgid "Processore non supportato"
+msgstr "非対応のプロセッサー"
+
+#: ubusuite/window.py:994
+msgid "Ubuntu 24.04 o 26.04 con GNOME"
+msgstr "GNOME を搭載した Ubuntu 24.04 または 26.04"
+
+#: ubusuite/window.py:995
+msgid "Come aggiornare Ubuntu"
+msgstr "Ubuntu のアップグレード方法"
+
+#: ubusuite/window.py:1012
+msgid "Per scaricare le app serve internet. La tua scelta è salva:\nriparto da sola appena la rete torna."
+msgstr "アプリのダウンロードにはインターネットが必要です。選択内容は保存しました。\nネットワークが戻り次第、自動で再開します。"
+
+#: ubusuite/window.py:90
+msgid "GPL-3.0-or-later, con librerie di terzi a licenza libera"
+msgstr "GPL-3.0-or-later（自由ライセンスの第三者ライブラリを含む）"
+
+#: ubusuite/window.py:91
+msgid "GPL-3.0-or-later; estensione GPL-3.0, da un progetto di terzi"
+msgstr "GPL-3.0-or-later、拡張機能は第三者プロジェクト由来の GPL-3.0"
+
+#: ubusuite/window.py:249
+msgid "{libero} di {totale}"
+msgstr "{totale} 中 {libero}"
+
+#: ubusuite/window.py:270
+msgid "{n} attive"
+msgstr "{n} 個が有効"
+
+#: ubusuite/window.py:303
+msgid "E altre {n}"
+msgstr "ほか {n} 件"
+
+#: ubusuite/window.py:309
+msgid "Va tutto bene. App Ubu già presenti: {n}."
+msgstr "すべて正常です。導入済みの Ubu アプリ: {n}。"
+
+#: ubusuite/window.py:421
+msgid "circa {peso}"
+msgstr "約 {peso}"
+
+#: ubusuite/window.py:432
+msgid "App adatte a questo computer: {n} su {tot}."
+msgstr "このコンピューターに対応するアプリ: {tot} 個中 {n} 個。"
+
+#: ubusuite/window.py:486
+msgid "Aggiungo le estensioni di: {nomi}"
+msgstr "次の拡張機能を追加します: {nomi}"
+
+#: ubusuite/window.py:494
+msgid "Senza ritorno: {nomi}"
+msgstr "元に戻せないもの: {nomi}"
+
+#: ubusuite/window.py:648
+msgid "Esci ora"
+msgstr "今すぐログアウト"
+
+#: ubusuite/window.py:759
+msgid "{app} non si apre"
+msgstr "{app} が開きません"
+
+#: ubusuite/window.py:1000
+msgid "Servono {serve}, compresi 500 MB di margine per Ubuntu.\nNe hai {libero}. Non ho cambiato niente."
+msgstr "Ubuntu 用の余裕 500 MB を含め {serve} が必要です。\n空きは {libero} です。何も変更していません。"
+
+#: ubusuite/window.py:1004
+msgid "Disco occupato"
+msgstr "ディスクがいっぱい"
+
+#: ubusuite/window.py:1009
+msgid "Ricontrolla"
+msgstr "再確認"
+
+#: ubusuite/window.py:1011
+msgid "Non c’è rete."
+msgstr "ネットワークがありません。"
+
+#: ubusuite/window.py:1018
+msgid "Mancano l’indirizzo o la chiave di firma, in /etc/ubusuite.\nSenza chiave non installo niente."
+msgstr "/etc/ubusuite にアドレスか署名鍵がありません。\n鍵がなければ何もインストールしません。"
+
+#: ubusuite/window.py:550
+msgid "Leggo il deposito…"
+msgstr "リポジトリを読み込み中…"
+
+#: ubusuite/window.py:550
+msgid "Scarico…"
+msgstr "ダウンロード中…"
+
+#: ubusuite/window.py:550
+msgid "Installo…"
+msgstr "インストール中…"
+
+#: ubusuite/window.py:551
+msgid "Qualcosa non va: rimetto tutto com’era…"
+msgstr "問題が起きました。元の状態に戻しています…"
+
+#: ubusuite/window.py:569
+msgid "Rimozione…"
+msgstr "削除中…"
+
+#: ubusuite/window.py:569
+msgid "Installazione…"
+msgstr "インストール中…"
+
+#: ubusuite/window.py:647
+msgid "Esci e rientra per vedere: {nomi}"
+msgstr "再ログインすると表示されます: {nomi}"
+
+#: ubusuite/window.py:709
+msgid "{v} · da aggiornare"
+msgstr "{v} · 要更新"
+
+#: ubusuite/window.py:722
+msgid "C’è un aggiornamento"
+msgstr "更新があります"
+
+#: ubusuite/window.py:840
+msgid "Aggiornamenti: {n}."
+msgstr "更新: {n} 件。"
+
+#: ubusuite/window.py:897
+msgid "Ultima: {quando}"
+msgstr "最新: {quando}"
+
+#: ubusuite/window.py:999
+msgid "Mancano {n}."
+msgstr "{n} 個不足しています。"
+
+#: ubusuite/window.py:1014
+msgid "Impostazioni di rete"
+msgstr "ネットワーク設定"
+
+#: ubusuite/window.py:1014
+msgid "Riprova"
+msgstr "再試行"
+
+#: ubusuite/window.py:1017
+msgid "Il deposito Ubu non è configurato."
+msgstr "Ubu リポジトリが設定されていません。"
+
+#: ubusuite/window.py:1022
+msgid "Il deposito non è firmato con la chiave attesa.\nNon ho installato niente."
+msgstr "リポジトリが想定の鍵で署名されていません。\n何もインストールしていません。"
+
+#: ubusuite/window.py:560
+msgid "Scaricata"
+msgstr "ダウンロード済み"
+
+#: ubusuite/window.py:705
+msgid "Altre azioni per {app}"
+msgstr "{app} のその他の操作"
+
+#: ubusuite/window.py:1005
+msgid "{libero} liberi"
+msgstr "空き {libero}"
+
+#: ubusuite/window.py:1007
+msgid "Hai già UbuCleaner"
+msgstr "UbuCleaner が入っています"
+
+#: ubusuite/window.py:1007
+msgid "Può mostrarti cosa occupa il disco"
+msgstr "ディスクを使っているものを表示できます"
+
+#: ubusuite/window.py:1021
+msgid "La firma non torna."
+msgstr "署名が一致しません。"
+
+#: ubusuite/window.py:1027
+msgid "L’operazione non è riuscita, quindi ho annullato anche il resto."
+msgstr "操作が失敗したため、ほかの変更も取り消しました。"
+
+#: ubusuite/window.py:1026
+msgid "Ho rimesso tutto com’era."
+msgstr "すべて元に戻しました。"
+
+#: ubusuite/window.py:1034
+msgid "Qualcosa è rimasto a metà. Non spegnere il computer prima di aver letto il rapporto.\nPer riparare, in un terminale: sudo dpkg --configure -a && sudo apt-get -f install"
+msgstr "一部が中途半端な状態です。レポートを読むまで電源を切らないでください。\n修復するには端末で: sudo dpkg --configure -a && sudo apt-get -f install"
+
+#: ubusuite/window.py:1039
+msgid "Non è andata."
+msgstr "うまくいきませんでした。"
+
+#: ubusuite/window.py:1030
+msgid "Nessuna app aggiunta o cambiata"
+msgstr "アプリの追加や変更はありません"
+
+#: ubusuite/window.py:1033
+msgid "Non sono riuscita a rimettere tutto."
+msgstr "すべてを元に戻せませんでした。"
+
+#: ubusuite/window.py:1044
+msgid "Un errore inatteso. Il rapporto dice cosa è successo."
+msgstr "予期しないエラーです。内容はレポートに記載されています。"
+
+#: ubusuite/window.py:1029
+msgid "Tornato allo stato di prima ({ora})"
+msgstr "以前の状態に戻しました（{ora}）"
+
+#: ubusuite/core.py
+msgid "Copie di sistema nel tempo"
+msgstr "時間をさかのぼるシステムコピー"
+
+#: ubusuite/core.py
+msgid "Installa anche Timeshift"
+msgstr "Timeshift もインストールします"
+
+#: ubusuite/window.py:96
+msgid "Progetto indipendente, non affiliato né approvato da Canonical, Apple o Anthropic. Tutti i marchi appartengono ai rispettivi proprietari."
+msgstr "独立したプロジェクトです。Canonical、Apple、Anthropic とは提携しておらず、各社の承認も受けていません。すべての商標はそれぞれの所有者に帰属します。"
+
+#: ubusuite/core.py:59
+msgid "Il computer dal telefono"
+msgstr "スマホからパソコンを操作"
+
+#: ubusuite/core.py:59
+msgid "Resta spenta finché non la attivi"
+msgstr "自分でオンにするまでオフのまま"
+
+#: ubusuite/core.py:60
+msgid "Controlla il computer dal telefono, solo con le azioni che scegli tu. Dopo l’installazione resta spenta: la attivi tu dalla sua app."
+msgstr "スマートフォンからパソコンを操作します。使えるのは自分で選んだ操作だけです。インストール後はオフのままで、アプリ側で自分でオンにします。"
+
+#: ubusuite/window.py:669
+msgid "Per installare o aggiornare le app scarica il nuovo installatore UbuSuite e avvialo."
+msgstr "アプリをインストールまたは更新するには、新しい UbuSuite インストーラーをダウンロードして実行してください。"
+
+#: ubusuite/window.py:859
+msgid "Gli aggiornamenti arrivano con l’installatore."
+msgstr "アップデートはインストーラーで届きます。"
+
+#: ubusuite/window.py:758
+msgid "Scegli un’app per aprirla o rimuoverla."
+msgstr "開くか削除するアプリを選んでください。"
+
+#: ubusuite/window.py:1049
+msgid "Serve il nuovo installatore."
+msgstr "新しいインストーラーが必要です。"
+
+#: ubusuite/window.py:1050
+msgid "Questa copia di UbuSuite non ha un deposito da cui scaricare."
+msgstr "この UbuSuite にはダウンロード元のリポジトリがありません。"
+
+#: ubusuite/window.py:321
+msgid "Funzione in più già presente: Terminale a Colori."
+msgstr "追加機能はすでに入っています：カラー端末。"
+
+msgid "Temi, dock e widget"
+msgstr "テーマ、Dock、ウィジェット"
+
+msgid "Dieci app. Un solo gesto."
+msgstr "10 のアプリ。操作はひとつ。"
+
+msgid "Tutte le dieci app"
+msgstr "10 個すべてのアプリ"
+
+msgid "Esci e rientra, poi accendi UbuDock da UbuThemes"
+msgstr "ログアウトして再ログインしてから、UbuThemes で UbuDock をオンにしてください"
+
+msgid "UbuDock è spento: accendilo da UbuThemes"
+msgstr "UbuDock はオフです。UbuThemes でオンにしてください"
+
+msgid "Chiavette chiuse a chiave"
+msgstr "鍵をかけた USB メモリ"
+
+msgid "Versione beta"
+msgstr "ベータ版"
+
+msgid "È una versione beta: provala con copie dei tuoi file, non con l’unica copia."
+msgstr "これはベータ版です。唯一の原本ではなく、ファイルのコピーで試してください。"
+
+#: terminali/terminale-a-colori
+msgid "Segui il tema del desktop"
+msgstr "デスクトップのテーマに合わせる"
+
+#: terminali/terminale-a-colori
+msgid "Prugna"
+msgstr "プラム"
+
+#: terminali/terminale-a-colori
+msgid "Verde bosco"
+msgstr "フォレストグリーン"
+
+#: terminali/terminale-a-colori
+msgid "Applica"
+msgstr "適用"
+
+#: terminali/terminale-a-colori
+msgid "Fatto: i nuovi terminali hanno questi colori"
+msgstr "完了：新しいターミナルはこの色になります"
+
+#: terminali/terminale-a-colori
+msgid "Usa nel terminale di UbuRemote"
+msgstr "UbuRemote の端末で使う"
+
+#: terminali/terminale-a-colori
+msgid "Fatto: vale dalla prossima accensione del terminale"
+msgstr "完了: 次に端末をオンにしたときに反映されます"

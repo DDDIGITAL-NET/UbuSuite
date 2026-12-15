@@ -1,0 +1,28 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 DDDIGITAL
+# Benvenuto del terminale: il gufo e i dati di questo computer. Solo lettura, nessuna rete, niente da root.
+# Lo accende e lo spegne ubu-terminali-colori --benvenuto (blocco marcato in ~/.bashrc). I colori sono quelli
+# del profilo in uso: con un aspetto rétro esce tutto nella sua tinta.
+# niente su un terminale «muto» (Emacs, TRAMP): stamperebbe sequenze grezze
+[ -t 1 ] && [ "${TERM:-dumb}" != dumb ] || exit 0
+e=$(printf '\033')
+b="$e[1m"; n="$e[0m"; c1="$e[1;35m"; c2="$e[36m"
+[ -r /etc/os-release ] && . /etc/os-release
+cpu=$(sed -n 's/^model name[[:space:]]*: //p' /proc/cpuinfo 2>/dev/null | head -n 1 | sed 's/(R)//g; s/(TM)//g; s/  */ /g')
+ram=$(awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{if (t) printf "%.1f / %.1f GB", (t-a)/1048576, t/1048576}' /proc/meminfo 2>/dev/null)
+disco=$(df -h / 2>/dev/null | awk 'NR==2{print $3 " / " $2 " (" $5 ")"}')
+acceso=$(awk '{s=int($1); g=int(s/86400); h=int(s%86400/3600); m=int(s%3600/60); if (g) printf "%dd ", g; printf "%dh %dm", h, m}' /proc/uptime 2>/dev/null)
+riga() { [ -n "$2" ] && printf '%s  %s%-8s%s %s\n' "$3" "$c2" "$1" "$n" "$2" || printf '%s\n' "$3"; }
+printf '\n'
+riga ""       ""                                   "$c1   ,___,   $n  $b${USER:-$(id -un)}@$(uname -n)$n"
+riga OS       "${PRETTY_NAME:-$(uname -s)}"        "$c1   (o,o)   $n"
+riga Kernel   "$(uname -r)"                        "$c1   /)_)    $n"
+riga Desktop  "${XDG_CURRENT_DESKTOP:-}"           "$c1    \" \"    $n"
+riga CPU      "$cpu"                               "           "
+riga RAM      "$ram"                               "           "
+riga Disk     "$disco"                             "           "
+riga Uptime   "$acceso"                            "           "
+printf '             '
+for i in 0 1 2 3 4 5 6 7; do printf '%s[4%sm   ' "$e" "$i"; done
+printf '%s\n\n' "$n"

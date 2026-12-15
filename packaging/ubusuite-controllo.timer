@@ -1,0 +1,9 @@
+[Unit]
+Description=UbuSuite: controllo giornaliero
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=1d
+
+[Install]
+WantedBy=timers.target

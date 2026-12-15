@@ -1,0 +1,49 @@
+name: Bug report / Segnalazione di errore
+description: Something does not work as expected / Qualcosa non funziona
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems: do not use this form, see SECURITY.md. / Problemi di sicurezza: non usare questo modulo.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / Cosa è successo
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Come riprodurlo
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Comportamento atteso
+  - type: input
+    id: version
+    attributes:
+      label: UbuSuite version / Versione (e.g. 1.0.29)
+    validations:
+      required: true
+  - type: dropdown
+    id: ubuntu
+    attributes:
+      label: Ubuntu
+      options: ["24.04", "26.04", "Other / Altra"]
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Real hardware or VM / Hardware vero o macchina virtuale
+      options: ["Real hardware / Vero", "Virtual machine / Virtuale"]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages or logs / Messaggi o log
+      description: Remove personal data (names, addresses, tokens) first. / Togli i dati personali prima.
+      render: shell

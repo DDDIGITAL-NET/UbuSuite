@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Color Terminal
+Name[it]=Terminale a Colori
+Name[de]=Farbterminal
+Name[fr]=Terminal couleur
+Name[nl]=Kleurenterminal
+Exec=terminale-a-colori
+Icon=io.github.ubuthemes.TerminaleColori
+Categories=System;Utility;
+Terminal=false
+StartupNotify=true

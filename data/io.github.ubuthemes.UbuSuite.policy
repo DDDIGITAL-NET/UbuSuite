@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>DDDIGITAL</vendor>
+  <action id="io.github.ubuthemes.UbuSuite.gestisci">
+    <description>Install, update or remove the Ubu apps</description>
+    <description xml:lang="de">Ubu-Apps installieren, aktualisieren oder entfernen</description>
+    <description xml:lang="fr">Installer, mettre à jour ou supprimer les apps Ubu</description>
+    <description xml:lang="ja">Ubu アプリのインストール、更新、削除</description>
+    <description xml:lang="nl">Ubu-apps installeren, bijwerken of verwijderen</description>
+    <description xml:lang="pl">Instalowanie, aktualizowanie lub usuwanie aplikacji Ubu</description>
+    <description xml:lang="ru">Установка, обновление или удаление приложений Ubu</description>
+    <description xml:lang="zh_CN">安装、更新或移除 Ubu 应用</description>
+    <description xml:lang="it">Installare, aggiornare o rimuovere le app Ubu</description>
+    <message>UbuSuite wants to change the installed Ubu apps</message>
+    <message xml:lang="de">UbuSuite möchte die installierten Ubu-Apps ändern</message>
+    <message xml:lang="fr">UbuSuite veut modifier les apps Ubu installées</message>
+    <message xml:lang="ja">UbuSuite がインストール済みの Ubu アプリを変更しようとしています</message>
+    <message xml:lang="nl">UbuSuite wil de geïnstalleerde Ubu-apps wijzigen</message>
+    <message xml:lang="pl">UbuSuite chce zmienić zainstalowane aplikacje Ubu</message>
+    <message xml:lang="ru">UbuSuite хочет изменить установленные приложения Ubu</message>
+    <message xml:lang="zh_CN">UbuSuite 想要更改已安装的 Ubu 应用</message>
+    <message xml:lang="it">UbuSuite vuole modificare le app Ubu installate</message>
+    <icon_name>io.github.ubuthemes.UbuSuite</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/ubusuite/ubusuite-helper</annotate>
+  </action>
+</policyconfig>

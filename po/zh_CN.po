@@ -1,0 +1,1112 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+#: ubusuite/core.py:63
+msgid "Terminale a Colori"
+msgstr "彩色终端"
+
+#: ubusuite/core.py:63
+msgid "Profili colorati per il terminale"
+msgstr "终端的彩色配置"
+
+#: ubusuite/core.py:53
+msgid "Le app del Mac, qui"
+msgstr "Mac 应用，在这里用"
+
+#: ubusuite/core.py:53
+msgid "Serve un Mac"
+msgstr "需要一台 Mac"
+
+#: ubusuite/core.py:54
+msgid "Serve anche UbuBeam Host sul Mac. In casa basta la stessa rete. Fuori casa aggiungi UbuScale (e Tailscale sul Mac)."
+msgstr "Mac 上还需要 UbuBeam Host。在家中同一网络即可。外出时请添加 UbuScale（Mac 上安装 Tailscale）。"
+
+#: ubusuite/core.py:55
+msgid "Libera spazio"
+msgstr "释放空间"
+
+#: ubusuite/core.py:56
+msgid "Il tablet come pulsantiera"
+msgstr "把平板当作按键面板"
+
+#: ubusuite/core.py:57
+msgid "Poi esci e rientra"
+msgstr "然后注销并重新登录"
+
+#: ubusuite/core.py:58
+msgid "Modelli AI sul computer"
+msgstr "电脑上的 AI 模型"
+
+#: ubusuite/core.py:58
+msgid "Motore e modelli a parte"
+msgstr "引擎和模型另行安装"
+
+#: ubusuite/core.py:59
+msgid "I tuoi dispositivi vicini"
+msgstr "您的设备近在身边"
+
+#: ubusuite/core.py:59
+msgid "Serve Tailscale"
+msgstr "需要 Tailscale"
+
+#: ubusuite/core.py:159
+msgid "Non rilevata"
+msgstr "未检测到"
+
+#: ubusuite/core.py:100
+msgid ","
+msgstr "."
+
+#: ubusuite/core.py:550
+msgid "File dell’app"
+msgstr "应用文件"
+
+#: ubusuite/core.py:553
+msgid "Componenti di Ubuntu"
+msgstr "Ubuntu 组件"
+
+#: ubusuite/core.py:550
+msgid "Mancanti o modificati"
+msgstr "缺失或已修改"
+
+#: ubusuite/core.py:550
+msgid "Integri"
+msgstr "完好"
+
+#: ubusuite/core.py:553
+msgid "Presenti"
+msgstr "已存在"
+
+#: ubusuite/core.py:553
+msgid "Qualcosa manca"
+msgstr "缺少某些内容"
+
+#: ubusuite/core.py:567
+msgid "Versione di GNOME"
+msgstr "GNOME 版本"
+
+#: ubusuite/core.py:156
+msgid "Altra"
+msgstr "其他"
+
+#: ubusuite/core.py:334
+msgid "Mancano componenti di Ubuntu"
+msgstr "缺少 Ubuntu 组件"
+
+#: ubusuite/core.py:599
+msgid "Aggiornamenti disponibili: {n}"
+msgstr "可用更新：{n}"
+
+#: ubusuite/core.py:333
+msgid "Non su GNOME {v}"
+msgstr "不支持 GNOME {v}"
+
+#: ubusuite/core.py:567
+msgid "{v}, supportata"
+msgstr "{v}，受支持"
+
+#: ubusuite/core.py:567
+msgid "{v}, non supportata"
+msgstr "{v}，不受支持"
+
+#: ubusuite/window.py:57
+msgid "Le mie app"
+msgstr "我的应用"
+
+#: ubusuite/window.py:58
+msgid "Rifai la scansione"
+msgstr "重新扫描"
+
+#: ubusuite/window.py:59
+msgid "Informazioni e licenza"
+msgstr "关于与许可"
+
+#: ubusuite/window.py:334
+msgid "Leggo il deposito Ubu…"
+msgstr "正在读取 Ubu 软件源…"
+
+#: ubusuite/window.py:367
+msgid "Compatibile"
+msgstr "兼容"
+
+#: ubusuite/window.py:416
+msgid "Continua"
+msgstr "继续"
+
+#: ubusuite/window.py:450
+msgid "Faccio i conti…"
+msgstr "正在计算…"
+
+#: ubusuite/window.py:524
+msgid "Si stanno accendendo."
+msgstr "正在启用。"
+
+#: ubusuite/window.py:524
+msgid "Sto rimuovendo."
+msgstr "正在移除。"
+
+#: ubusuite/window.py:525
+msgid "Sto riparando."
+msgstr "正在修复。"
+
+#: ubusuite/window.py:525
+msgid "Torno indietro."
+msgstr "正在回退。"
+
+#: ubusuite/window.py:533
+msgid "Chiedo la password…"
+msgstr "正在请求密码…"
+
+#: ubusuite/window.py:537
+msgid "Interrompi e ripristina"
+msgstr "中断并恢复"
+
+#: ubusuite/window.py:538
+msgid "Mostra dettagli"
+msgstr "显示详情"
+
+#: ubusuite/window.py:789
+msgid "Le impostazioni restano: se la reinstalli le ritrovi."
+msgstr "设置会保留：重新安装即可找回。"
+
+#: ubusuite/window.py:789
+msgid "Rimuovi"
+msgstr "移除"
+
+#: ubusuite/window.py:833
+msgid "Cerco aggiornamenti…"
+msgstr "正在检查更新…"
+
+#: ubusuite/window.py:891
+msgid "Cerca aggiornamenti da sola"
+msgstr "自动检查更新"
+
+#: ubusuite/window.py:891
+msgid "Istantanea prima di ogni modifica"
+msgstr "每次更改前创建快照"
+
+#: ubusuite/window.py:921
+msgid "Registro delle operazioni"
+msgstr "操作日志"
+
+#: ubusuite/window.py:933
+msgid "Ripristina un’istantanea"
+msgstr "恢复快照"
+
+#: ubusuite/window.py:933
+msgid "Rimette le app Ubu e le loro impostazioni com’erano in quel momento."
+msgstr "将 Ubu 应用及其设置恢复到当时的状态。"
+
+#: ubusuite/window.py:934
+msgid "Ripristina"
+msgstr "恢复"
+
+#: ubusuite/window.py:961
+msgid "Rimuovere UbuSuite?"
+msgstr "移除 UbuSuite？"
+
+#: ubusuite/window.py:961
+msgid "Le app restano, ma senza UbuSuite non si aggiornano da qui."
+msgstr "应用会保留，但没有 UbuSuite 就无法在此更新。"
+
+#: ubusuite/window.py:972
+msgid "Chiudi"
+msgstr "关闭"
+
+#: ubusuite/window.py:981
+msgid "Rapporto tecnico"
+msgstr "技术报告"
+
+#: ubusuite/window.py:981
+msgid "Senza dati personali"
+msgstr "不含个人数据"
+
+#: ubusuite/window.py:984
+msgid "Le app Ubu le gestisce già il Centro di UbuOS.\nNon ho cambiato niente."
+msgstr "Ubu 应用已由 UbuOS 中心管理。\n我没有做任何更改。"
+
+#: ubusuite/window.py:1082
+msgid "Svuota il cestino e togli i file grandi, poi premi «Ricontrolla»."
+msgstr "请清空回收站并删除大文件，然后点击“重新检查”。"
+
+#: ubusuite/window.py:50
+msgid "Riduci"
+msgstr "最小化"
+
+#: ubusuite/window.py:51
+msgid "Ingrandisci"
+msgstr "最大化"
+
+#: ubusuite/window.py:65
+msgid "Menu"
+msgstr "菜单"
+
+#: ubusuite/window.py:78
+msgid "Programma: GPL-3.0-or-later"
+msgstr "程序：GPL-3.0-or-later"
+
+#: ubusuite/window.py:78
+msgid "Software libero, senza alcuna garanzia"
+msgstr "自由软件，不提供任何担保"
+
+#: ubusuite/window.py:80
+msgid "Grafica: CC BY-SA 4.0"
+msgstr "图形：CC BY-SA 4.0"
+
+#: ubusuite/window.py:80
+msgid "Icone e disegni"
+msgstr "图标与插图"
+
+#: ubusuite/window.py:82
+msgid "Il sito di DDDIGITAL"
+msgstr "DDDIGITAL 网站"
+
+#: ubusuite/window.py:84
+msgid "Codice e novità"
+msgstr "代码与动态"
+
+#: ubusuite/window.py:86
+msgid "Contatto"
+msgstr "联系方式"
+
+#: ubusuite/window.py:94
+msgid "Licenze delle app Ubu"
+msgstr "Ubu 应用的许可证"
+
+#: ubusuite/window.py:112
+msgid "Testo non trovato. È anche in /usr/share/common-licenses/GPL-3."
+msgstr "未找到文本。它也位于 /usr/share/common-licenses/GPL-3。"
+
+#: ubusuite/window.py:136
+msgid "Un momento"
+msgstr "请稍候"
+
+#: ubusuite/window.py:136
+msgid "Sto ancora lavorando: potrai chiudere appena finito."
+msgstr "仍在处理：完成后即可关闭。"
+
+#: ubusuite/window.py:179
+msgid "Annulla"
+msgstr "取消"
+
+#: ubusuite/window.py:248
+msgid "Sistema"
+msgstr "系统"
+
+#: ubusuite/window.py:248
+msgid "Desktop"
+msgstr "桌面"
+
+#: ubusuite/window.py:249
+msgid "Spazio libero"
+msgstr "可用空间"
+
+#: ubusuite/window.py:250
+msgid "Memoria"
+msgstr "内存"
+
+#: ubusuite/window.py:250
+msgid "Grafica"
+msgstr "图形"
+
+#: ubusuite/window.py:250
+msgid "Estensioni"
+msgstr "扩展"
+
+#: ubusuite/window.py:301
+msgid "Le tue scelte restano"
+msgstr "您的选择会保留"
+
+#: ubusuite/window.py:305
+msgid "Serve per scaricare le app"
+msgstr "下载应用时需要"
+
+#: ubusuite/window.py:307
+msgid "Il tuo computer è pronto."
+msgstr "您的电脑已就绪。"
+
+#: ubusuite/window.py:357
+msgid "Non ancora disponibile"
+msgstr "暂不可用"
+
+#: ubusuite/window.py:364
+msgid "Già installata"
+msgstr "已安装"
+
+#: ubusuite/window.py:481
+msgid "Dal deposito Ubu, firmato"
+msgstr "来自已签名的 Ubu 软件源"
+
+#: ubusuite/window.py:496
+msgid "Non tocco tema, sfondo, avvio o file"
+msgstr "不改动主题、壁纸、启动项和文件"
+
+#: ubusuite/window.py:497
+msgid "Aggiungo solo il deposito Ubu. Le app si rimuovono da qui"
+msgstr "只添加 Ubu 软件源。应用可在此移除"
+
+#: ubusuite/window.py:500
+msgid "Istantanea prima di iniziare"
+msgstr "开始前创建快照"
+
+#: ubusuite/window.py:503
+msgid "Ecco cosa succede."
+msgstr "接下来会这样做。"
+
+#: ubusuite/window.py:508
+msgid "Chiederò la password una volta sola."
+msgstr "只会要求输入一次密码。"
+
+#: ubusuite/window.py:509
+msgid "Indietro"
+msgstr "返回"
+
+#: ubusuite/window.py:509
+msgid "Installa"
+msgstr "安装"
+
+#: ubusuite/window.py:528
+msgid "In attesa"
+msgstr "等待中"
+
+#: ubusuite/window.py:539
+msgid "Puoi continuare a usare il computer."
+msgstr "您可以继续使用电脑。"
+
+#: ubusuite/window.py:586
+msgid "Mi fermo…"
+msgstr "正在停止…"
+
+#: ubusuite/window.py:644
+msgid "Tutto acceso."
+msgstr "全部就绪。"
+
+#: ubusuite/window.py:744
+msgid "Apri"
+msgstr "打开"
+
+#: ubusuite/window.py:744
+msgid "Ripara"
+msgstr "修复"
+
+#: ubusuite/window.py:772
+msgid "Cancella anche le impostazioni"
+msgstr "同时删除设置"
+
+#: ubusuite/window.py:868
+msgid "UbuSuite è aggiornata"
+msgstr "UbuSuite 已是最新"
+
+#: ubusuite/window.py:868
+msgid "Chiudila e riaprila per usare la versione nuova."
+msgstr "请关闭并重新打开以使用新版本。"
+
+#: ubusuite/window.py:920
+msgid "Il registro è vuoto."
+msgstr "日志为空。"
+
+#: ubusuite/window.py:948
+msgid "Rimuovi anche le app Ubu"
+msgstr "同时移除 Ubu 应用"
+
+#: ubusuite/window.py:980
+msgid "Causa: un pacchetto non si è installato"
+msgstr "原因：某个软件包未能安装"
+
+#: ubusuite/window.py:980
+msgid "Il rapporto tecnico dice quale"
+msgstr "技术报告会指出是哪一个"
+
+#: ubusuite/window.py:983
+msgid "Su UbuOS non serve."
+msgstr "UbuOS 上无需使用。"
+
+#: ubusuite/window.py:79
+msgid "Testo GPL"
+msgstr "GPL 全文"
+
+#: ubusuite/window.py:81
+msgid "Testo CC"
+msgstr "CC 全文"
+
+#: ubusuite/window.py:83
+msgid "Visita"
+msgstr "访问"
+
+#: ubusuite/window.py:85
+msgid "Apri GitHub"
+msgstr "打开 GitHub"
+
+#: ubusuite/window.py:87
+msgid "Scrivi"
+msgstr "写信"
+
+#: ubusuite/window.py:226
+msgid "Prima guardo il tuo computer. Non cambio niente finché non lo dici tu."
+msgstr "我先查看您的电脑。未经您同意不做任何更改。"
+
+#: ubusuite/window.py:227
+msgid "Inizia"
+msgstr "开始"
+
+#: ubusuite/window.py:257
+msgid "Sto guardando il tuo computer…"
+msgstr "正在查看您的电脑…"
+
+#: ubusuite/window.py:301
+msgid "Presente"
+msgstr "已有"
+
+#: ubusuite/window.py:303
+msgid "Le trovi in «Le mie app»"
+msgstr "可在“我的应用”中找到"
+
+#: ubusuite/window.py:305
+msgid "Rete collegata"
+msgstr "网络已连接"
+
+#: ubusuite/window.py:305
+msgid "Rete assente"
+msgstr "没有网络"
+
+#: ubusuite/window.py:308
+msgid "Ubuntu e GNOME vanno bene per le app Ubu."
+msgstr "Ubuntu 和 GNOME 适用于 Ubu 应用。"
+
+#: ubusuite/window.py:313
+msgid "Scegli le app"
+msgstr "选择应用"
+
+#: ubusuite/window.py:432
+msgid "Quali vuoi?"
+msgstr "您想要哪些？"
+
+#: ubusuite/window.py:434
+msgid "Le app spente hanno scritto il motivo: restano così, il resto va."
+msgstr "已停用的应用会注明原因：它们保持原样，其余可用。"
+
+#: ubusuite/window.py:439
+msgid "Tutte"
+msgstr "全部"
+
+#: ubusuite/window.py:487
+msgid "Il tuo dock di ora resta finché non lo cambi tu"
+msgstr "在您更改之前，当前的程序坞保持不变"
+
+#: ubusuite/window.py:491
+msgid "UbuBeam Host…"
+msgstr "UbuBeam Host…"
+
+#: ubusuite/window.py:495
+msgid "La versione di ora non è più nel deposito: se qualcosa fallisce non posso rimetterla"
+msgstr "当前版本已不在软件源中：如果出错，我无法将其装回"
+
+#: ubusuite/window.py:504
+msgid "Elenco dei pacchetti e impostazioni"
+msgstr "软件包列表和设置"
+
+#: ubusuite/window.py:621
+msgid "Non ho cambiato niente."
+msgstr "我没有做任何更改。"
+
+#: ubusuite/window.py:649
+msgid "Più tardi"
+msgstr "稍后"
+
+#: ubusuite/window.py:687
+msgid "Installare {app}?"
+msgstr "安装 {app}？"
+
+#: ubusuite/window.py:709
+msgid "Non installata"
+msgstr "未安装"
+
+#: ubusuite/window.py:759
+msgid "Prova con «Ripara»."
+msgstr "请尝试“修复”。"
+
+#: ubusuite/window.py:788
+msgid "Rimuovere {app}?"
+msgstr "移除 {app}？"
+
+#: ubusuite/window.py:796
+msgid "Controllo {app}…"
+msgstr "正在检查 {app}…"
+
+#: ubusuite/window.py:804
+msgid "Ho trovato cosa non va."
+msgstr "找到问题了。"
+
+#: ubusuite/window.py:804
+msgid "Va tutto bene."
+msgstr "一切正常。"
+
+#: ubusuite/window.py:840
+msgid "Un aggiornamento."
+msgstr "有一个更新。"
+
+#: ubusuite/window.py:843
+msgid "Aggiorna"
+msgstr "更新"
+
+#: ubusuite/window.py:846
+msgid "Riapri UbuSuite al termine"
+msgstr "完成后重新打开 UbuSuite"
+
+#: ubusuite/window.py:851
+msgid "Aggiorna tutto"
+msgstr "全部更新"
+
+#: ubusuite/window.py:855
+msgid "Già aggiornate"
+msgstr "已是最新"
+
+#: ubusuite/window.py:889
+msgid "Automatico"
+msgstr "自动"
+
+#: ubusuite/window.py:889
+msgid "Chiaro"
+msgstr "浅色"
+
+#: ubusuite/window.py:889
+msgid "Scuro"
+msgstr "深色"
+
+#: ubusuite/window.py:893
+msgid "Una volta al giorno, installa solo se lo dici tu"
+msgstr "每天一次，仅在您同意时安装"
+
+#: ubusuite/window.py:895
+msgid "Tengo le ultime 3"
+msgstr "保留最近 3 个"
+
+#: ubusuite/window.py:899
+msgid "Aspetto"
+msgstr "外观"
+
+#: ubusuite/window.py:900
+msgid "Resta sul computer, non viene inviato"
+msgstr "仅保存在电脑上，不会发送"
+
+#: ubusuite/window.py:902
+msgid "Rifai la scansione del computer"
+msgstr "重新扫描电脑"
+
+#: ubusuite/window.py:902
+msgid "Utile dopo un aggiornamento di Ubuntu"
+msgstr "Ubuntu 更新后很有用"
+
+#: ubusuite/window.py:906
+msgid "Rimuovi UbuSuite"
+msgstr "移除 UbuSuite"
+
+#: ubusuite/window.py:906
+msgid "Le app possono restare"
+msgstr "应用可以保留"
+
+#: ubusuite/window.py:939
+msgid "Istantanea ripristinata"
+msgstr "快照已恢复"
+
+#: ubusuite/window.py:939
+msgid "Esci e rientra se usi Dock o Widgets."
+msgstr "如果使用 Dock 或 Widgets，请注销并重新登录。"
+
+#: ubusuite/window.py:957
+msgid "UbuSuite è stata rimossa"
+msgstr "UbuSuite 已移除"
+
+#: ubusuite/window.py:957
+msgid "Puoi chiudere questa finestra."
+msgstr "可以关闭此窗口了。"
+
+#: ubusuite/window.py:144
+msgid "Aggiornamenti"
+msgstr "更新"
+
+#: ubusuite/window.py:145
+msgid "Altro"
+msgstr "更多"
+
+#: ubusuite/window.py:145
+msgid "Impostazioni"
+msgstr "设置"
+
+#: ubusuite/window.py:265
+msgid "Non GNOME"
+msgstr "没有 GNOME"
+
+#: ubusuite/window.py:300
+msgid "{app} {v} è già installata"
+msgstr "{app} {v} 已安装"
+
+#: ubusuite/window.py:306
+msgid "A posto"
+msgstr "正常"
+
+#: ubusuite/window.py:306
+msgid "Da collegare"
+msgstr "需要连接"
+
+#: ubusuite/window.py:362
+msgid "Aggiorna da {v}"
+msgstr "从 {v} 更新"
+
+#: ubusuite/window.py:420
+msgid "{n} app"
+msgstr "{n} 个应用"
+
+#: ubusuite/window.py:478
+msgid "App da installare: {n}"
+msgstr "要安装的应用：{n}"
+
+#: ubusuite/window.py:480
+msgid "da aggiornare: {n}"
+msgstr "要更新：{n}"
+
+#: ubusuite/window.py:482
+msgid "Da scaricare {a}, occupa {b}"
+msgstr "需下载 {a}，占用 {b}"
+
+#: ubusuite/window.py:483
+msgid "Compresi i componenti di Ubuntu. Restano {libero} liberi"
+msgstr "包含 Ubuntu 组件。将剩余 {libero} 可用"
+
+#: ubusuite/window.py:556
+msgid "Non si interrompe a metà di un’installazione"
+msgstr "安装过程中不会中途中断"
+
+#: ubusuite/window.py:621
+msgid "Autorizzazione annullata."
+msgstr "授权已取消。"
+
+#: ubusuite/window.py:622
+msgid "Ti sei fermato prima dell’installazione."
+msgstr "您在安装前已停止。"
+
+#: ubusuite/window.py:639
+msgid "App installate: {n}"
+msgstr "已安装应用：{n}"
+
+#: ubusuite/window.py:641
+msgid "aggiornate: {n}"
+msgstr "已更新：{n}"
+
+#: ubusuite/window.py:648
+msgid "Il resto si apre subito"
+msgstr "其余应用可立即打开"
+
+#: ubusuite/window.py:738
+msgid "Scegli un’app per aprirla, ripararla o rimuoverla."
+msgstr "选择一个应用进行打开、修复或移除。"
+
+#: ubusuite/window.py:803
+msgid "Da riparare"
+msgstr "需要修复"
+
+#: ubusuite/window.py:803
+msgid "Da sapere"
+msgstr "须知"
+
+#: ubusuite/window.py:841
+msgid "Tutto aggiornato."
+msgstr "全部已是最新。"
+
+#: ubusuite/window.py:897
+msgid "Ancora nessuna"
+msgstr "尚无"
+
+#: ubusuite/window.py:898
+msgid "Scegli…"
+msgstr "选择…"
+
+#: ubusuite/window.py:899
+msgid "Segue il sistema"
+msgstr "跟随系统"
+
+#: ubusuite/window.py:899
+msgid "Scelto da te"
+msgstr "由您选择"
+
+#: ubusuite/window.py:903
+msgid "Scansiona"
+msgstr "扫描"
+
+#: ubusuite/window.py:905
+msgid "Mostra"
+msgstr "显示"
+
+#: ubusuite/window.py:907
+msgid "Rimuovi…"
+msgstr "移除…"
+
+#: ubusuite/window.py:975
+msgid "Causa: un altro programma stava installando"
+msgstr "原因：另一个程序正在安装"
+
+#: ubusuite/window.py:975
+msgid "Chiudi il gestore aggiornamenti e riprova"
+msgstr "请关闭更新管理器后重试"
+
+#: ubusuite/window.py:976
+msgid "Causa: il disco si è riempito"
+msgstr "原因：磁盘已满"
+
+#: ubusuite/window.py:976
+msgid "Libera spazio e riprova"
+msgstr "请释放空间后重试"
+
+#: ubusuite/window.py:977
+msgid "Causa: lo scaricamento si è interrotto"
+msgstr "原因：下载中断"
+
+#: ubusuite/window.py:977
+msgid "Controlla la rete e riprova"
+msgstr "请检查网络后重试"
+
+#: ubusuite/window.py:978
+msgid "Causa: la firma del deposito non torna"
+msgstr "原因：软件源签名不符"
+
+#: ubusuite/window.py:978
+msgid "Non installo pacchetti che non posso verificare"
+msgstr "我不安装无法验证的软件包"
+
+#: ubusuite/window.py:979
+msgid "Causa: i componenti non si accordano"
+msgstr "原因：组件之间不兼容"
+
+#: ubusuite/window.py:979
+msgid "Aggiorna Ubuntu e riprova"
+msgstr "请更新 Ubuntu 后重试"
+
+#: ubusuite/window.py:987
+msgid "Serve Ubuntu 24.04 o 26.04."
+msgstr "需要 Ubuntu 24.04 或 26.04。"
+
+#: ubusuite/window.py:987
+msgid "Serve il desktop GNOME."
+msgstr "需要 GNOME 桌面。"
+
+#: ubusuite/window.py:988
+msgid "Serve un computer a 64 bit (amd64)."
+msgstr "需要 64 位（amd64）电脑。"
+
+#: ubusuite/window.py:989
+msgid "Questo computer ha {nome} {v}.\nNon ho cambiato niente."
+msgstr "此电脑为 {nome} {v}。\n我没有做任何更改。"
+
+#: ubusuite/window.py:991
+msgid "Versione non supportata"
+msgstr "不支持的版本"
+
+#: ubusuite/window.py:991
+msgid "Il desktop GNOME non c’è"
+msgstr "缺少 GNOME 桌面"
+
+#: ubusuite/window.py:992
+msgid "Processore non supportato"
+msgstr "不支持的处理器"
+
+#: ubusuite/window.py:994
+msgid "Ubuntu 24.04 o 26.04 con GNOME"
+msgstr "带 GNOME 的 Ubuntu 24.04 或 26.04"
+
+#: ubusuite/window.py:995
+msgid "Come aggiornare Ubuntu"
+msgstr "如何升级 Ubuntu"
+
+#: ubusuite/window.py:1012
+msgid "Per scaricare le app serve internet. La tua scelta è salva:\nriparto da sola appena la rete torna."
+msgstr "下载应用需要联网。您的选择已保存：\n网络恢复后我会自动继续。"
+
+#: ubusuite/window.py:90
+msgid "GPL-3.0-or-later, con librerie di terzi a licenza libera"
+msgstr "GPL-3.0-or-later，含自由许可的第三方库"
+
+#: ubusuite/window.py:91
+msgid "GPL-3.0-or-later; estensione GPL-3.0, da un progetto di terzi"
+msgstr "GPL-3.0-or-later；扩展为 GPL-3.0，来自第三方项目"
+
+#: ubusuite/window.py:249
+msgid "{libero} di {totale}"
+msgstr "{libero} / {totale}"
+
+#: ubusuite/window.py:270
+msgid "{n} attive"
+msgstr "{n} 个启用"
+
+#: ubusuite/window.py:303
+msgid "E altre {n}"
+msgstr "另有 {n} 个"
+
+#: ubusuite/window.py:309
+msgid "Va tutto bene. App Ubu già presenti: {n}."
+msgstr "一切正常。已有的 Ubu 应用：{n}。"
+
+#: ubusuite/window.py:421
+msgid "circa {peso}"
+msgstr "约 {peso}"
+
+#: ubusuite/window.py:432
+msgid "App adatte a questo computer: {n} su {tot}."
+msgstr "适合此电脑的应用：{tot} 个中的 {n} 个。"
+
+#: ubusuite/window.py:486
+msgid "Aggiungo le estensioni di: {nomi}"
+msgstr "将添加以下应用的扩展：{nomi}"
+
+#: ubusuite/window.py:494
+msgid "Senza ritorno: {nomi}"
+msgstr "无法回退：{nomi}"
+
+#: ubusuite/window.py:648
+msgid "Esci ora"
+msgstr "立即注销"
+
+#: ubusuite/window.py:759
+msgid "{app} non si apre"
+msgstr "{app} 无法打开"
+
+#: ubusuite/window.py:1000
+msgid "Servono {serve}, compresi 500 MB di margine per Ubuntu.\nNe hai {libero}. Non ho cambiato niente."
+msgstr "需要 {serve}，其中包括为 Ubuntu 预留的 500 MB。\n您有 {libero}。我没有做任何更改。"
+
+#: ubusuite/window.py:1004
+msgid "Disco occupato"
+msgstr "磁盘已满"
+
+#: ubusuite/window.py:1009
+msgid "Ricontrolla"
+msgstr "重新检查"
+
+#: ubusuite/window.py:1011
+msgid "Non c’è rete."
+msgstr "没有网络。"
+
+#: ubusuite/window.py:1018
+msgid "Mancano l’indirizzo o la chiave di firma, in /etc/ubusuite.\nSenza chiave non installo niente."
+msgstr "/etc/ubusuite 中缺少地址或签名密钥。\n没有密钥我不会安装任何内容。"
+
+#: ubusuite/window.py:550
+msgid "Leggo il deposito…"
+msgstr "正在读取软件源…"
+
+#: ubusuite/window.py:550
+msgid "Scarico…"
+msgstr "正在下载…"
+
+#: ubusuite/window.py:550
+msgid "Installo…"
+msgstr "正在安装…"
+
+#: ubusuite/window.py:551
+msgid "Qualcosa non va: rimetto tutto com’era…"
+msgstr "出了点问题：正在全部还原…"
+
+#: ubusuite/window.py:569
+msgid "Rimozione…"
+msgstr "正在移除…"
+
+#: ubusuite/window.py:569
+msgid "Installazione…"
+msgstr "正在安装…"
+
+#: ubusuite/window.py:647
+msgid "Esci e rientra per vedere: {nomi}"
+msgstr "注销并重新登录后可看到：{nomi}"
+
+#: ubusuite/window.py:709
+msgid "{v} · da aggiornare"
+msgstr "{v} · 待更新"
+
+#: ubusuite/window.py:722
+msgid "C’è un aggiornamento"
+msgstr "有可用更新"
+
+#: ubusuite/window.py:840
+msgid "Aggiornamenti: {n}."
+msgstr "更新：{n}。"
+
+#: ubusuite/window.py:897
+msgid "Ultima: {quando}"
+msgstr "最近一次：{quando}"
+
+#: ubusuite/window.py:999
+msgid "Mancano {n}."
+msgstr "缺少 {n} 个。"
+
+#: ubusuite/window.py:1014
+msgid "Impostazioni di rete"
+msgstr "网络设置"
+
+#: ubusuite/window.py:1014
+msgid "Riprova"
+msgstr "重试"
+
+#: ubusuite/window.py:1017
+msgid "Il deposito Ubu non è configurato."
+msgstr "Ubu 软件源尚未配置。"
+
+#: ubusuite/window.py:1022
+msgid "Il deposito non è firmato con la chiave attesa.\nNon ho installato niente."
+msgstr "软件源未用预期的密钥签名。\n我没有安装任何内容。"
+
+#: ubusuite/window.py:560
+msgid "Scaricata"
+msgstr "已下载"
+
+#: ubusuite/window.py:705
+msgid "Altre azioni per {app}"
+msgstr "{app} 的更多操作"
+
+#: ubusuite/window.py:1005
+msgid "{libero} liberi"
+msgstr "{libero} 可用"
+
+#: ubusuite/window.py:1007
+msgid "Hai già UbuCleaner"
+msgstr "您已有 UbuCleaner"
+
+#: ubusuite/window.py:1007
+msgid "Può mostrarti cosa occupa il disco"
+msgstr "它可以显示是什么占用了磁盘"
+
+#: ubusuite/window.py:1021
+msgid "La firma non torna."
+msgstr "签名不符。"
+
+#: ubusuite/window.py:1027
+msgid "L’operazione non è riuscita, quindi ho annullato anche il resto."
+msgstr "操作失败，因此我也撤销了其余部分。"
+
+#: ubusuite/window.py:1026
+msgid "Ho rimesso tutto com’era."
+msgstr "我已全部还原。"
+
+#: ubusuite/window.py:1034
+msgid "Qualcosa è rimasto a metà. Non spegnere il computer prima di aver letto il rapporto.\nPer riparare, in un terminale: sudo dpkg --configure -a && sudo apt-get -f install"
+msgstr "有些操作只完成了一半。阅读报告前请勿关机。\n要修复，请在终端中运行：sudo dpkg --configure -a && sudo apt-get -f install"
+
+#: ubusuite/window.py:1039
+msgid "Non è andata."
+msgstr "没有成功。"
+
+#: ubusuite/window.py:1030
+msgid "Nessuna app aggiunta o cambiata"
+msgstr "未添加或更改任何应用"
+
+#: ubusuite/window.py:1033
+msgid "Non sono riuscita a rimettere tutto."
+msgstr "我未能全部还原。"
+
+#: ubusuite/window.py:1044
+msgid "Un errore inatteso. Il rapporto dice cosa è successo."
+msgstr "发生意外错误。报告说明了经过。"
+
+#: ubusuite/window.py:1029
+msgid "Tornato allo stato di prima ({ora})"
+msgstr "已回到之前的状态（{ora}）"
+
+#: ubusuite/core.py
+msgid "Copie di sistema nel tempo"
+msgstr "按时间浏览系统副本"
+
+#: ubusuite/core.py
+msgid "Installa anche Timeshift"
+msgstr "同时安装 Timeshift"
+
+#: ubusuite/window.py:96
+msgid "Progetto indipendente, non affiliato né approvato da Canonical, Apple o Anthropic. Tutti i marchi appartengono ai rispettivi proprietari."
+msgstr "独立项目，与 Canonical、Apple、Anthropic 无关联，也未获其认可。所有商标归其各自所有者所有。"
+
+#: ubusuite/core.py:59
+msgid "Il computer dal telefono"
+msgstr "用手机控制电脑"
+
+#: ubusuite/core.py:59
+msgid "Resta spenta finché non la attivi"
+msgstr "在你开启之前保持关闭"
+
+#: ubusuite/core.py:60
+msgid "Controlla il computer dal telefono, solo con le azioni che scegli tu. Dopo l’installazione resta spenta: la attivi tu dalla sua app."
+msgstr "用手机控制电脑，只执行你选定的操作。安装后保持关闭，由你在它自己的应用里开启。"
+
+#: ubusuite/window.py:669
+msgid "Per installare o aggiornare le app scarica il nuovo installatore UbuSuite e avvialo."
+msgstr "要安装或更新应用，请下载新的 UbuSuite 安装程序并运行。"
+
+#: ubusuite/window.py:859
+msgid "Gli aggiornamenti arrivano con l’installatore."
+msgstr "更新随安装程序提供。"
+
+#: ubusuite/window.py:758
+msgid "Scegli un’app per aprirla o rimuoverla."
+msgstr "选择一个应用以打开或移除。"
+
+#: ubusuite/window.py:1049
+msgid "Serve il nuovo installatore."
+msgstr "需要新的安装程序。"
+
+#: ubusuite/window.py:1050
+msgid "Questa copia di UbuSuite non ha un deposito da cui scaricare."
+msgstr "此 UbuSuite 副本没有可供下载的软件源。"
+
+#: ubusuite/window.py:321
+msgid "Funzione in più già presente: Terminale a Colori."
+msgstr "额外功能已存在：彩色终端。"
+
+msgid "Temi, dock e widget"
+msgstr "主题、Dock 和小组件"
+
+msgid "Dieci app. Un solo gesto."
+msgstr "十个应用。一步到位。"
+
+msgid "Tutte le dieci app"
+msgstr "全部十个应用"
+
+msgid "Esci e rientra, poi accendi UbuDock da UbuThemes"
+msgstr "注销后重新登录，然后在 UbuThemes 中开启 UbuDock"
+
+msgid "UbuDock è spento: accendilo da UbuThemes"
+msgstr "UbuDock 已关闭：请在 UbuThemes 中开启"
+
+msgid "Chiavette chiuse a chiave"
+msgstr "上锁的 U 盘"
+
+msgid "Versione beta"
+msgstr "测试版"
+
+msgid "È una versione beta: provala con copie dei tuoi file, non con l’unica copia."
+msgstr "这是测试版：请用文件副本试用，不要用唯一的原件。"
+
+#: terminali/terminale-a-colori
+msgid "Segui il tema del desktop"
+msgstr "跟随桌面主题"
+
+#: terminali/terminale-a-colori
+msgid "Prugna"
+msgstr "梅子"
+
+#: terminali/terminale-a-colori
+msgid "Verde bosco"
+msgstr "森林绿"
+
+#: terminali/terminale-a-colori
+msgid "Applica"
+msgstr "应用"
+
+#: terminali/terminale-a-colori
+msgid "Fatto: i nuovi terminali hanno questi colori"
+msgstr "完成：新终端将使用这些颜色"
+
+#: terminali/terminale-a-colori
+msgid "Usa nel terminale di UbuRemote"
+msgstr "用于 UbuRemote 终端"
+
+#: terminali/terminale-a-colori
+msgid "Fatto: vale dalla prossima accensione del terminale"
+msgstr "完成：下次开启终端时生效"

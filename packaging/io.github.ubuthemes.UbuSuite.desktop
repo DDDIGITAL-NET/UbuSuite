@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=UbuSuite
+Comment=Installa e tiene aggiornate le app Ubu
+Comment[en]=Install and keep the Ubu apps up to date
+Comment[de]=Ubu-Apps installieren und aktuell halten
+Comment[fr]=Installer les apps Ubu et les garder à jour
+Comment[ja]=Ubu アプリをインストールして最新に保つ
+Comment[nl]=Ubu-apps installeren en bijgewerkt houden
+Comment[pl]=Instaluj aplikacje Ubu i dbaj o ich aktualność
+Comment[ru]=Установка и обновление приложений Ubu
+Comment[zh_CN]=安装 Ubu 应用并保持更新
+Exec=ubusuite
+Icon=io.github.ubuthemes.UbuSuite
+Categories=System;PackageManager;
+Keywords=ubu;app;installa;aggiorna;
+StartupNotify=true

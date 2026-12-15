@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 DDDIGITAL
+set -e
+case "$1" in
+remove|purge)
+    rm -f /etc/apt/sources.list.d/ubusuite.sources /etc/apt/preferences.d/ubusuite
+    rm -rf /var/cache/ubusuite
+    ;;
+esac

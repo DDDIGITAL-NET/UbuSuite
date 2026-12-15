@@ -1,0 +1,286 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 DDDIGITAL
+"""Unica parte di UbuSuite che gira come root (via pkexec).
+
+    ubusuite-helper apply  VOCE...    VOCE = nome | nome=versione | -nome (rimuovi) | +nome (reinstalla)
+
+Accetta solo nomi di ELENCO: niente percorsi, opzioni di apt o comandi. Indirizzo e chiave del deposito
+si leggono da /etc/ubusuite, mai dagli argomenti. Le firme non si possono disattivare.
+Su stdout: righe «@parola resto» per la finestra, il resto è registro. «stop» su stdin ferma prima di dpkg.
+"""
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import threading
+
+ELENCO = frozenset(
+    ["ubu" + n + s for n in ("beam", "cleaner", "decker", "dock", "engine", "scale", "widgets") for s in ("", "-core")]
+    + ["ubupadlock", "ubushift", "ubuthemes", "uburemote", "ubu-terminali-colori", "ubuos-blur-my-shell", "ubusuite"])
+VERSIONE = re.compile(r"[0-9][A-Za-z0-9.+~:-]{0,60}\Z")
+
+CONF = "/etc/ubusuite/deposito.conf"
+CHIAVI = ("/etc/ubusuite/chiave.asc", "/etc/ubusuite/chiave.gpg")
+SOURCES = "/etc/apt/sources.list.d/ubusuite.sources"
+PINS = "/etc/apt/preferences.d/ubusuite"
+PRIMA = "/var/cache/ubusuite/prima"  # pacchetti di prima, per tornare indietro
+
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8", "LANGUAGE": "C",
+       "DEBIAN_FRONTEND": "noninteractive", "HOME": "/root"}
+SICURO = ["-o", "APT::Get::AllowUnauthenticated=false", "-o", "Acquire::AllowInsecureRepositories=false",
+          "-o", "Acquire::AllowDowngradeToInsecureRepositories=false",
+          "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
+
+stop = threading.Event()
+
+
+class Errore(Exception):
+    def __init__(self, codice, testo=""):
+        super().__init__(testo)
+        self.codice = codice
+
+
+def di(riga):
+    try:
+        print(riga, flush=True)
+    except OSError:  # finestra chiusa: si finisce lo stesso, dpkg non va lasciato a metà
+        pass
+
+
+def fidato(path):
+    """File di configurazione: di root, non scrivibile da altri, non un collegamento."""
+    try:
+        s = os.lstat(path)
+    except OSError:
+        return False
+    return stat.S_ISREG(s.st_mode) and s.st_uid == 0 and not s.st_mode & 0o022
+
+
+def deposito():
+    """(uri, suite, componenti, chiave) oppure Errore('configurazione')."""
+    chiave = next((k for k in CHIAVI if fidato(k) and os.path.getsize(k)), None)
+    if not fidato(CONF) or not chiave:
+        raise Errore("configurazione", "deposito o chiave mancanti")
+    v = {}
+    with open(CONF, encoding="utf-8") as fh:
+        for riga in fh:
+            riga = riga.strip()
+            if riga and not riga.startswith("#") and "=" in riga:
+                k, _, val = riga.partition("=")
+                v[k.strip()] = val.strip()
+    uri, suite, comp = v.get("URI", ""), v.get("SUITE", ""), v.get("COMPONENTI", "")
+    if not re.fullmatch(r"(https://[A-Za-z0-9.-]+(:\d+)?|file://)(/[A-Za-z0-9._~/-]*)?", uri):
+        raise Errore("configurazione", "URI non valido: servono https:// o file://")
+    if not re.fullmatch(r"[A-Za-z0-9._-]+/?", suite) or not re.fullmatch(r"([A-Za-z0-9-]+( [A-Za-z0-9-]+)*)?", comp):
+        raise Errore("configurazione", "SUITE o COMPONENTI non validi")
+    return uri, suite, comp, chiave
+
+
+def testo_sources(uri, suite, comp, chiave):
+    t = f"# Scritto da UbuSuite da {CONF}\nTypes: deb\nURIs: {uri}\nSuites: {suite}\n"
+    if not suite.endswith("/"):
+        t += f"Components: {comp or 'main'}\n"
+    return t + f"Signed-By: {chiave}\n"
+
+
+def testo_pins(uri):
+    """Dal deposito Ubu si accettano solo i nomi dell'elenco: non può sostituire pacchetti di Ubuntu."""
+    host = "" if uri.startswith("file:") else uri.split("/")[2].split(":")[0]
+    return (f'Package: *\nPin: origin "{host}"\nPin-Priority: -1\n\n'
+            f'Package: {" ".join(sorted(ELENCO))}\nPin: origin "{host}"\nPin-Priority: 500\n')
+
+
+def scrivi(path, testo):
+    tmp = path + ".nuovo"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(testo)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+
+
+def analizza(argomenti):
+    """[(segno, nome, versione|None)] solo se ogni voce è nell'elenco."""
+    voci, visti = [], set()
+    for a in argomenti:
+        segno = a[0] if a[:1] in ("-", "+") else ""
+        nome, uguale, ver = a[len(segno):].partition("=")
+        if nome not in ELENCO or nome in visti or (uguale and (segno or not VERSIONE.match(ver))):
+            raise Errore("argomenti", f"voce rifiutata: {a!r}")
+        visti.add(nome)
+        voci.append((segno, nome, ver or None))
+    if not voci or len(voci) > len(ELENCO):
+        raise Errore("argomenti", "nessuna voce")
+    return voci
+
+
+def esegui(cmd, fasi=False, interrompibile=False, cwd=None):
+    """Lancia, riporta l'uscita riga per riga. Ritorna (codice, testo)."""
+    r, w = os.pipe()
+    if fasi:
+        cmd = cmd[:1] + ["-o", f"APT::Status-Fd={w}"] + cmd[1:]
+    p = subprocess.Popen(cmd, env=ENV, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, errors="replace", pass_fds=(w,))
+    os.close(w)
+
+    def stato():
+        with os.fdopen(r, errors="replace") as fh:
+            for riga in fh:
+                tipo, pkg, pct = (riga.split(":") + ["", "", ""])[:3]
+                if tipo in ("pmstatus", "dlstatus"):
+                    di(f"@{'installa' if tipo == 'pmstatus' else 'scarica'} {pkg} {pct}")
+
+    t = threading.Thread(target=stato, daemon=True)
+    t.start()
+    if interrompibile:
+        def guardia():
+            while p.poll() is None:
+                if stop.wait(0.2):
+                    p.terminate()
+                    return
+        threading.Thread(target=guardia, daemon=True).start()
+    uscita = []
+    for riga in p.stdout:
+        uscita.append(riga)
+        di(riga.rstrip("\n"))
+    p.wait()
+    t.join(2)
+    return p.returncode, "".join(uscita)
+
+
+def causa(testo, altrimenti):
+    if re.search(r"Could not get lock|Unable to acquire|is another process using", testo):
+        return "occupato"
+    if re.search(r"NO_PUBKEY|BADSIG|EXPKEYSIG|is not signed|invalid signature|Missing key|signature.*(fail|invalid|could ?n.t)|Hash Sum mismatch|OpenPGP", testo, re.I):
+        return "firma"
+    if re.search(r"No space left", testo):
+        return "spazio"
+    if re.search(r"Could not resolve|Failed to fetch|Unable to connect|Temporary failure|Could not connect|File not found", testo):
+        return "rete"
+    return altrimenti
+
+
+def stato_pacchetti():
+    out = subprocess.run(["dpkg-query", "-W", "-f=${db:Status-Abbrev}\t${binary:Package}\t${Version}\n"],
+                         env=ENV, capture_output=True, text=True).stdout
+    return {n: v for s, n, v in (r.split("\t") for r in out.splitlines()) if s[1:2] == "i"}
+
+
+def aggiorna_indici():
+    esegui(["apt-get", "update", *SICURO])  # indici di Ubuntu: un deposito altrui rotto non deve fermare
+    codice, testo = esegui(["apt-get", "update", *SICURO, "-o", "APT::Update::Error-Mode=any",
+                            "-o", "Dir::Etc::SourceList=" + SOURCES, "-o", "Dir::Etc::SourceParts=-",
+                            "-o", "APT::Get::List-Cleanup=0"])
+    if codice:
+        raise Errore(causa(testo, "rete"), "indice del deposito non aggiornato")
+
+
+def torna_indietro(prima):
+    """Toglie i pacchetti appena aggiunti e rimette le versioni di prima. True se lo stato torna uguale."""
+    di("@fase ripristino")
+    esegui(["dpkg", "--force-confdef", "--force-confold", "--configure", "-a"])
+    ora = stato_pacchetti()
+    nuovi = sorted(set(ora) - set(prima))
+    mezzi = subprocess.run(["dpkg-query", "-W", "-f=${db:Status-Abbrev}\t${binary:Package}\n"], env=ENV,
+                           capture_output=True, text=True).stdout.splitlines()
+    rotti = [n for s, n in (r.split("\t") for r in mezzi) if s[1:2] not in ("i", "n", "c") and n not in prima]
+    if nuovi or rotti:
+        esegui(["dpkg", "--remove", "--force-remove-reinstreq", *sorted(set(nuovi + rotti))])
+    ora = stato_pacchetti()
+    cambiati = {n: v for n, v in prima.items() if ora.get(n) != v}
+    if cambiati:
+        file = [os.path.join(PRIMA, f) for f in sorted(os.listdir(PRIMA)) if f.endswith(".deb")
+                and f.split("_")[0] in cambiati]
+        presi = {os.path.basename(f).split("_")[0] for f in file}
+        altri = [f"{n}={v}" for n, v in cambiati.items() if n.split(":")[0] not in presi]
+        esegui(["apt-get", "install", "-y", "--allow-downgrades", "--reinstall", *SICURO, *file, *altri])
+    return stato_pacchetti() == prima
+
+
+def applica(voci):
+    installa = [(s, n, v) for s, n, v in voci if s != "-"]
+    togli = {n for s, n, _ in voci if s == "-"}
+    if installa:
+        uri, suite, comp, chiave = deposito()
+        scrivi(SOURCES, testo_sources(uri, suite, comp, chiave))
+        scrivi(PINS, testo_pins(uri))
+        di("@fase indice")
+        aggiorna_indici()
+
+    richieste = [n + "-" if s == "-" else (f"{n}={v}" if v else n) for s, n, v in voci]
+    opzioni = [*SICURO]
+    if any(s == "+" for s, _, _ in voci):
+        opzioni.append("--reinstall")
+    if any(v for _, _, v in voci):
+        opzioni.append("--allow-downgrades")
+    prima = stato_pacchetti()
+    codice, testo = esegui(["apt-get", "install", "-s", *opzioni, *richieste])
+    if codice:
+        raise Errore(causa(testo, "dipendenze"), "apt non può soddisfare la richiesta")
+    # niente sorprese: apt non deve togliere nulla che non sia stato chiesto
+    estranei = {r.split()[1] for r in testo.splitlines() if r.startswith("Remv ")} - togli
+    if estranei:
+        raise Errore("dipendenze", "verrebbero rimossi anche: " + " ".join(sorted(estranei)))
+
+    shutil.rmtree(PRIMA, ignore_errors=True)
+    os.makedirs(PRIMA, 0o755, exist_ok=True)
+    cambiano = {r.split()[1] for r in testo.splitlines() if r.startswith(("Inst ", "Remv "))} & set(prima)
+    for n in sorted(cambiano):
+        if esegui(["apt-get", "download", *SICURO, f"{n}={prima[n]}"], cwd=PRIMA)[0]:
+            di(f"@senza-ritorno {n} {prima[n]}")
+
+    if installa:
+        di("@fase scarica")
+        codice, testo = esegui(["apt-get", "install", "-y", "--download-only", *opzioni, *richieste],
+                               fasi=True, interrompibile=True)
+        if codice and not stop.is_set():
+            raise Errore(causa(testo, "download"), "scaricamento non riuscito")
+    if stop.is_set():
+        raise Errore("annullato", "fermato prima di cambiare qualcosa")
+
+    di("@fase installa")  # da qui non si interrompe
+    codice, testo = esegui(["apt-get", "install", "-y", *opzioni, *richieste], fasi=True)
+    if codice:
+        motivo = causa(testo, "pacchetto")
+        if stato_pacchetti() == prima and motivo == "occupato":
+            raise Errore(motivo, "un altro programma sta installando")
+        di("@causa " + motivo)
+        if torna_indietro(prima):
+            raise Errore("ripristinato", motivo)
+        raise Errore("ripristino-fallito", motivo)
+    if "ubusuite" in togli:
+        for f in (SOURCES, PINS):
+            if os.path.exists(f):
+                os.remove(f)
+
+
+def ascolta():
+    for riga in sys.stdin:
+        if riga.strip() == "stop":
+            stop.set()
+
+
+def main(argv):
+    try:
+        if len(argv) < 2 or argv[0] != "apply":
+            raise Errore("argomenti", "uso: ubusuite-helper apply VOCE...")
+        voci = analizza(argv[1:])
+        if os.geteuid() != 0:
+            raise Errore("argomenti", "va eseguito con pkexec")
+        os.umask(0o022)
+        threading.Thread(target=ascolta, daemon=True).start()
+        applica(voci)
+    except Errore as e:
+        di(f"@errore {e.codice} {e}")
+        return 1
+    except OSError as e:
+        di(f"@errore interno {e}")
+        return 1
+    di("@fine")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

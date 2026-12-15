@@ -1,0 +1,31 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: UbuSuite
+Upstream-Contact: DDDIGITAL <info@dddigital.net>
+Comment: The licenses listed here do not grant any trademark rights in the
+ UbuSuite or Ubu names and logos. Includes data/gufo-symbolic.svg (the owl):
+ trademark rights in the owl mark and the names are NOT granted, see
+ TRADEMARKS.md. UbuDecker (button deck) is a separate program under
+ AGPL-3+, distributed in its own packages; it is not part of this source
+ tree, which is entirely GPL-3+ and CC-BY-SA-4.0 as listed below.
+
+Files: *
+Copyright: 2026 DDDIGITAL
+License: GPL-3+
+
+Files: data/*.svg data/icone/*.svg
+Copyright: 2026 DDDIGITAL
+License: CC-BY-SA-4.0
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the Free
+ Software Foundation, either version 3 of the License, or (at your option)
+ any later version.
+ .
+ This program is distributed WITHOUT ANY WARRANTY. On Debian systems, the
+ full text is in /usr/share/common-licenses/GPL-3.
+
+License: CC-BY-SA-4.0
+ Creative Commons Attribution-ShareAlike 4.0 International. The full text is
+ in the file LICENSE.CC-BY-SA-4.0 (source tree and package documentation
+ directory), and at https://creativecommons.org/licenses/by-sa/4.0/legalcode

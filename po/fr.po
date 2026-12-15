@@ -1,0 +1,1112 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+#: ubusuite/core.py:63
+msgid "Terminale a Colori"
+msgstr "Terminaux en couleurs"
+
+#: ubusuite/core.py:63
+msgid "Profili colorati per il terminale"
+msgstr "Profils colorés pour le terminal"
+
+#: ubusuite/core.py:53
+msgid "Le app del Mac, qui"
+msgstr "Les apps du Mac, ici"
+
+#: ubusuite/core.py:53
+msgid "Serve un Mac"
+msgstr "Nécessite un Mac"
+
+#: ubusuite/core.py:54
+msgid "Serve anche UbuBeam Host sul Mac. In casa basta la stessa rete. Fuori casa aggiungi UbuScale (e Tailscale sul Mac)."
+msgstr "UbuBeam Host est aussi nécessaire sur le Mac. À la maison, le même réseau suffit. Ailleurs, ajoutez UbuScale (et Tailscale sur le Mac)."
+
+#: ubusuite/core.py:55
+msgid "Libera spazio"
+msgstr "Libérer de l’espace"
+
+#: ubusuite/core.py:56
+msgid "Il tablet come pulsantiera"
+msgstr "La tablette comme console de boutons"
+
+#: ubusuite/core.py:57
+msgid "Poi esci e rientra"
+msgstr "Puis fermez et rouvrez la session"
+
+#: ubusuite/core.py:58
+msgid "Modelli AI sul computer"
+msgstr "Modèles d’IA sur l’ordinateur"
+
+#: ubusuite/core.py:58
+msgid "Motore e modelli a parte"
+msgstr "Moteur et modèles à part"
+
+#: ubusuite/core.py:59
+msgid "I tuoi dispositivi vicini"
+msgstr "Vos appareils à portée"
+
+#: ubusuite/core.py:59
+msgid "Serve Tailscale"
+msgstr "Nécessite Tailscale"
+
+#: ubusuite/core.py:159
+msgid "Non rilevata"
+msgstr "Non détectée"
+
+#: ubusuite/core.py:100
+msgid ","
+msgstr ","
+
+#: ubusuite/core.py:550
+msgid "File dell’app"
+msgstr "Fichiers de l’app"
+
+#: ubusuite/core.py:553
+msgid "Componenti di Ubuntu"
+msgstr "Composants d’Ubuntu"
+
+#: ubusuite/core.py:550
+msgid "Mancanti o modificati"
+msgstr "Manquants ou modifiés"
+
+#: ubusuite/core.py:550
+msgid "Integri"
+msgstr "Intacts"
+
+#: ubusuite/core.py:553
+msgid "Presenti"
+msgstr "Présents"
+
+#: ubusuite/core.py:553
+msgid "Qualcosa manca"
+msgstr "Il manque quelque chose"
+
+#: ubusuite/core.py:567
+msgid "Versione di GNOME"
+msgstr "Version de GNOME"
+
+#: ubusuite/core.py:156
+msgid "Altra"
+msgstr "Autre"
+
+#: ubusuite/core.py:334
+msgid "Mancano componenti di Ubuntu"
+msgstr "Il manque des composants d’Ubuntu"
+
+#: ubusuite/core.py:599
+msgid "Aggiornamenti disponibili: {n}"
+msgstr "Mises à jour disponibles : {n}"
+
+#: ubusuite/core.py:333
+msgid "Non su GNOME {v}"
+msgstr "Pas sur GNOME {v}"
+
+#: ubusuite/core.py:567
+msgid "{v}, supportata"
+msgstr "{v}, prise en charge"
+
+#: ubusuite/core.py:567
+msgid "{v}, non supportata"
+msgstr "{v}, non prise en charge"
+
+#: ubusuite/window.py:57
+msgid "Le mie app"
+msgstr "Mes apps"
+
+#: ubusuite/window.py:58
+msgid "Rifai la scansione"
+msgstr "Relancer l’analyse"
+
+#: ubusuite/window.py:59
+msgid "Informazioni e licenza"
+msgstr "À propos et licence"
+
+#: ubusuite/window.py:334
+msgid "Leggo il deposito Ubu…"
+msgstr "Lecture du dépôt Ubu…"
+
+#: ubusuite/window.py:367
+msgid "Compatibile"
+msgstr "Compatible"
+
+#: ubusuite/window.py:416
+msgid "Continua"
+msgstr "Continuer"
+
+#: ubusuite/window.py:450
+msgid "Faccio i conti…"
+msgstr "Je calcule…"
+
+#: ubusuite/window.py:524
+msgid "Si stanno accendendo."
+msgstr "Activation en cours."
+
+#: ubusuite/window.py:524
+msgid "Sto rimuovendo."
+msgstr "Suppression en cours."
+
+#: ubusuite/window.py:525
+msgid "Sto riparando."
+msgstr "Réparation en cours."
+
+#: ubusuite/window.py:525
+msgid "Torno indietro."
+msgstr "Retour en arrière."
+
+#: ubusuite/window.py:533
+msgid "Chiedo la password…"
+msgstr "Demande du mot de passe…"
+
+#: ubusuite/window.py:537
+msgid "Interrompi e ripristina"
+msgstr "Interrompre et restaurer"
+
+#: ubusuite/window.py:538
+msgid "Mostra dettagli"
+msgstr "Afficher les détails"
+
+#: ubusuite/window.py:789
+msgid "Le impostazioni restano: se la reinstalli le ritrovi."
+msgstr "Les réglages restent : vous les retrouverez en réinstallant."
+
+#: ubusuite/window.py:789
+msgid "Rimuovi"
+msgstr "Supprimer"
+
+#: ubusuite/window.py:833
+msgid "Cerco aggiornamenti…"
+msgstr "Recherche de mises à jour…"
+
+#: ubusuite/window.py:891
+msgid "Cerca aggiornamenti da sola"
+msgstr "Chercher les mises à jour automatiquement"
+
+#: ubusuite/window.py:891
+msgid "Istantanea prima di ogni modifica"
+msgstr "Instantané avant chaque modification"
+
+#: ubusuite/window.py:921
+msgid "Registro delle operazioni"
+msgstr "Journal des opérations"
+
+#: ubusuite/window.py:933
+msgid "Ripristina un’istantanea"
+msgstr "Restaurer un instantané"
+
+#: ubusuite/window.py:933
+msgid "Rimette le app Ubu e le loro impostazioni com’erano in quel momento."
+msgstr "Remet les apps Ubu et leurs réglages comme à ce moment-là."
+
+#: ubusuite/window.py:934
+msgid "Ripristina"
+msgstr "Restaurer"
+
+#: ubusuite/window.py:961
+msgid "Rimuovere UbuSuite?"
+msgstr "Supprimer UbuSuite ?"
+
+#: ubusuite/window.py:961
+msgid "Le app restano, ma senza UbuSuite non si aggiornano da qui."
+msgstr "Les apps restent, mais sans UbuSuite elles ne se mettent pas à jour d’ici."
+
+#: ubusuite/window.py:972
+msgid "Chiudi"
+msgstr "Fermer"
+
+#: ubusuite/window.py:981
+msgid "Rapporto tecnico"
+msgstr "Rapport technique"
+
+#: ubusuite/window.py:981
+msgid "Senza dati personali"
+msgstr "Sans données personnelles"
+
+#: ubusuite/window.py:984
+msgid "Le app Ubu le gestisce già il Centro di UbuOS.\nNon ho cambiato niente."
+msgstr "Le Centre d’UbuOS gère déjà les apps Ubu.\nJe n’ai rien changé."
+
+#: ubusuite/window.py:1082
+msgid "Svuota il cestino e togli i file grandi, poi premi «Ricontrolla»."
+msgstr "Videz la corbeille et supprimez les gros fichiers, puis appuyez sur « Revérifier »."
+
+#: ubusuite/window.py:50
+msgid "Riduci"
+msgstr "Réduire"
+
+#: ubusuite/window.py:51
+msgid "Ingrandisci"
+msgstr "Agrandir"
+
+#: ubusuite/window.py:65
+msgid "Menu"
+msgstr "Menu"
+
+#: ubusuite/window.py:78
+msgid "Programma: GPL-3.0-or-later"
+msgstr "Programme : GPL-3.0-or-later"
+
+#: ubusuite/window.py:78
+msgid "Software libero, senza alcuna garanzia"
+msgstr "Logiciel libre, sans aucune garantie"
+
+#: ubusuite/window.py:80
+msgid "Grafica: CC BY-SA 4.0"
+msgstr "Graphismes : CC BY-SA 4.0"
+
+#: ubusuite/window.py:80
+msgid "Icone e disegni"
+msgstr "Icônes et dessins"
+
+#: ubusuite/window.py:82
+msgid "Il sito di DDDIGITAL"
+msgstr "Le site de DDDIGITAL"
+
+#: ubusuite/window.py:84
+msgid "Codice e novità"
+msgstr "Code et nouveautés"
+
+#: ubusuite/window.py:86
+msgid "Contatto"
+msgstr "Contact"
+
+#: ubusuite/window.py:94
+msgid "Licenze delle app Ubu"
+msgstr "Licences des apps Ubu"
+
+#: ubusuite/window.py:112
+msgid "Testo non trovato. È anche in /usr/share/common-licenses/GPL-3."
+msgstr "Texte introuvable. Il est aussi dans /usr/share/common-licenses/GPL-3."
+
+#: ubusuite/window.py:136
+msgid "Un momento"
+msgstr "Un instant"
+
+#: ubusuite/window.py:136
+msgid "Sto ancora lavorando: potrai chiudere appena finito."
+msgstr "Je travaille encore : vous pourrez fermer dès que j’aurai fini."
+
+#: ubusuite/window.py:179
+msgid "Annulla"
+msgstr "Annuler"
+
+#: ubusuite/window.py:248
+msgid "Sistema"
+msgstr "Système"
+
+#: ubusuite/window.py:248
+msgid "Desktop"
+msgstr "Bureau"
+
+#: ubusuite/window.py:249
+msgid "Spazio libero"
+msgstr "Espace libre"
+
+#: ubusuite/window.py:250
+msgid "Memoria"
+msgstr "Mémoire"
+
+#: ubusuite/window.py:250
+msgid "Grafica"
+msgstr "Graphismes"
+
+#: ubusuite/window.py:250
+msgid "Estensioni"
+msgstr "Extensions"
+
+#: ubusuite/window.py:301
+msgid "Le tue scelte restano"
+msgstr "Vos choix restent"
+
+#: ubusuite/window.py:305
+msgid "Serve per scaricare le app"
+msgstr "Nécessaire pour télécharger les apps"
+
+#: ubusuite/window.py:307
+msgid "Il tuo computer è pronto."
+msgstr "Votre ordinateur est prêt."
+
+#: ubusuite/window.py:357
+msgid "Non ancora disponibile"
+msgstr "Pas encore disponible"
+
+#: ubusuite/window.py:364
+msgid "Già installata"
+msgstr "Déjà installée"
+
+#: ubusuite/window.py:481
+msgid "Dal deposito Ubu, firmato"
+msgstr "Depuis le dépôt Ubu signé"
+
+#: ubusuite/window.py:496
+msgid "Non tocco tema, sfondo, avvio o file"
+msgstr "Je ne touche ni au thème, ni au fond, ni au démarrage, ni aux fichiers"
+
+#: ubusuite/window.py:497
+msgid "Aggiungo solo il deposito Ubu. Le app si rimuovono da qui"
+msgstr "J’ajoute seulement le dépôt Ubu. Les apps se suppriment d’ici"
+
+#: ubusuite/window.py:500
+msgid "Istantanea prima di iniziare"
+msgstr "Instantané avant de commencer"
+
+#: ubusuite/window.py:503
+msgid "Ecco cosa succede."
+msgstr "Voici ce qui va se passer."
+
+#: ubusuite/window.py:508
+msgid "Chiederò la password una volta sola."
+msgstr "Je demanderai le mot de passe une seule fois."
+
+#: ubusuite/window.py:509
+msgid "Indietro"
+msgstr "Retour"
+
+#: ubusuite/window.py:509
+msgid "Installa"
+msgstr "Installer"
+
+#: ubusuite/window.py:528
+msgid "In attesa"
+msgstr "En attente"
+
+#: ubusuite/window.py:539
+msgid "Puoi continuare a usare il computer."
+msgstr "Vous pouvez continuer à utiliser l’ordinateur."
+
+#: ubusuite/window.py:586
+msgid "Mi fermo…"
+msgstr "Je m’arrête…"
+
+#: ubusuite/window.py:644
+msgid "Tutto acceso."
+msgstr "Tout est prêt."
+
+#: ubusuite/window.py:744
+msgid "Apri"
+msgstr "Ouvrir"
+
+#: ubusuite/window.py:744
+msgid "Ripara"
+msgstr "Réparer"
+
+#: ubusuite/window.py:772
+msgid "Cancella anche le impostazioni"
+msgstr "Effacer aussi les réglages"
+
+#: ubusuite/window.py:868
+msgid "UbuSuite è aggiornata"
+msgstr "UbuSuite est à jour"
+
+#: ubusuite/window.py:868
+msgid "Chiudila e riaprila per usare la versione nuova."
+msgstr "Fermez-la et rouvrez-la pour utiliser la nouvelle version."
+
+#: ubusuite/window.py:920
+msgid "Il registro è vuoto."
+msgstr "Le journal est vide."
+
+#: ubusuite/window.py:948
+msgid "Rimuovi anche le app Ubu"
+msgstr "Supprimer aussi les apps Ubu"
+
+#: ubusuite/window.py:980
+msgid "Causa: un pacchetto non si è installato"
+msgstr "Cause : un paquet ne s’est pas installé"
+
+#: ubusuite/window.py:980
+msgid "Il rapporto tecnico dice quale"
+msgstr "Le rapport technique indique lequel"
+
+#: ubusuite/window.py:983
+msgid "Su UbuOS non serve."
+msgstr "Inutile sur UbuOS."
+
+#: ubusuite/window.py:79
+msgid "Testo GPL"
+msgstr "Texte GPL"
+
+#: ubusuite/window.py:81
+msgid "Testo CC"
+msgstr "Texte CC"
+
+#: ubusuite/window.py:83
+msgid "Visita"
+msgstr "Visiter"
+
+#: ubusuite/window.py:85
+msgid "Apri GitHub"
+msgstr "Ouvrir GitHub"
+
+#: ubusuite/window.py:87
+msgid "Scrivi"
+msgstr "Écrire"
+
+#: ubusuite/window.py:226
+msgid "Prima guardo il tuo computer. Non cambio niente finché non lo dici tu."
+msgstr "D’abord, j’examine votre ordinateur. Je ne change rien sans votre accord."
+
+#: ubusuite/window.py:227
+msgid "Inizia"
+msgstr "Commencer"
+
+#: ubusuite/window.py:257
+msgid "Sto guardando il tuo computer…"
+msgstr "J’examine votre ordinateur…"
+
+#: ubusuite/window.py:301
+msgid "Presente"
+msgstr "Présent"
+
+#: ubusuite/window.py:303
+msgid "Le trovi in «Le mie app»"
+msgstr "Vous les trouvez dans « Mes apps »"
+
+#: ubusuite/window.py:305
+msgid "Rete collegata"
+msgstr "Réseau connecté"
+
+#: ubusuite/window.py:305
+msgid "Rete assente"
+msgstr "Pas de réseau"
+
+#: ubusuite/window.py:308
+msgid "Ubuntu e GNOME vanno bene per le app Ubu."
+msgstr "Ubuntu et GNOME conviennent aux apps Ubu."
+
+#: ubusuite/window.py:313
+msgid "Scegli le app"
+msgstr "Choisir les apps"
+
+#: ubusuite/window.py:432
+msgid "Quali vuoi?"
+msgstr "Lesquelles voulez-vous ?"
+
+#: ubusuite/window.py:434
+msgid "Le app spente hanno scritto il motivo: restano così, il resto va."
+msgstr "Les apps désactivées indiquent la raison : elles le restent, le reste fonctionne."
+
+#: ubusuite/window.py:439
+msgid "Tutte"
+msgstr "Toutes"
+
+#: ubusuite/window.py:487
+msgid "Il tuo dock di ora resta finché non lo cambi tu"
+msgstr "Votre dock actuel reste tant que vous ne le changez pas"
+
+#: ubusuite/window.py:491
+msgid "UbuBeam Host…"
+msgstr "UbuBeam Host…"
+
+#: ubusuite/window.py:495
+msgid "La versione di ora non è più nel deposito: se qualcosa fallisce non posso rimetterla"
+msgstr "La version actuelle n’est plus dans le dépôt : en cas d’échec, je ne pourrai pas la remettre"
+
+#: ubusuite/window.py:504
+msgid "Elenco dei pacchetti e impostazioni"
+msgstr "Liste des paquets et réglages"
+
+#: ubusuite/window.py:621
+msgid "Non ho cambiato niente."
+msgstr "Je n’ai rien changé."
+
+#: ubusuite/window.py:649
+msgid "Più tardi"
+msgstr "Plus tard"
+
+#: ubusuite/window.py:687
+msgid "Installare {app}?"
+msgstr "Installer {app} ?"
+
+#: ubusuite/window.py:709
+msgid "Non installata"
+msgstr "Non installée"
+
+#: ubusuite/window.py:759
+msgid "Prova con «Ripara»."
+msgstr "Essayez « Réparer »."
+
+#: ubusuite/window.py:788
+msgid "Rimuovere {app}?"
+msgstr "Supprimer {app} ?"
+
+#: ubusuite/window.py:796
+msgid "Controllo {app}…"
+msgstr "Vérification de {app}…"
+
+#: ubusuite/window.py:804
+msgid "Ho trovato cosa non va."
+msgstr "J’ai trouvé ce qui ne va pas."
+
+#: ubusuite/window.py:804
+msgid "Va tutto bene."
+msgstr "Tout va bien."
+
+#: ubusuite/window.py:840
+msgid "Un aggiornamento."
+msgstr "Une mise à jour."
+
+#: ubusuite/window.py:843
+msgid "Aggiorna"
+msgstr "Mettre à jour"
+
+#: ubusuite/window.py:846
+msgid "Riapri UbuSuite al termine"
+msgstr "Rouvrir UbuSuite à la fin"
+
+#: ubusuite/window.py:851
+msgid "Aggiorna tutto"
+msgstr "Tout mettre à jour"
+
+#: ubusuite/window.py:855
+msgid "Già aggiornate"
+msgstr "Déjà à jour"
+
+#: ubusuite/window.py:889
+msgid "Automatico"
+msgstr "Automatique"
+
+#: ubusuite/window.py:889
+msgid "Chiaro"
+msgstr "Clair"
+
+#: ubusuite/window.py:889
+msgid "Scuro"
+msgstr "Sombre"
+
+#: ubusuite/window.py:893
+msgid "Una volta al giorno, installa solo se lo dici tu"
+msgstr "Une fois par jour, installe seulement si vous le demandez"
+
+#: ubusuite/window.py:895
+msgid "Tengo le ultime 3"
+msgstr "Je garde les 3 derniers"
+
+#: ubusuite/window.py:899
+msgid "Aspetto"
+msgstr "Apparence"
+
+#: ubusuite/window.py:900
+msgid "Resta sul computer, non viene inviato"
+msgstr "Reste sur l’ordinateur, n’est jamais envoyé"
+
+#: ubusuite/window.py:902
+msgid "Rifai la scansione del computer"
+msgstr "Réanalyser l’ordinateur"
+
+#: ubusuite/window.py:902
+msgid "Utile dopo un aggiornamento di Ubuntu"
+msgstr "Utile après une mise à jour d’Ubuntu"
+
+#: ubusuite/window.py:906
+msgid "Rimuovi UbuSuite"
+msgstr "Supprimer UbuSuite"
+
+#: ubusuite/window.py:906
+msgid "Le app possono restare"
+msgstr "Les apps peuvent rester"
+
+#: ubusuite/window.py:939
+msgid "Istantanea ripristinata"
+msgstr "Instantané restauré"
+
+#: ubusuite/window.py:939
+msgid "Esci e rientra se usi Dock o Widgets."
+msgstr "Fermez et rouvrez la session si vous utilisez Dock ou Widgets."
+
+#: ubusuite/window.py:957
+msgid "UbuSuite è stata rimossa"
+msgstr "UbuSuite a été supprimée"
+
+#: ubusuite/window.py:957
+msgid "Puoi chiudere questa finestra."
+msgstr "Vous pouvez fermer cette fenêtre."
+
+#: ubusuite/window.py:144
+msgid "Aggiornamenti"
+msgstr "Mises à jour"
+
+#: ubusuite/window.py:145
+msgid "Altro"
+msgstr "Plus"
+
+#: ubusuite/window.py:145
+msgid "Impostazioni"
+msgstr "Réglages"
+
+#: ubusuite/window.py:265
+msgid "Non GNOME"
+msgstr "Pas de GNOME"
+
+#: ubusuite/window.py:300
+msgid "{app} {v} è già installata"
+msgstr "{app} {v} est déjà installée"
+
+#: ubusuite/window.py:306
+msgid "A posto"
+msgstr "En ordre"
+
+#: ubusuite/window.py:306
+msgid "Da collegare"
+msgstr "À connecter"
+
+#: ubusuite/window.py:362
+msgid "Aggiorna da {v}"
+msgstr "Mettre à jour depuis {v}"
+
+#: ubusuite/window.py:420
+msgid "{n} app"
+msgstr "{n} apps"
+
+#: ubusuite/window.py:478
+msgid "App da installare: {n}"
+msgstr "Apps à installer : {n}"
+
+#: ubusuite/window.py:480
+msgid "da aggiornare: {n}"
+msgstr "à mettre à jour : {n}"
+
+#: ubusuite/window.py:482
+msgid "Da scaricare {a}, occupa {b}"
+msgstr "{a} à télécharger, occupe {b}"
+
+#: ubusuite/window.py:483
+msgid "Compresi i componenti di Ubuntu. Restano {libero} liberi"
+msgstr "Composants d’Ubuntu compris. Il restera {libero} libres"
+
+#: ubusuite/window.py:556
+msgid "Non si interrompe a metà di un’installazione"
+msgstr "Une installation ne s’interrompt pas en cours de route"
+
+#: ubusuite/window.py:621
+msgid "Autorizzazione annullata."
+msgstr "Autorisation annulée."
+
+#: ubusuite/window.py:622
+msgid "Ti sei fermato prima dell’installazione."
+msgstr "Vous avez arrêté avant l’installation."
+
+#: ubusuite/window.py:639
+msgid "App installate: {n}"
+msgstr "Apps installées : {n}"
+
+#: ubusuite/window.py:641
+msgid "aggiornate: {n}"
+msgstr "mises à jour : {n}"
+
+#: ubusuite/window.py:648
+msgid "Il resto si apre subito"
+msgstr "Le reste s’ouvre tout de suite"
+
+#: ubusuite/window.py:738
+msgid "Scegli un’app per aprirla, ripararla o rimuoverla."
+msgstr "Choisissez une app pour l’ouvrir, la réparer ou la supprimer."
+
+#: ubusuite/window.py:803
+msgid "Da riparare"
+msgstr "À réparer"
+
+#: ubusuite/window.py:803
+msgid "Da sapere"
+msgstr "À savoir"
+
+#: ubusuite/window.py:841
+msgid "Tutto aggiornato."
+msgstr "Tout est à jour."
+
+#: ubusuite/window.py:897
+msgid "Ancora nessuna"
+msgstr "Aucune pour l’instant"
+
+#: ubusuite/window.py:898
+msgid "Scegli…"
+msgstr "Choisir…"
+
+#: ubusuite/window.py:899
+msgid "Segue il sistema"
+msgstr "Suit le système"
+
+#: ubusuite/window.py:899
+msgid "Scelto da te"
+msgstr "Choisi par vous"
+
+#: ubusuite/window.py:903
+msgid "Scansiona"
+msgstr "Analyser"
+
+#: ubusuite/window.py:905
+msgid "Mostra"
+msgstr "Afficher"
+
+#: ubusuite/window.py:907
+msgid "Rimuovi…"
+msgstr "Supprimer…"
+
+#: ubusuite/window.py:975
+msgid "Causa: un altro programma stava installando"
+msgstr "Cause : un autre programme était en train d’installer"
+
+#: ubusuite/window.py:975
+msgid "Chiudi il gestore aggiornamenti e riprova"
+msgstr "Fermez le gestionnaire de mises à jour et réessayez"
+
+#: ubusuite/window.py:976
+msgid "Causa: il disco si è riempito"
+msgstr "Cause : le disque est plein"
+
+#: ubusuite/window.py:976
+msgid "Libera spazio e riprova"
+msgstr "Libérez de l’espace et réessayez"
+
+#: ubusuite/window.py:977
+msgid "Causa: lo scaricamento si è interrotto"
+msgstr "Cause : le téléchargement s’est interrompu"
+
+#: ubusuite/window.py:977
+msgid "Controlla la rete e riprova"
+msgstr "Vérifiez le réseau et réessayez"
+
+#: ubusuite/window.py:978
+msgid "Causa: la firma del deposito non torna"
+msgstr "Cause : la signature du dépôt ne correspond pas"
+
+#: ubusuite/window.py:978
+msgid "Non installo pacchetti che non posso verificare"
+msgstr "Je n’installe pas de paquets que je ne peux pas vérifier"
+
+#: ubusuite/window.py:979
+msgid "Causa: i componenti non si accordano"
+msgstr "Cause : les composants sont incompatibles"
+
+#: ubusuite/window.py:979
+msgid "Aggiorna Ubuntu e riprova"
+msgstr "Mettez à jour Ubuntu et réessayez"
+
+#: ubusuite/window.py:987
+msgid "Serve Ubuntu 24.04 o 26.04."
+msgstr "Ubuntu 24.04 ou 26.04 est nécessaire."
+
+#: ubusuite/window.py:987
+msgid "Serve il desktop GNOME."
+msgstr "Le bureau GNOME est nécessaire."
+
+#: ubusuite/window.py:988
+msgid "Serve un computer a 64 bit (amd64)."
+msgstr "Un ordinateur 64 bits (amd64) est nécessaire."
+
+#: ubusuite/window.py:989
+msgid "Questo computer ha {nome} {v}.\nNon ho cambiato niente."
+msgstr "Cet ordinateur a {nome} {v}.\nJe n’ai rien changé."
+
+#: ubusuite/window.py:991
+msgid "Versione non supportata"
+msgstr "Version non prise en charge"
+
+#: ubusuite/window.py:991
+msgid "Il desktop GNOME non c’è"
+msgstr "Le bureau GNOME est absent"
+
+#: ubusuite/window.py:992
+msgid "Processore non supportato"
+msgstr "Processeur non pris en charge"
+
+#: ubusuite/window.py:994
+msgid "Ubuntu 24.04 o 26.04 con GNOME"
+msgstr "Ubuntu 24.04 ou 26.04 avec GNOME"
+
+#: ubusuite/window.py:995
+msgid "Come aggiornare Ubuntu"
+msgstr "Comment mettre à niveau Ubuntu"
+
+#: ubusuite/window.py:1012
+msgid "Per scaricare le app serve internet. La tua scelta è salva:\nriparto da sola appena la rete torna."
+msgstr "Internet est nécessaire pour télécharger les apps. Votre choix est enregistré :\nje repars toute seule dès que le réseau revient."
+
+#: ubusuite/window.py:90
+msgid "GPL-3.0-or-later, con librerie di terzi a licenza libera"
+msgstr "GPL-3.0-or-later, avec des bibliothèques tierces sous licence libre"
+
+#: ubusuite/window.py:91
+msgid "GPL-3.0-or-later; estensione GPL-3.0, da un progetto di terzi"
+msgstr "GPL-3.0-or-later ; extension GPL-3.0, issue d’un projet tiers"
+
+#: ubusuite/window.py:249
+msgid "{libero} di {totale}"
+msgstr "{libero} sur {totale}"
+
+#: ubusuite/window.py:270
+msgid "{n} attive"
+msgstr "{n} actives"
+
+#: ubusuite/window.py:303
+msgid "E altre {n}"
+msgstr "Et {n} autres"
+
+#: ubusuite/window.py:309
+msgid "Va tutto bene. App Ubu già presenti: {n}."
+msgstr "Tout va bien. Apps Ubu déjà présentes : {n}."
+
+#: ubusuite/window.py:421
+msgid "circa {peso}"
+msgstr "environ {peso}"
+
+#: ubusuite/window.py:432
+msgid "App adatte a questo computer: {n} su {tot}."
+msgstr "Apps adaptées à cet ordinateur : {n} sur {tot}."
+
+#: ubusuite/window.py:486
+msgid "Aggiungo le estensioni di: {nomi}"
+msgstr "J’ajoute les extensions de : {nomi}"
+
+#: ubusuite/window.py:494
+msgid "Senza ritorno: {nomi}"
+msgstr "Sans retour possible : {nomi}"
+
+#: ubusuite/window.py:648
+msgid "Esci ora"
+msgstr "Fermer la session"
+
+#: ubusuite/window.py:759
+msgid "{app} non si apre"
+msgstr "{app} ne s’ouvre pas"
+
+#: ubusuite/window.py:1000
+msgid "Servono {serve}, compresi 500 MB di margine per Ubuntu.\nNe hai {libero}. Non ho cambiato niente."
+msgstr "Il faut {serve}, marge de 500 MB pour Ubuntu comprise.\nVous avez {libero}. Je n’ai rien changé."
+
+#: ubusuite/window.py:1004
+msgid "Disco occupato"
+msgstr "Disque plein"
+
+#: ubusuite/window.py:1009
+msgid "Ricontrolla"
+msgstr "Revérifier"
+
+#: ubusuite/window.py:1011
+msgid "Non c’è rete."
+msgstr "Il n’y a pas de réseau."
+
+#: ubusuite/window.py:1018
+msgid "Mancano l’indirizzo o la chiave di firma, in /etc/ubusuite.\nSenza chiave non installo niente."
+msgstr "L’adresse ou la clé de signature manque dans /etc/ubusuite.\nSans clé, je n’installe rien."
+
+#: ubusuite/window.py:550
+msgid "Leggo il deposito…"
+msgstr "Lecture du dépôt…"
+
+#: ubusuite/window.py:550
+msgid "Scarico…"
+msgstr "Téléchargement…"
+
+#: ubusuite/window.py:550
+msgid "Installo…"
+msgstr "Installation…"
+
+#: ubusuite/window.py:551
+msgid "Qualcosa non va: rimetto tutto com’era…"
+msgstr "Quelque chose ne va pas : je remets tout en l’état…"
+
+#: ubusuite/window.py:569
+msgid "Rimozione…"
+msgstr "Suppression…"
+
+#: ubusuite/window.py:569
+msgid "Installazione…"
+msgstr "Installation…"
+
+#: ubusuite/window.py:647
+msgid "Esci e rientra per vedere: {nomi}"
+msgstr "Fermez et rouvrez la session pour voir : {nomi}"
+
+#: ubusuite/window.py:709
+msgid "{v} · da aggiornare"
+msgstr "{v} · à mettre à jour"
+
+#: ubusuite/window.py:722
+msgid "C’è un aggiornamento"
+msgstr "Il y a une mise à jour"
+
+#: ubusuite/window.py:840
+msgid "Aggiornamenti: {n}."
+msgstr "Mises à jour : {n}."
+
+#: ubusuite/window.py:897
+msgid "Ultima: {quando}"
+msgstr "Dernier : {quando}"
+
+#: ubusuite/window.py:999
+msgid "Mancano {n}."
+msgstr "Il en manque {n}."
+
+#: ubusuite/window.py:1014
+msgid "Impostazioni di rete"
+msgstr "Réglages réseau"
+
+#: ubusuite/window.py:1014
+msgid "Riprova"
+msgstr "Réessayer"
+
+#: ubusuite/window.py:1017
+msgid "Il deposito Ubu non è configurato."
+msgstr "Le dépôt Ubu n’est pas configuré."
+
+#: ubusuite/window.py:1022
+msgid "Il deposito non è firmato con la chiave attesa.\nNon ho installato niente."
+msgstr "Le dépôt n’est pas signé avec la clé attendue.\nJe n’ai rien installé."
+
+#: ubusuite/window.py:560
+msgid "Scaricata"
+msgstr "Téléchargée"
+
+#: ubusuite/window.py:705
+msgid "Altre azioni per {app}"
+msgstr "Autres actions pour {app}"
+
+#: ubusuite/window.py:1005
+msgid "{libero} liberi"
+msgstr "{libero} libres"
+
+#: ubusuite/window.py:1007
+msgid "Hai già UbuCleaner"
+msgstr "Vous avez déjà UbuCleaner"
+
+#: ubusuite/window.py:1007
+msgid "Può mostrarti cosa occupa il disco"
+msgstr "Il peut vous montrer ce qui occupe le disque"
+
+#: ubusuite/window.py:1021
+msgid "La firma non torna."
+msgstr "La signature ne correspond pas."
+
+#: ubusuite/window.py:1027
+msgid "L’operazione non è riuscita, quindi ho annullato anche il resto."
+msgstr "L’opération a échoué, j’ai donc aussi annulé le reste."
+
+#: ubusuite/window.py:1026
+msgid "Ho rimesso tutto com’era."
+msgstr "J’ai tout remis en l’état."
+
+#: ubusuite/window.py:1034
+msgid "Qualcosa è rimasto a metà. Non spegnere il computer prima di aver letto il rapporto.\nPer riparare, in un terminale: sudo dpkg --configure -a && sudo apt-get -f install"
+msgstr "Quelque chose est resté à moitié fait. N’éteignez pas l’ordinateur avant d’avoir lu le rapport.\nPour réparer, dans un terminal : sudo dpkg --configure -a && sudo apt-get -f install"
+
+#: ubusuite/window.py:1039
+msgid "Non è andata."
+msgstr "Cela n’a pas marché."
+
+#: ubusuite/window.py:1030
+msgid "Nessuna app aggiunta o cambiata"
+msgstr "Aucune app ajoutée ou modifiée"
+
+#: ubusuite/window.py:1033
+msgid "Non sono riuscita a rimettere tutto."
+msgstr "Je n’ai pas réussi à tout remettre en l’état."
+
+#: ubusuite/window.py:1044
+msgid "Un errore inatteso. Il rapporto dice cosa è successo."
+msgstr "Une erreur inattendue. Le rapport dit ce qui s’est passé."
+
+#: ubusuite/window.py:1029
+msgid "Tornato allo stato di prima ({ora})"
+msgstr "Retour à l’état précédent ({ora})"
+
+#: ubusuite/core.py
+msgid "Copie di sistema nel tempo"
+msgstr "Les copies du système dans le temps"
+
+#: ubusuite/core.py
+msgid "Installa anche Timeshift"
+msgstr "Installe aussi Timeshift"
+
+#: ubusuite/window.py:96
+msgid "Progetto indipendente, non affiliato né approvato da Canonical, Apple o Anthropic. Tutti i marchi appartengono ai rispettivi proprietari."
+msgstr "Projet indépendant, non affilié à Canonical, Apple ou Anthropic et non approuvé par eux. Toutes les marques appartiennent à leurs propriétaires respectifs."
+
+#: ubusuite/core.py:59
+msgid "Il computer dal telefono"
+msgstr "L’ordinateur depuis le téléphone"
+
+#: ubusuite/core.py:59
+msgid "Resta spenta finché non la attivi"
+msgstr "Reste éteinte tant que tu ne l’actives pas"
+
+#: ubusuite/core.py:60
+msgid "Controlla il computer dal telefono, solo con le azioni che scegli tu. Dopo l’installazione resta spenta: la attivi tu dalla sua app."
+msgstr "Commande l’ordinateur depuis le téléphone, avec les seules actions que tu choisis. Après l’installation elle reste éteinte : tu l’actives depuis son app."
+
+#: ubusuite/window.py:669
+msgid "Per installare o aggiornare le app scarica il nuovo installatore UbuSuite e avvialo."
+msgstr "Pour installer ou mettre à jour les apps, téléchargez le nouvel installateur UbuSuite et lancez-le."
+
+#: ubusuite/window.py:859
+msgid "Gli aggiornamenti arrivano con l’installatore."
+msgstr "Les mises à jour arrivent avec l’installateur."
+
+#: ubusuite/window.py:758
+msgid "Scegli un’app per aprirla o rimuoverla."
+msgstr "Choisissez une app pour l’ouvrir ou la supprimer."
+
+#: ubusuite/window.py:1049
+msgid "Serve il nuovo installatore."
+msgstr "Il faut le nouvel installateur."
+
+#: ubusuite/window.py:1050
+msgid "Questa copia di UbuSuite non ha un deposito da cui scaricare."
+msgstr "Cette copie d’UbuSuite n’a pas de dépôt depuis lequel télécharger."
+
+#: ubusuite/window.py:321
+msgid "Funzione in più già presente: Terminale a Colori."
+msgstr "Fonction en plus déjà présente : Terminaux en couleurs."
+
+msgid "Temi, dock e widget"
+msgstr "Thèmes, dock et widgets"
+
+msgid "Dieci app. Un solo gesto."
+msgstr "Dix applications. Un seul geste."
+
+msgid "Tutte le dieci app"
+msgstr "Les dix applications"
+
+msgid "Esci e rientra, poi accendi UbuDock da UbuThemes"
+msgstr "Déconnectez-vous puis reconnectez-vous, ensuite activez UbuDock dans UbuThemes"
+
+msgid "UbuDock è spento: accendilo da UbuThemes"
+msgstr "UbuDock est désactivé : activez-le dans UbuThemes"
+
+msgid "Chiavette chiuse a chiave"
+msgstr "Des clés USB sous clé"
+
+msgid "Versione beta"
+msgstr "Version bêta"
+
+msgid "È una versione beta: provala con copie dei tuoi file, non con l’unica copia."
+msgstr "C’est une version bêta : essayez-la avec des copies de vos fichiers, pas avec l’unique exemplaire."
+
+#: terminali/terminale-a-colori
+msgid "Segui il tema del desktop"
+msgstr "Suivre le thème du bureau"
+
+#: terminali/terminale-a-colori
+msgid "Prugna"
+msgstr "Prune"
+
+#: terminali/terminale-a-colori
+msgid "Verde bosco"
+msgstr "Vert forêt"
+
+#: terminali/terminale-a-colori
+msgid "Applica"
+msgstr "Appliquer"
+
+#: terminali/terminale-a-colori
+msgid "Fatto: i nuovi terminali hanno questi colori"
+msgstr "Terminé : les nouveaux terminaux utilisent ces couleurs"
+
+#: terminali/terminale-a-colori
+msgid "Usa nel terminale di UbuRemote"
+msgstr "Utiliser dans le terminal d’UbuRemote"
+
+#: terminali/terminale-a-colori
+msgid "Fatto: vale dalla prossima accensione del terminale"
+msgstr "C’est fait : appliqué au prochain démarrage du terminal"

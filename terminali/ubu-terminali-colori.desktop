@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Ubu terminal colors
+Exec=/usr/libexec/ubu-terminali-colori
+NoDisplay=true

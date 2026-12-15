@@ -1,0 +1,141 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 DDDIGITAL
+"""Terminale a Colori: si sceglie un tema, si vede l'anteprima, «Applica». Il lavoro lo fa ubu-terminali-colori."""
+import gettext
+import importlib.machinery
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+
+APP_ID = "io.github.ubuthemes.TerminaleColori"
+MOTORE = os.environ.get("UBU_TERMINALI_MOTORE", "/usr/libexec/ubu-terminali-colori")
+# testi in italiano; il pacchetto porta le sue traduzioni (non dipende da UbuSuite). Lingua che manca: inglese
+_lingue = next((os.environ[v] for v in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG") if os.environ.get(v)), "C").split(":")
+if _lingue[0].split(".")[0] not in ("C", "POSIX"):
+    _lingue.append("en")
+_ = gettext.translation("ubu-terminali-colori", languages=_lingue, fallback=True).gettext
+NOMI = {"desktop": _("Segui il tema del desktop"), "galassia": "Midnight Galaxy", "oceano": "Ocean Depths",
+        "minimale": "Modern Minimalist", "espresso": "Espresso", "prugna": _("Prugna"), "bosco": _("Verde bosco")}
+
+
+def motore():
+    caricatore = importlib.machinery.SourceFileLoader("motore", MOTORE)
+    modulo = importlib.util.module_from_spec(importlib.util.spec_from_loader("motore", caricatore))
+    sys.dont_write_bytecode = True
+    caricatore.exec_module(modulo)
+    return modulo
+
+
+def colori(m, tema, modo):
+    """Fondo, testo e accento che il terminale avrà con quella scelta."""
+    vera = m.scelta
+    m.scelta = lambda: None if tema == "desktop" else (tema, modo)
+    try:
+        with open(m.SISTEMA, encoding="utf-8") as f:
+            st = m.stile_ubuos(m.json.load(f))
+    finally:
+        m.scelta = vera
+    return st["bg"], st["fg"], st["ansi"][4]
+
+
+UBUREMOTE = os.environ.get("UBUREMOTE_DIR", "/usr/share/uburemote")
+NOMI_XTERM = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
+
+
+def per_uburemote(m, tema, modo):
+    """Il profilo del terminale dal telefono di UbuRemote: un file a parte, il terminale del desktop non cambia."""
+    vera = m.scelta
+    m.scelta = lambda: None if tema == "desktop" else (tema, modo)
+    try:
+        with open(m.SISTEMA, encoding="utf-8") as f:
+            st = m.stile_ubuos(json.load(f))
+    finally:
+        m.scelta = vera
+    nomi = NOMI_XTERM + tuple("bright" + n.capitalize() for n in NOMI_XTERM)
+    m.scrivi(os.path.join(m.DATI, "ubu-terminali-colori.uburemote"),
+             json.dumps(dict(zip(nomi, st["ansi"]), background=st["bg"], foreground=st["fg"], cursor=st["fg"])))
+
+
+class Finestra(Adw.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app, title=_("Terminale a Colori"), default_width=720, default_height=620)
+        self.m = motore()
+        ora = self.m.scelta()
+        self.tema, self.modo = ora if ora else ("desktop", "scuro")
+        self.css = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), self.css,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.schermo = Gtk.Label(xalign=0, yalign=0, use_markup=True, vexpand=True, css_classes=["finto", "card"])
+        scelte = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=4, column_spacing=8,
+                             row_spacing=8, homogeneous=True)
+        primo = None
+        for chiave, nome in NOMI.items():
+            b = Gtk.ToggleButton(label=nome, group=primo, active=chiave == self.tema)
+            b.connect("toggled", lambda w, k=chiave: w.get_active() and self.scegli(tema=k))
+            primo = primo or b
+            scelte.append(b)
+        chiaro = Gtk.ToggleButton(label=_("Chiaro"), active=self.modo == "chiaro")
+        self.scuro = Gtk.ToggleButton(label=_("Scuro"), group=chiaro, active=self.modo == "scuro")
+        self.scuro.connect("toggled", lambda w: self.scegli(modo="scuro" if w.get_active() else "chiaro"))
+        self.modi = Gtk.Box(halign=Gtk.Align.CENTER, css_classes=["linked"])
+        self.modi.append(chiaro)
+        self.modi.append(self.scuro)
+        applica = Gtk.Button(label=_("Applica"), halign=Gtk.Align.CENTER, css_classes=["suggested-action", "pill"])
+        applica.connect("clicked", self.applica)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin_top=8, margin_bottom=24,
+                      margin_start=24, margin_end=24)
+        for w in (self.schermo, scelte, self.modi, applica):
+            box.append(w)
+        if os.path.isdir(UBUREMOTE):
+            telefono = Gtk.Button(label=_("Usa nel terminale di UbuRemote"), halign=Gtk.Align.CENTER, css_classes=["pill"])
+            telefono.connect("clicked", self.telefono)
+            box.append(telefono)
+        self.avvisi = Adw.ToastOverlay(child=box)
+        vista = Adw.ToolbarView(content=self.avvisi)
+        barra = Adw.HeaderBar(decoration_layout="close,minimize,maximize:")
+        vista.add_top_bar(barra)
+        self.set_content(vista)
+        self.scegli()
+
+    def scegli(self, tema=None, modo=None):
+        self.tema, self.modo = tema or self.tema, modo or self.modo
+        self.modi.set_sensitive(self.tema != "desktop")   # seguendo il desktop, chiaro o scuro lo decide lui
+        bg, fg, accento = colori(self.m, self.tema, self.modo)
+        self.css.load_from_data((".finto { background: %s; color: %s; font-family: monospace; padding: 20px; }"
+                                 % (bg, fg)).encode())
+        utente = GLib.markup_escape_text(GLib.get_user_name())
+        self.schermo.set_markup(
+            f'<span color="{accento}"><b>{utente}@ubu</b></span>:~$ ls\n'
+            f'<span color="{accento}">Documenti   Immagini   Musica   Scaricati</span>\n'
+            f'<span color="{accento}"><b>{utente}@ubu</b></span>:~$ ▊')
+
+    def telefono(self, _bottone):
+        per_uburemote(self.m, self.tema, self.modo)
+        self.avvisi.add_toast(Adw.Toast(title=_("Fatto: vale dalla prossima accensione del terminale")))
+
+    def applica(self, bottone):
+        bottone.set_sensitive(False)
+        p = Gio.Subprocess.new([sys.executable, "-I", MOTORE, "--tema", self.tema, self.modo],
+                               Gio.SubprocessFlags.STDERR_PIPE | Gio.SubprocessFlags.STDOUT_SILENCE)
+
+        def fatto(proc, ris):
+            _ok, _out, err = proc.communicate_utf8_finish(ris)
+            bottone.set_sensitive(True)
+            testo = _("Fatto: i nuovi terminali hanno questi colori") if proc.get_successful() else (err or "").strip()[-200:]
+            self.avvisi.add_toast(Adw.Toast(title=GLib.markup_escape_text(testo)))
+        p.communicate_utf8_async(None, None, fatto)
+
+
+if __name__ == "__main__":
+    app = Adw.Application(application_id=APP_ID)
+    app.connect("activate", lambda a: (a.props.active_window or Finestra(a)).present())
+    sys.exit(app.run(sys.argv))

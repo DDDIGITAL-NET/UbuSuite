@@ -1,0 +1,44 @@
+/* UbuOS: stile bosco. Generato da tools/stili.py, non modificare a mano. */
+@define-color accent_bg_color #43785e;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #376650;
+:root {
+  --accent-bg-color: #43785e;
+  --accent-fg-color: #ffffff;
+  --window-bg-color: #f5faf7;
+  --window-fg-color: #16261e;
+  --view-bg-color: #f5faf7;
+  --view-fg-color: #16261e;
+  --headerbar-bg-color: #f5faf7;
+  --headerbar-fg-color: #16261e;
+  --sidebar-bg-color: #e5f0ea;
+  --sidebar-fg-color: #16261e;
+  --secondary-sidebar-bg-color: #e5f0ea;
+  --card-bg-color: #ffffff;
+  --card-fg-color: #16261e;
+  --dialog-bg-color: #ffffff;
+  --dialog-fg-color: #16261e;
+  --popover-bg-color: #ffffff;
+  --popover-fg-color: #16261e;
+  --accent-color: #376650;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+  --window-bg-color: #16211b;
+  --window-fg-color: #e8f3ed;
+  --view-bg-color: #16211b;
+  --view-fg-color: #e8f3ed;
+  --headerbar-bg-color: #16211b;
+  --headerbar-fg-color: #e8f3ed;
+  --sidebar-bg-color: #111a15;
+  --sidebar-fg-color: #e8f3ed;
+  --secondary-sidebar-bg-color: #111a15;
+  --card-bg-color: #213029;
+  --card-fg-color: #e8f3ed;
+  --dialog-bg-color: #213029;
+  --dialog-fg-color: #e8f3ed;
+  --popover-bg-color: #213029;
+  --popover-fg-color: #e8f3ed;
+  --accent-color: #a6dcbf;
+  }
+}

@@ -1,0 +1,553 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 DDDIGITAL
+"""Terminali a colori per l'utente che lo lancia (gnome-terminal e Ptyxis). Mai da root.
+
+    ubu-terminali-colori               aggiunge i profili che non ha ancora aggiunto (avvio automatico)
+    ubu-terminali-colori --pulizia     se il pacchetto non c'è più, toglie tutto quello che aveva aggiunto
+    ubu-terminali-colori --stato       stato in JSON, per il Centro di controllo (acceso, aspetti, predefinito, effetti)
+    ubu-terminali-colori --spegni      toglie i profili adesso e non li rimette all'accesso; --accendi li rimette
+    ubu-terminali-colori --predefinito ID    il terminale si apre con quell'aspetto; ID vuoto: torna quello di prima
+    ubu-terminali-colori --predefinito ubuos   segue lo stile UbuOS (fondo, testo e accento dello stile attivo, chiaro o scuro)
+    ubu-terminali-colori --tema TEMA chiaro|scuro    il terminale prende un tema di UbuThemes; TEMA «desktop»: segue il desktop
+    ubu-terminali-colori --stile       ricolora il profilo «Stile UbuOS» dopo un cambio di stile (lo fa anche ogni accesso)
+    ubu-terminali-colori --benvenuto si|no   il gufo e i dati del computer all'apertura del terminale (blocco in ~/.bashrc)
+    ubu-terminali-colori --effetti opacita=0.85 cursore=block|ibeam|underline lampeggio=system|on|off
+                                       sul profilo con cui si apre il terminale
+
+La rimozione del pacchetto non può toccare le impostazioni degli utenti: alla prima esecuzione una copia di
+questo programma resta nella cartella dell'utente, con un avvio automatico che fa pulizia al suo posto.
+Il profilo predefinito cambia solo se lo chiede l'utente (--predefinito), e quello di prima si ricorda.
+"""
+import json
+import os
+import re
+import shutil
+import sys
+import uuid
+
+from gi.repository import Gio, GLib
+
+SISTEMA = "/usr/share/ubu-terminali-colori/colori.json"
+QUI = os.path.dirname(os.path.realpath(__file__))
+DATI = GLib.get_user_data_dir()
+COPIA = os.path.join(DATI, "ubu-terminali-colori")
+FATTO = os.path.join(COPIA, "fatto.json")
+PRIMA = os.path.join(COPIA, "prima.json")  # il predefinito che c'era prima di --predefinito, per terminale
+SPENTO = os.path.join(DATI, "ubu-terminali-colori.spento")  # fuori da COPIA: --spegni la cancella
+CURSORI, LAMPEGGI = ("block", "ibeam", "underline"), ("system", "on", "off")
+# Il profilo che segue lo stile UbuOS: i colori non stanno in colori.json, si leggono dallo stile attivo (stile_ubuos).
+STILE = {"id": "ubuos", "group": "ubuos", "opacity": 1,
+         "names": {"en": "UbuOS style", "it": "Stile UbuOS", "de": "UbuOS-Stil", "fr": "Style UbuOS", "ja": "UbuOS スタイル",
+                   "nl": "UbuOS-stijl", "pl": "Styl UbuOS", "ru": "Стиль UbuOS", "zh_CN": "UbuOS 风格"}}
+TEMA = os.path.join(DATI, "ubu-terminali-colori.tema")  # scelta di «Terminale a Colori»: «oceano scuro»
+TEMI = ("galassia", "oceano", "minimale", "espresso", "prugna", "bosco")
+GTK_CSS = os.path.join(GLib.get_user_config_dir(), "gtk-4.0", "gtk.css")
+BENVENUTO = "/usr/libexec/ubu-terminale-benvenuto"
+BASHRC = os.path.join(GLib.get_home_dir(), ".bashrc")
+B_INIZIO, B_FINE = "# >>> ubu-terminali-colori: benvenuto >>>", "# <<< ubu-terminali-colori: benvenuto <<<"
+# una volta per finestra (non a ogni bash dentro bash), solo nelle shell interattive, solo se il programma c'è ancora
+# «:» in fondo: senza, a condizione falsa il primo prompt partirebbe con stato 1
+BLOCCO = B_INIZIO + '\ncase $- in *i*) [ -z "$UBU_BENVENUTO" ] && [ -x %s ] && { export UBU_BENVENUTO=1; %s; } ;; esac; :\n' % (BENVENUTO, BENVENUTO) + B_FINE + "\n"
+# un blocco intero: dal segno d'inizio a quello di fine senza un altro inizio in mezzo; l'a capo finale può mancare
+B_REGEX = re.compile(r"\n?%s\n(?:(?!%s).)*?%s\n?" % (re.escape(B_INIZIO), re.escape(B_INIZIO), re.escape(B_FINE)), re.S)
+# due ritocchi che la tavolozza non può fare: un margine a sinistra del testo (gnome-terminal lo attacca al bordo) e le
+# cartelle «scrivibili da tutti» (tmp) senza il fondo verde, dove il blu-accento non si legge
+RITOCCHI = (
+    (os.path.join(GLib.get_user_config_dir(), "gtk-3.0", "gtk.css"), "/* >>> ubu-terminali-colori >>> */\n",
+     "vte-terminal { padding: 6px 10px; }\n", "/* <<< ubu-terminali-colori <<< */\n"),
+    (BASHRC, "# >>> ubu-terminali-colori: ls leggibile >>>\n",
+     'export LS_COLORS="${LS_COLORS:-}:ow=1;34:tw=1;34"\n', "# <<< ubu-terminali-colori: ls leggibile <<<\n"),
+)
+PALETTE = os.path.join(DATI, "org.gnome.Ptyxis", "palettes")
+AVVIO = os.path.join(GLib.get_user_config_dir(), "autostart", "ubu-terminali-colori-pulizia.desktop")
+SEGNO = "# generato da ubu-terminali-colori\n"
+TERMINALI = {
+    "gnome-terminal": {
+        "app": "org.gnome.Terminal.ProfilesList", "elenco": "list", "predefinito": "default",
+        "profilo": "org.gnome.Terminal.Legacy.Profile", "base": "/org/gnome/terminal/legacy/profiles:/:",
+        "desktop": "org.gnome.Terminal.desktop", "comando": "gnome-terminal --window --profile=",
+    },
+    "ptyxis": {
+        "app": "org.gnome.Ptyxis", "elenco": "profile-uuids", "predefinito": "default-profile-uuid",
+        "profilo": "org.gnome.Ptyxis.Profile", "base": "/org/gnome/Ptyxis/Profiles/",
+        "desktop": "org.gnome.Ptyxis.desktop", "comando": "ptyxis --new-window --tab-with-profile=",
+    },
+}
+
+
+def codice(terminale, ident):
+    u = uuid.uuid5(uuid.NAMESPACE_URL, "https://dddigital.net/ubu/terminali-colori/" + ident)
+    return u.hex if terminale == "ptyxis" else str(u)
+
+
+def lingua(nomi):
+    for v in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        for l in os.environ.get(v, "").split(":"):
+            l = l.split(".")[0]
+            for k in (l, l.split("_")[0], "zh_CN" if l.startswith("zh") else ""):
+                if k in nomi:
+                    return k
+    return "en"
+
+
+def presenti():
+    """I terminali installati: chiedere uno schema che manca farebbe cadere il programma."""
+    fonte = Gio.SettingsSchemaSource.get_default()
+    return {n: t for n, t in TERMINALI.items() if fonte.lookup(t["app"], True) and fonte.lookup(t["profilo"], True)}
+
+
+def profilo(t, u):
+    return Gio.Settings.new_with_path(t["profilo"], t["base"] + u + "/")
+
+
+def imposta(s, chiave, tipo, valore):
+    if s.props.settings_schema.has_key(chiave):  # la trasparenza non c'è in tutte le versioni
+        s.set_value(chiave, GLib.Variant(tipo, valore))
+
+
+def scrivi(percorso, testo, errori="strict"):
+    percorso = os.path.realpath(percorso)  # un .bashrc collegato (dotfiles) resta un collegamento
+    os.makedirs(os.path.dirname(percorso), exist_ok=True)
+    nuovo = percorso + ".ubu-tmp"
+    with open(nuovo, "w", encoding="utf-8", errors=errori) as f:
+        f.write(testo)
+    if os.path.exists(percorso):
+        shutil.copymode(percorso, nuovo)
+    os.replace(nuovo, percorso)
+
+
+def nostro(percorso):
+    try:
+        with open(percorso, encoding="utf-8") as f:
+            return f.readline() == SEGNO
+    except (OSError, UnicodeError):
+        return False
+
+
+def crea(nome, t, u, c, etichetta, ricolora=False):
+    """ricolora: profilo già esistente, si rifanno solo i colori (nome, opacità e cursore restano dell'utente)."""
+    s = profilo(t, u)
+    if nome == "ptyxis":
+        # Ptyxis legge i colori da [Light] e [Dark]; sotto [Palette] c'è solo il nome (la tavolozza restava a colori di serie)
+        def sezione(v):
+            return ["Foreground=" + v["fg"], "Background=" + v["bg"], "Cursor=" + v["fg"]] + ["Color%d=%s" % x for x in enumerate(v["ansi"])]
+        # «Stile UbuOS» porta le due varianti: Ptyxis passa da sola da chiaro a scuro
+        scrivi(os.path.join(PALETTE, "ubu-%s.palette" % c["id"]), "\n".join(
+            ["[Palette]", "Name=Ubu " + c["names"]["en"], "", "[Light]"] + sezione(c.get("chiaro", c))
+            + ["", "[Dark]"] + sezione(c.get("scuro", c))) + "\n")
+        imposta(s, "palette", "s", "ubu-" + c["id"])
+        if not ricolora:
+            imposta(s, "label", "s", etichetta)
+            imposta(s, "opacity", "d", c["opacity"])
+        return
+    if not ricolora:
+        imposta(s, "visible-name", "s", etichetta)
+    imposta(s, "use-theme-colors", "b", False)
+    imposta(s, "use-theme-transparency", "b", False)
+    imposta(s, "background-color", "s", c["bg"])
+    imposta(s, "foreground-color", "s", c["fg"])
+    imposta(s, "palette", "as", c["ansi"])
+    if c["opacity"] < 1 and not ricolora:
+        imposta(s, "use-transparent-background", "b", True)
+        imposta(s, "background-transparency-percent", "i", round((1 - c["opacity"]) * 100))
+
+
+def voci(sorgente, dati, comando, codici):
+    """Copia del .desktop del terminale con le voci colore: UbuDock legge i gruppi «X-UbuOS Color»."""
+    gruppi = sorgente.rstrip("\n").split("\n\n[")
+    piatte = [i for i in dati["flat"] if i in codici]
+    testa, azioni = [], False
+    for riga in gruppi[0].split("\n"):
+        if riga.startswith("Actions="):
+            riga = "Actions=" + ";".join([a for a in riga[8:].split(";") if a] + piatte) + ";"
+            azioni = True
+        # con DBusActivatable la Shell chiede l'azione al terminale, che le nostre non le conosce
+        if not riga.startswith("DBusActivatable="):
+            testa.append(riga)
+    if not azioni:
+        testa.append("Actions=" + ";".join(piatte) + ";")
+    fuori = ["\n".join(testa)] + ["[" + g for g in gruppi[1:]]
+    for c in dati["colors"]:
+        if c["id"] not in codici or "labels" not in c:  # «Stile UbuOS» non ha una voce nel menu del dock
+            continue
+        righe = ["Name=" + c["labels"]["en"]]
+        righe += ["Name[%s]=%s" % x for x in c["labels"].items() if x[0] != "en"]
+        righe.append("Exec=" + comando + codici[c["id"]])
+        if c["id"] in piatte:
+            fuori.append("\n".join(["[Desktop Action %s]" % c["id"]] + righe))
+        fuori.append("\n".join(["[X-UbuOS Color %s]" % c["id"]] + righe +
+                               ["X-UbuOS-Group=" + c["group"], "X-UbuOS-Color=" + c["bg"]]))
+    return SEGNO + "\n\n".join(fuori) + "\n"
+
+
+def scelta():
+    """(tema, "chiaro"|"scuro") scelti in Terminale a Colori, oppure None: si segue il desktop."""
+    try:
+        with open(TEMA, encoding="utf-8") as f:
+            tema, modo = f.read().split()
+    except (OSError, ValueError):
+        return None
+    return (tema, modo) if tema in TEMI and modo in ("chiaro", "scuro") else None
+
+
+def stile_ubuos(dati):
+    """STILE coi colori dello stile attivo: variabili --window-bg/fg-color e --accent-bg-color del foglio che
+    ~/.config/gtk-4.0/gtk.css importa (chiaro in :root, scuro in @media dark). Senza stile UbuOS: grigi neutri."""
+    testo = ""
+    try:
+        with open(GTK_CSS, encoding="utf-8") as f:
+            testo = f.read()
+        m = re.search(r'@import url\("file://([^"]+)"\)', testo)
+        if m:
+            with open(m.group(1), encoding="utf-8") as f:
+                testo = f.read()
+    except (OSError, UnicodeError):
+        pass
+    fissa = scelta()
+    if fissa:
+        try:
+            # copia dei fogli di UbuThemes dentro questo pacchetto: il tema vale anche senza UbuThemes
+            with open(os.path.join(os.path.dirname(SISTEMA), "temi", "gtk-%s.css" % fissa[0]), encoding="utf-8") as f:
+                testo = f.read()
+        except OSError:
+            fissa = None
+    chiaro, _x, scuro = testo.partition("prefers-color-scheme: dark")
+
+    def var(dove, nome, riserva):
+        m = re.search(r"--%s:\s*(#[0-9a-fA-F]{6})\b" % nome, dove)
+        return m.group(1).lower() if m else riserva
+
+    per_id = {c["id"]: c for c in dati["colors"]}
+    accento = var(chiaro, "accent-bg-color", "#595fb8")
+    varianti = {}
+    for nome, dove, bg, fg, base in (("chiaro", chiaro, "#fafafa", "#2e3436", "carta"), ("scuro", scuro, "#1e1e1e", "#eeeeee", "grafite")):
+        ansi = list(per_id[base]["ansi"])
+        ansi[4] = accento  # il blu della tavolozza diventa l'accento dello stile
+        if nome == "scuro":  # su fondo scuro un accento cupo (Espresso) non si legge: lo si schiarisce a metà
+            ansi[4] = "#%02x%02x%02x" % tuple((int(accento[i:i + 2], 16) + 255) // 2 for i in (1, 3, 5))
+        varianti[nome] = {"bg": var(dove, "window-bg-color", bg), "fg": var(dove, "window-fg-color", fg), "ansi": ansi}
+    fonte = Gio.SettingsSchemaSource.get_default()  # schema assente: Gio.Settings.new farebbe cadere il programma
+    scuro_ora = bool(fonte.lookup("org.gnome.desktop.interface", True)) and \
+        Gio.Settings.new("org.gnome.desktop.interface").get_string("color-scheme") == "prefer-dark"
+    if fissa:  # tema scelto: stesso aspetto col desktop chiaro o scuro
+        v = varianti[fissa[1]]
+        return dict(STILE, **v, chiaro=v, scuro=v)
+    return dict(STILE, **varianti["scuro" if scuro_ora else "chiaro"], chiaro=varianti["chiaro"], scuro=varianti["scuro"])
+
+
+def con_stile(dati):
+    """I dati del pacchetto più il profilo «Stile UbuOS», in fondo."""
+    return dict(dati, colors=dati["colors"] + [stile_ubuos(dati)])
+
+
+def benvenuto(acceso):
+    """Mette o toglie il blocco marcato in ~/.bashrc. Il resto del file non si tocca."""
+    try:  # surrogateescape: un .bashrc con byte non UTF-8 si rilegge e si riscrive identico
+        with open(BASHRC, encoding="utf-8", errors="surrogateescape") as f:
+            testo = f.read()
+    except FileNotFoundError:
+        testo = ""
+    except OSError:
+        sys.exit("ubu-terminali-colori: ~/.bashrc non si legge")
+    senza = B_REGEX.sub("", testo)
+    nuovo = senza + ("" if senza.endswith("\n") or not senza else "\n") + "\n" + BLOCCO if acceso else senza
+    if nuovo != testo and (nuovo or os.path.exists(BASHRC)):
+        scrivi(BASHRC, nuovo, errori="surrogateescape")
+
+
+def benvenuto_acceso():
+    try:
+        with open(BASHRC, encoding="utf-8", errors="surrogateescape") as f:
+            return B_INIZIO in f.read()
+    except OSError:
+        return False
+
+
+def ritocchi(acceso):
+    """Mette (in fondo) o toglie i blocchi marcati di RITOCCHI. Il resto dei file non si tocca."""
+    for percorso, inizio, corpo, fine in RITOCCHI:
+        try:
+            with open(percorso, encoding="utf-8", errors="surrogateescape") as f:
+                testo = f.read()
+        except FileNotFoundError:
+            testo = ""
+        except OSError:
+            continue
+        senza = re.sub("\n?" + re.escape(inizio) + re.escape(corpo) + re.escape(fine), "", testo)
+        a_capo = "" if senza.endswith("\n") or not senza else "\n"
+        nuovo = senza + a_capo + "\n" + inizio + corpo + fine if acceso else senza
+        if nuovo != testo and (nuovo or os.path.exists(percorso)):
+            try:
+                scrivi(percorso, nuovo, errori="surrogateescape")
+            except OSError as e:  # file o cartella non scrivibili: i profili nascono lo stesso
+                print("ubu-terminali-colori:", e, file=sys.stderr)
+
+
+def leggi_json(percorso):
+    try:
+        with open(percorso, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def leggi_fatto():
+    try:
+        with open(FATTO, encoding="utf-8") as f:
+            return {k: list(v) for k, v in json.load(f).items()}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def aggiungi():
+    if os.path.exists(SPENTO):  # spento dal Centro: l'avvio automatico non rimette niente
+        return
+    with open(SISTEMA, encoding="utf-8") as f:
+        dati = con_stile(json.load(f))
+    # prima la copia per la pulizia: se ci si ferma a metà, quello che è stato aggiunto si può togliere
+    os.makedirs(COPIA, exist_ok=True)
+    shutil.copyfile(os.path.realpath(__file__), os.path.join(COPIA, "pulizia.py"))
+    shutil.copyfile(SISTEMA, os.path.join(COPIA, "colori.json"))
+    comando = os.path.join(COPIA, "pulizia.py").replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%")
+    scrivi(AVVIO, '[Desktop Entry]\nType=Application\nName=Ubu terminal colors cleanup\nNoDisplay=true\n'
+                  'Exec=/usr/bin/python3 -I "%s" --pulizia\n' % comando)
+    fatto = leggi_fatto()
+    if not fatto.get("ritocchi"):  # una volta sola: un blocco cancellato dall'utente non torna
+        ritocchi(True)
+        fatto["ritocchi"] = [1]
+    vecchi = fatto.pop("version", [1])[0] < dati.get("version", 1)  # colori cambiati: i profili già creati si ricolorano
+    for nome, t in presenti().items():
+        app = Gio.Settings.new(t["app"])
+        elenco = app.get_strv(t["elenco"])
+        if nome == "ptyxis" and not elenco:  # mai aperto: il nostro non deve diventare il predefinito
+            elenco = [uuid.uuid4().hex]
+            app.set_string(t["predefinito"], elenco[0])
+        etichette, colorati = set(), set()
+        for u in elenco:
+            s = profilo(t, u)
+            e = s.get_string("label" if nome == "ptyxis" else "visible-name")
+            etichette.add(e)
+            # stesso nome e stessi colori: creato da installa-terminali.sh, non se ne fa un doppione
+            colorati.add((e, s.get_string("palette") if nome == "ptyxis" else s.get_string("background-color")))
+        gia = set(fatto.get(nome, []))
+        for c in dati["colors"]:
+            u = codice(nome, c["id"])
+            if c["id"] in gia or u in elenco:  # un profilo cancellato dall'utente non torna
+                if (vecchi or c["id"] == STILE["id"]) and u in elenco:  # lo stile può essere cambiato dall'ultimo accesso
+                    s = profilo(t, u)
+                    crea(nome, t, u, c, "", ricolora=True)
+                continue
+            etichetta = c["names"][lingua(c["names"])]
+            if (etichetta, "ubu-" + c["id"] if nome == "ptyxis" else c["bg"]) in colorati or (c["names"]["it"], c["bg"]) in colorati:
+                continue
+            crea(nome, t, u, c, etichetta + " (Ubu)" if etichetta in etichette else etichetta)
+            elenco.append(u)
+        app.set_strv(t["elenco"], elenco)
+        fatto[nome] = sorted(gia | {c["id"] for c in dati["colors"]})
+
+        copia = os.path.join(DATI, "applications", t["desktop"])
+        sorgente = os.path.join("/usr/share/applications", t["desktop"])
+        if os.path.exists(sorgente) and (nostro(copia) or not os.path.lexists(copia)):  # quello dell'utente resta
+            codici = {c["id"]: codice(nome, c["id"]) for c in dati["colors"] if codice(nome, c["id"]) in elenco}
+            with open(sorgente, encoding="utf-8") as f:
+                scrivi(copia, voci(f.read(), dati, t["comando"], codici))
+    Gio.Settings.sync()
+    fatto["version"] = [dati.get("version", 1)]
+    scrivi(FATTO, json.dumps(fatto))
+
+
+def togli():
+    # dal pacchetto se c'è (--spegni), altrimenti dalla copia lasciata nella cartella dell'utente (--pulizia)
+    with open(SISTEMA if os.path.exists(SISTEMA) else os.path.join(QUI, "colori.json"), encoding="utf-8") as f:
+        ids = [c["id"] for c in json.load(f)["colors"]] + [STILE["id"]]
+    prima = leggi_json(PRIMA)
+    try:
+        ritocchi(False)
+        benvenuto(False)
+    except (SystemExit, OSError):  # .bashrc illeggibile o home in sola lettura: il resto della pulizia si fa lo stesso
+        pass
+    for nome, t in TERMINALI.items():
+        if nostro(os.path.join(DATI, "applications", t["desktop"])):
+            os.unlink(os.path.join(DATI, "applications", t["desktop"]))
+    for nome, t in presenti().items():
+        app = Gio.Settings.new(t["app"])
+        elenco = app.get_strv(t["elenco"])
+        nostri = {codice(nome, i) for i in ids}
+        predefinito = app.get_string(t["predefinito"])
+        for u in nostri:
+            s = profilo(t, u)
+            for chiave in s.props.settings_schema.list_keys():
+                s.reset(chiave)
+        resto = [u for u in elenco if u not in nostri]
+        if resto != elenco:
+            if resto:
+                app.set_strv(t["elenco"], resto)
+            else:
+                app.reset(t["elenco"])
+        if predefinito in nostri:  # scelto dall'utente: ne serve un altro che esista, meglio quello di prima
+            if resto:
+                app.set_string(t["predefinito"], prima[nome] if prima.get(nome) in resto else resto[0])
+            else:
+                app.reset(t["predefinito"])
+    for i in ids:
+        try:
+            os.unlink(os.path.join(PALETTE, "ubu-%s.palette" % i))
+        except FileNotFoundError:
+            pass
+    Gio.Settings.sync()
+    if os.path.exists(AVVIO):
+        os.unlink(AVVIO)
+    shutil.rmtree(COPIA, ignore_errors=True)
+
+
+def predefinito(ident):
+    """Il terminale si apre con l'aspetto ident; "" rimette il profilo che c'era prima."""
+    prima, fatti = leggi_json(PRIMA), 0
+    for nome, t in presenti().items():
+        app = Gio.Settings.new(t["app"])
+        elenco, ora = app.get_strv(t["elenco"]), app.get_string(t["predefinito"])
+        nostri = {codice(nome, c) for c in fatti_ids()}
+        if not ident:
+            if prima.get(nome) in elenco:
+                app.set_string(t["predefinito"], prima.pop(nome))
+            elif ora in nostri:  # scelto dalle preferenze del terminale, senza passare di qui: il primo non nostro
+                altri = [u for u in elenco if u not in nostri]
+                if altri:
+                    app.set_string(t["predefinito"], altri[0])
+            fatti += 1
+            continue
+        u = codice(nome, ident)
+        if u not in elenco:  # cancellato in questo terminale: gli altri si cambiano lo stesso
+            continue
+        if nome not in prima and ora not in nostri:
+            prima[nome] = ora
+        app.set_string(t["predefinito"], u)
+        fatti += 1
+    Gio.Settings.sync()
+    if os.path.isdir(COPIA):
+        scrivi(PRIMA, json.dumps(prima))
+    if ident and not fatti:
+        sys.exit("ubu-terminali-colori: aspetto non presente: " + ident)
+
+
+def fatti_ids():
+    with open(SISTEMA, encoding="utf-8") as f:
+        return [c["id"] for c in json.load(f)["colors"]] + [STILE["id"]]
+
+
+def ricolora_stile():
+    """Dopo un cambio di stile: stessi profili, colori nuovi. Senza il profilo (spento o cancellato) non fa niente."""
+    with open(SISTEMA, encoding="utf-8") as f:
+        c = stile_ubuos(json.load(f))
+    for nome, t in presenti().items():
+        u = codice(nome, c["id"])
+        if u in Gio.Settings.new(t["app"]).get_strv(t["elenco"]):
+            crea(nome, t, u, c, "", ricolora=True)
+    Gio.Settings.sync()
+
+
+def tema(nome, modo):
+    """Il terminale si apre con quel tema (o col tema del desktop)."""
+    if nome != "desktop" and (nome not in TEMI or modo not in ("chiaro", "scuro")):
+        sys.exit(__doc__)
+    if nome == "desktop":
+        if os.path.exists(TEMA):
+            os.unlink(TEMA)
+    else:
+        scrivi(TEMA, "%s %s" % (nome, modo))
+    if os.path.exists(SPENTO):
+        os.unlink(SPENTO)
+    aggiungi()
+    ricolora_stile()
+    predefinito(STILE["id"])
+
+
+def effetti(voci_):
+    """opacita, cursore, lampeggio sul profilo con cui si apre il terminale (in Ptyxis il cursore è dell'app)."""
+    v = dict(x.split("=", 1) for x in voci_ if "=" in x)
+    try:
+        opacita = min(1.0, max(0.5, float(v["opacita"]))) if "opacita" in v else None
+    except ValueError:
+        sys.exit("ubu-terminali-colori: opacita è un numero tra 0.5 e 1")
+    if v.get("cursore", CURSORI[0]) not in CURSORI or v.get("lampeggio", LAMPEGGI[0]) not in LAMPEGGI or set(v) - {"opacita", "cursore", "lampeggio"}:
+        sys.exit(__doc__)
+    for nome, t in presenti().items():
+        app = Gio.Settings.new(t["app"])
+        s = profilo(t, app.get_string(t["predefinito"]))
+        dove = app if nome == "ptyxis" else s
+        if opacita is not None and nome == "ptyxis":
+            imposta(s, "opacity", "d", opacita)
+        elif opacita is not None:
+            imposta(s, "use-theme-transparency", "b", False)
+            imposta(s, "use-transparent-background", "b", opacita < 1)
+            imposta(s, "background-transparency-percent", "i", round((1 - opacita) * 100))
+        if "cursore" in v:
+            imposta(dove, "cursor-shape", "s", v["cursore"])
+        if "lampeggio" in v:
+            imposta(dove, "cursor-blink-mode", "s", v["lampeggio"])
+    Gio.Settings.sync()
+
+
+def stato():
+    """Per il Centro: una riga JSON. Gli effetti si leggono dal primo terminale presente."""
+    with open(SISTEMA, encoding="utf-8") as f:
+        dati = json.load(f)
+    st = stile_ubuos(dati)
+    fuori = {"acceso": os.path.exists(FATTO) and not os.path.exists(SPENTO), "terminali": list(presenti()), "predefinito": "",
+             "segui": False, "stile": {"bg": st["bg"], "fg": st["fg"], "accento": st["ansi"][4]},
+             "benvenuto": benvenuto_acceso(), "benvenuto_possibile": os.access(BENVENUTO, os.X_OK),
+             "opacita": 1.0, "cursore": CURSORI[0], "lampeggio": LAMPEGGI[0],
+             "colori": [{"id": c["id"], "nome": c["names"][lingua(c["names"])], "gruppo": c["group"], "bg": c["bg"], "fg": c["fg"]}
+                        for c in dati["colors"]]}
+    for nome, t in list(presenti().items())[:1]:
+        app = Gio.Settings.new(t["app"])
+        ora = app.get_string(t["predefinito"])
+        fuori["predefinito"] = next((c["id"] for c in dati["colors"] + [STILE] if codice(nome, c["id"]) == ora), "")
+        fuori["segui"] = fuori["predefinito"] == STILE["id"]
+        s = profilo(t, ora)
+        dove = app if nome == "ptyxis" else s
+        chiavi = s.props.settings_schema
+        if nome == "ptyxis" and chiavi.has_key("opacity"):
+            fuori["opacita"] = round(s.get_double("opacity"), 2)
+        elif nome != "ptyxis" and s.get_boolean("use-transparent-background"):
+            fuori["opacita"] = round(1 - s.get_int("background-transparency-percent") / 100, 2)
+        for chiave, k in (("cursor-shape", "cursore"), ("cursor-blink-mode", "lampeggio")):
+            if dove.props.settings_schema.has_key(chiave):
+                fuori[k] = dove.get_string(chiave)
+    print(json.dumps(fuori, ensure_ascii=False))
+
+
+def main(argomenti):
+    if os.geteuid() == 0 and not os.environ.get("UBU_TERMINALI_PROVA"):  # le prove girano con uid 0 finto
+        sys.exit("ubu-terminali-colori: da utente, non da root")
+    if argomenti == ["--pulizia"]:
+        if not os.path.exists(SISTEMA):
+            togli()
+    elif not argomenti:
+        aggiungi()
+    elif argomenti == ["--stato"]:
+        stato()
+    elif argomenti == ["--spegni"]:
+        togli()
+        scrivi(SPENTO, "")
+    elif argomenti == ["--accendi"]:
+        if os.path.exists(SPENTO):
+            os.unlink(SPENTO)
+        aggiungi()
+    elif len(argomenti) == 2 and argomenti[0] == "--predefinito":
+        predefinito(argomenti[1])
+    elif len(argomenti) == 3 and argomenti[0] == "--tema":
+        tema(*argomenti[1:])
+    elif argomenti == ["--stile"]:
+        ricolora_stile()
+    elif len(argomenti) == 2 and argomenti[0] == "--benvenuto" and argomenti[1] in ("si", "no"):
+        benvenuto(argomenti[1] == "si")
+    elif len(argomenti) > 1 and argomenti[0] == "--effetti":
+        effetti(argomenti[1:])
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

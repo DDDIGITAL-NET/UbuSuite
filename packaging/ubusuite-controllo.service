@@ -1,0 +1,6 @@
+[Unit]
+Description=UbuSuite: cerca aggiornamenti delle app Ubu (non installa)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ubusuite --controlla
