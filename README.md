@@ -16,6 +16,7 @@
   <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/code-GPL--3.0--or--later-blue"></a>
   <a href="LICENSE.CC-BY-SA-4.0"><img alt="Artwork: CC BY-SA 4.0" src="https://img.shields.io/badge/artwork-CC%20BY--SA%204.0-lightgrey"></a>
   <img alt="Ubuntu 24.04 and 26.04" src="https://img.shields.io/badge/Ubuntu-24.04%20%7C%2026.04-orange">
+  <a href="https://ko-fi.com/dddigitalnet"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white"></a>
 </p>
 
 # UbuSuite
