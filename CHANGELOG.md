@@ -4,6 +4,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [1.0.33]
+
 ### Added
 - Source code of UbuBeam 0.4.13 (the Ubuntu client) in `ububeam/`.
 
@@ -53,7 +55,8 @@ First public release. UbuSuite and the ten apps in one installer, `ubusuite-inst
 - After removal some desktop settings (dock favourites, personal data) may remain.
 - No apt repository for the installer yet: to update, download and run the new one.
 
-[Unreleased]: https://github.com/DDDIGITAL-NET/UbuSuite/compare/v1.0.32...HEAD
+[Unreleased]: https://github.com/DDDIGITAL-NET/UbuSuite/compare/v1.0.33...HEAD
+[1.0.33]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.33
 [1.0.32]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.32
 [1.0.31]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.31
 [1.0.30]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.30

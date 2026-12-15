@@ -10,7 +10,7 @@
 import ast, glob, os, re, struct, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = ("tests/", "dist/", "po/", "locale/", "presets/")
+SKIP = ("tests/", "dist/", "po/", "locale/", "presets/", "ububeam/")   # ububeam ha le sue traduzioni
 PH = re.compile(r"\{[^{}]*\}|%[sd]")
 EXTRA = ("ubusuite-app", "terminali/terminale-a-colori")
 
