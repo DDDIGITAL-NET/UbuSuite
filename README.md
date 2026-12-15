@@ -97,6 +97,8 @@ The installer has only been tested in virtual machines, not on real hardware. Se
 
 The licenses grant no rights to the names and logos: see [TRADEMARKS.md](TRADEMARKS.md).
 
+Release signing key: `D24B B7DC 7D9A 16AB 7FC2  3462 B077 C197 07DA F804` ([KEYS.asc](KEYS.asc)).
+
 Provided without warranty and used at your own risk; misuse is the responsibility of whoever does it: see [DISCLAIMER.md](DISCLAIMER.md).
 
 (c) 2026 DDDIGITAL, <https://dddigital.net>

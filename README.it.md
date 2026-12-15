@@ -97,6 +97,8 @@ L'installatore è stato provato solo in macchine virtuali, non su hardware vero.
 
 Le licenze non danno diritti su nomi e loghi: vedi [TRADEMARKS.md](TRADEMARKS.md).
 
+Chiave di firma dei rilasci: `D24B B7DC 7D9A 16AB 7FC2  3462 B077 C197 07DA F804` ([KEYS.asc](KEYS.asc)).
+
 Fornito senza garanzia e usato a proprio rischio; l'uso improprio è responsabilità di chi lo fa: vedi [DISCLAIMER.md](DISCLAIMER.md).
 
 © 2026 DDDIGITAL, <https://dddigital.net>
