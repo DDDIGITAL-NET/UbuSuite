@@ -54,7 +54,7 @@ Sito: <https://dddigital.net/dev/ubusuite/>
 
 Serve Ubuntu 24.04 o 26.04 con GNOME, amd64, e la connessione a Internet (dipendenze di Ubuntu).
 
-Scarica `ubusuite-installer.run` dalle [Release](https://github.com/DDDIGITAL-ITA/UbuSuite/releases), controlla la somma indicata nelle note, poi:
+Scarica `ubusuite-installer.run` dalle [Release](https://github.com/DDDIGITAL-NET/UbuSuite/releases), controlla la somma indicata nelle note, poi:
 
 ```bash
 md5sum ubusuite-installer.run

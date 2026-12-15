@@ -32,5 +32,5 @@ First public release. UbuSuite and the ten apps in one installer, `ubusuite-inst
 - After removal some desktop settings (dock favourites, personal data) may remain.
 - No apt repository for the installer yet: to update, download and run the new one.
 
-[Unreleased]: https://github.com/DDDIGITAL-ITA/UbuSuite/compare/v1.0.29...HEAD
-[1.0.29]: https://github.com/DDDIGITAL-ITA/UbuSuite/releases/tag/v1.0.29
+[Unreleased]: https://github.com/DDDIGITAL-NET/UbuSuite/compare/v1.0.29...HEAD
+[1.0.29]: https://github.com/DDDIGITAL-NET/UbuSuite/releases/tag/v1.0.29

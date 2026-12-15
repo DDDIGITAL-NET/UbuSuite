@@ -54,7 +54,7 @@ Website: <https://dddigital.net/dev/ubusuite/>
 
 Requires Ubuntu 24.04 or 26.04 with GNOME, amd64, and an Internet connection (Ubuntu dependencies).
 
-Download `ubusuite-installer.run` from the [Releases](https://github.com/DDDIGITAL-ITA/UbuSuite/releases), check the checksum shown in the release notes, then:
+Download `ubusuite-installer.run` from the [Releases](https://github.com/DDDIGITAL-NET/UbuSuite/releases), check the checksum shown in the release notes, then:
 
 ```bash
 md5sum ubusuite-installer.run
