@@ -258,10 +258,14 @@ class Logica(unittest.TestCase):
             self.assertFalse(any(c[0] == "python3" for c in comandi), comandi)
             self.assertEqual(liste["enabled-extensions"], [dock])
             # UbuDock spento dall'utente o Dash to Dock in uso: l'installazione non lo accende
-            for accese, spente in (([], [dock]), (["dash-to-dock@micxgx.gmail.com"], [])):
+            for accese, spente in [([], [dock])] + [([u], []) for u in core.ALTRI_DOCK]:
                 parti(accese, spente)
                 core.accendi_dock()
                 self.assertNotIn(dock, liste["enabled-extensions"])
+            # un dock di terzi installato ma spento non blocca UbuDock
+            parti(list(core.ALTRI_DOCK), list(core.ALTRI_DOCK))
+            core.accendi_dock()
+            self.assertIn(dock, liste["enabled-extensions"])
             parti([], [])
             core.dopo_installazione(["themes"])
             self.assertTrue(any(c[0] == "python3" for c in comandi), comandi)

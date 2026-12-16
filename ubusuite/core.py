@@ -566,11 +566,19 @@ def store_nel_dock():
         corri(["gsettings", "set", "org.gnome.shell", "favorite-apps", str(list(dict.fromkeys(dopo)))])
 
 
+# dock di terzi: con uno di questi acceso non si aggiunge un secondo dock (stessa lista in ubudock, extension.js)
+ALTRI_DOCK = ("dash-to-dock@micxgx.gmail.com", "dash-to-panel@jderose9.github.com", "dash2dock-lite@icedman.github.com")
+
+
+def altro_dock():
+    accese, spente = impostazione_shell("enabled-extensions"), impostazione_shell("disabled-extensions")
+    return any(u in accese and u not in spente for u in ALTRI_DOCK)
+
+
 def accendi_dock():
     """UbuDock dal prossimo accesso: porta la Panoramica nel dock e toglie «Attività» dalla barra (il dock di Ubuntu
-    lo spegne lui quando parte, così fino ad allora resta). Non se l'utente l'ha spento o usa Dash to Dock."""
-    if ESTENSIONI["dock"] not in impostazione_shell("disabled-extensions") \
-            and "dash-to-dock@micxgx.gmail.com" not in impostazione_shell("enabled-extensions"):
+    lo spegne lui quando parte, così fino ad allora resta). Non se l'utente l'ha spento o usa un altro dock."""
+    if ESTENSIONI["dock"] not in impostazione_shell("disabled-extensions") and not altro_dock():
         _lista_shell("enabled-extensions", aggiungi=[ESTENSIONI["dock"]])
 
 
@@ -666,7 +674,7 @@ def dopo_rimozione(tolte=(), dock_acceso=False, spente_prima=()):
         togli_preferiti()
     if "themes" in tolte:
         # dock di Ubuntu spento perché c'era UbuDock: senza, non resterebbe nessun dock
-        if dock_acceso and "dash-to-dock@micxgx.gmail.com" not in impostazione_shell("enabled-extensions"):
+        if dock_acceso and not altro_dock():
             time.sleep(1.5)  # la shell smonta UbuDock prima di accendere l'altro
             _lista_shell("disabled-extensions", togli=["ubuntu-dock@ubuntu.com"])
     # i profili dei terminali si tolgono con la copia rimasta all'utente; se il pacchetto c'è ancora non fa niente

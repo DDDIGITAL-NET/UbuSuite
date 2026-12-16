@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [1.0.34]
+
+### Fixed
+- Two docks on screen: the installer no longer turns UbuDock on when Dash to Dock, Dash to Panel or Dash2Dock Lite is in use.
+- UbuDock 1.5.28: while UbuDock is on, those docks are switched off for the session (their settings are not changed). With Dash to Panel this also removes its bar.
+
 ## [1.0.33]
 
 ### Added
