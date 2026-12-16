@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-readme-1280x320-scuro.png">
-    <img alt="UbuSuite" src="assets/banner-readme-1280x320-chiaro.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DDDIGITAL-NET/UbuSuite/main/assets/banner-readme-1280x320-scuro.png">
+    <img alt="UbuSuite" src="https://raw.githubusercontent.com/DDDIGITAL-NET/UbuSuite/main/assets/banner-readme-1280x320-chiaro.png" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-ubusuite-bianco.svg">
-    <img alt="UbuSuite" src="assets/logo-ubusuite-nero.svg" height="64">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DDDIGITAL-NET/UbuSuite/main/assets/logo-ubusuite-bianco.svg">
+    <img alt="UbuSuite" src="https://raw.githubusercontent.com/DDDIGITAL-NET/UbuSuite/main/assets/logo-ubusuite-nero.svg" height="64">
   </picture>
 </p>
 
@@ -25,7 +25,7 @@
 
 Installs, updates, repairs and removes the Ubu apps on Ubuntu 24.04 and 26.04 (GNOME, amd64), from a single window and a single installer.
 
-<p align="center"><img alt="UbuSuite: welcome, computer check and My apps" src="assets/demo-ubusuite.gif" width="760"></p>
+<p align="center"><img alt="UbuSuite: welcome, computer check and My apps" src="https://raw.githubusercontent.com/DDDIGITAL-NET/UbuSuite/main/assets/demo-ubusuite.gif" width="760"></p>
 
 ## What it does
 
