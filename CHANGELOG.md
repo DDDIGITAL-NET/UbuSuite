@@ -4,6 +4,11 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [1.0.35]
+
+### Fixed
+- UbuDock 1.5.29: the Applications and Overview icons in the dock follow the icon theme even when the theme arrives after the dock (on first start they stayed dark grey).
+
 ## [1.0.34]
 
 ### Fixed
